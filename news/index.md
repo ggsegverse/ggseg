@@ -2,6 +2,11 @@
 
 ## ggseg (development version)
 
+- [`geom_brain_text()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
+  keys on every join key the data carries, as
+  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
+  does. Data keyed on `region` and `hemi` matched on `region` alone, so
+  a left-hemisphere row’s text was also drawn on the right.
 - The row aggregation behind
   [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
   is now `ggseg.formats`’
