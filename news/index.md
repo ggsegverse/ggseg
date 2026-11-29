@@ -2,6 +2,11 @@
 
 ## ggseg (development version)
 
+- Follows ggseg.formats in renaming the atlas type `wm` to
+  `white_matter`, and reads the slice-drawn types from
+  [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.html)
+  rather than listing them, so a future type is drawn rather than
+  refused.
 - [`geom_brain_text()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
   keys on every join key the data carries, as
   [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
