@@ -1,5 +1,10 @@
 # ggseg (development version)
 
+- `scale_brain2()`, `scale_colour_brain2()` and `scale_color_brain2()` are
+  defunct and now error, naming their `*_manual()` replacement. They have
+  warned since 1.7.0 and nothing in the ecosystem calls them.
+  `scale_fill_brain2()` still warns: ten atlas build scripts use it.
+
 - `views =` accepts a view name in any case, as the ggseg.formats atlas verbs
   already did. `reposition_brain(aseg(), views = "Sagittal_left")` aborted with
   "None of the requested views are in the atlas" while

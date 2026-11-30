@@ -106,23 +106,45 @@ describe("scale_fill_brain_manual", {
   })
 })
 
-describe("deprecated scale_brain2 variants", {
+describe("the scale_brain2 variants", {
   pal <- c("region1" = "#FF0000", "region2" = "#00FF00")
 
-  it("scale_brain2 warns and delegates", {
-    lifecycle::expect_deprecated(scale_brain2(palette = pal))
+  # Defunct in 2.2.1.9027, deprecated since 1.7.0. They error rather than
+  # forwarding, and the error has to name the replacement: a build script
+  # written in the 1.x days is the caller that meets it.
+  it("scale_brain2 is defunct and names its replacement", {
+    expect_error(
+      scale_brain2(palette = pal),
+      class = "lifecycle_error_deprecated"
+    )
+    expect_error(scale_brain2(palette = pal), "scale_brain_manual")
   })
 
-  it("scale_fill_brain2 warns and delegates", {
+  it("scale_colour_brain2 is defunct and names its replacement", {
+    expect_error(
+      scale_colour_brain2(palette = pal),
+      class = "lifecycle_error_deprecated"
+    )
+    expect_error(
+      scale_colour_brain2(palette = pal),
+      "scale_colour_brain_manual"
+    )
+  })
+
+  it("scale_color_brain2 is defunct and names its replacement", {
+    expect_error(
+      scale_color_brain2(palette = pal),
+      class = "lifecycle_error_deprecated"
+    )
+    expect_error(scale_color_brain2(palette = pal), "scale_color_brain_manual")
+  })
+
+  # Kept warning on purpose: 10 atlas data-raw scripts still call this one,
+  # and updating them is parked atlas work.
+  it("scale_fill_brain2 still warns and delegates", {
     lifecycle::expect_deprecated(scale_fill_brain2(palette = pal))
-  })
-
-  it("scale_colour_brain2 warns and delegates", {
-    lifecycle::expect_deprecated(scale_colour_brain2(palette = pal))
-  })
-
-  it("scale_color_brain2 warns and delegates", {
-    lifecycle::expect_deprecated(scale_color_brain2(palette = pal))
+    scale <- suppressWarnings(scale_fill_brain2(palette = pal))
+    expect_identical(scale$aesthetics, "fill")
   })
 })
 
