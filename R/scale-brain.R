@@ -163,30 +163,27 @@ scale_fill_brain_manual <- function(...) {
 #' @rdname scale_brain2-deprecated
 #' @export
 scale_brain2 <- function(...) {
-  lifecycle::deprecate_warn("1.7.0", "scale_brain2()", "scale_brain_manual()")
-  scale_brain_manual(...)
+  lifecycle::deprecate_stop("1.7.0", "scale_brain2()", "scale_brain_manual()")
 }
 
 #' @rdname scale_brain2-deprecated
 #' @export
 scale_colour_brain2 <- function(...) {
-  lifecycle::deprecate_warn(
+  lifecycle::deprecate_stop(
     "1.7.0",
     "scale_colour_brain2()",
     "scale_colour_brain_manual()"
   )
-  scale_colour_brain_manual(...)
 }
 
 #' @rdname scale_brain2-deprecated
 #' @export
 scale_color_brain2 <- function(...) {
-  lifecycle::deprecate_warn(
+  lifecycle::deprecate_stop(
     "1.7.0",
     "scale_color_brain2()",
     "scale_color_brain_manual()"
   )
-  scale_color_brain_manual(...)
 }
 
 #' @rdname scale_brain2-deprecated
@@ -200,20 +197,24 @@ scale_fill_brain2 <- function(...) {
   scale_fill_brain_manual(...)
 }
 
-#' Deprecated scale functions
+#' Deprecated and defunct scale functions
 #'
 #' @description
 #' `r lifecycle::badge("deprecated")`
 #'
-#' These functions have been renamed for clarity:
+#' These functions were renamed for clarity in 1.7.0.
+#'
+#' Defunct, and they error rather than forwarding:
 #' - `scale_brain2()` -> [scale_brain_manual()]
-#' - `scale_fill_brain2()` -> [scale_fill_brain_manual()]
 #' - `scale_colour_brain2()` -> [scale_colour_brain_manual()]
 #' - `scale_color_brain2()` -> [scale_color_brain_manual()]
 #'
+#' Still deprecated, and still forwards with a warning:
+#' - `scale_fill_brain2()` -> [scale_fill_brain_manual()]
+#'
 #' @param ... Arguments passed to the replacement function.
 #'
-#' @return A ggplot2 scale object.
+#' @return A ggplot2 scale object, for the one that still forwards.
 #' @name scale_brain2-deprecated
 #' @examples
 #' pal <- c("transversetemporal" = "#FF0000", "insula" = "#00FF00")

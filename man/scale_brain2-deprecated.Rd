@@ -6,7 +6,7 @@
 \alias{scale_color_brain2}
 \alias{scale_fill_brain2}
 \alias{scale_brain2-deprecated}
-\title{Deprecated scale functions}
+\title{Deprecated and defunct scale functions}
 \usage{
 scale_brain2(...)
 
@@ -20,17 +20,23 @@ scale_fill_brain2(...)
 \item{...}{Arguments passed to the replacement function.}
 }
 \value{
-A ggplot2 scale object.
+A ggplot2 scale object, for the one that still forwards.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 
-These functions have been renamed for clarity:
+These functions were renamed for clarity in 1.7.0.
+
+Defunct, and they error rather than forwarding:
 \itemize{
 \item \code{scale_brain2()} -> \code{\link[=scale_brain_manual]{scale_brain_manual()}}
-\item \code{scale_fill_brain2()} -> \code{\link[=scale_fill_brain_manual]{scale_fill_brain_manual()}}
 \item \code{scale_colour_brain2()} -> \code{\link[=scale_colour_brain_manual]{scale_colour_brain_manual()}}
 \item \code{scale_color_brain2()} -> \code{\link[=scale_color_brain_manual]{scale_color_brain_manual()}}
+}
+
+Still deprecated, and still forwards with a warning:
+\itemize{
+\item \code{scale_fill_brain2()} -> \code{\link[=scale_fill_brain_manual]{scale_fill_brain_manual()}}
 }
 }
 \examples{
