@@ -174,7 +174,7 @@ geom_brain_sf <- function(
   }
 
   result <- list(
-    layer_brain_sf(
+    layer(
       geom = GeomBrainSf,
       data = data,
       mapping = mapping,
@@ -185,7 +185,8 @@ geom_brain_sf <- function(
       params = c(
         list(na.rm = FALSE, atlas = atlas, hemi = hemi, view = view),
         dots
-      )
+      ),
+      layer_class = LayerBrainSf
     ),
     coord_sf(default = TRUE, clip = "off")
   )
