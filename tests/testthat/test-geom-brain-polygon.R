@@ -8,7 +8,6 @@ describe("geom_brain_polygon()", {
   })
 
   it("renders an sf-backed atlas via on-the-fly polygon conversion", {
-    skip_if_not_installed("sf")
     sf_atlas <- ggseg.formats::as_sf_atlas(dk())
     p <- ggplot2::ggplot() + geom_brain_polygon(atlas = sf_atlas)
     g <- ggplot2::ggplot_build(p)
@@ -520,7 +519,6 @@ describe("geom_brain() backwards-compatibility with sf atlases", {
   # the polygon representation: it decomposes their sf geometry on the fly.
   # These lock that in so a later refactor can't silently break it.
   it("renders a legacy ggseg_atlas object", {
-    skip_if_not_installed("sf")
     legacy <- ggseg.formats::as_ggseg_atlas(dk())
     expect_s3_class(legacy, "ggseg_atlas")
     p <- ggplot2::ggplot() + geom_brain(atlas = legacy, show.legend = FALSE)
@@ -529,7 +527,6 @@ describe("geom_brain() backwards-compatibility with sf atlases", {
   })
 
   it("renders an sf-only atlas (no polygon representation)", {
-    skip_if_not_installed("sf")
     sf_only <- ggseg.formats::as_sf_atlas(dk())
     expect_true(ggseg.formats::is_atlas_sf(sf_only))
     expect_false(ggseg.formats::is_atlas_polygon(sf_only))

@@ -57,7 +57,6 @@ require_snapshot_baselines <- function(variant) {
 }
 
 expect_brain_doppelganger <- function(title, fig) {
-  skip_if_not_installed("vdiffr")
   variant <- atlas_schema_variant()
   require_snapshot_baselines(variant)
   muffle_breaking_warnings(

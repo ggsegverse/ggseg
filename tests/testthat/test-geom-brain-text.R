@@ -13,7 +13,6 @@ describe("brain_label_anchors()", {
     # its centroid outside itself, which prints the name on a neighbour.
     # Measured on the bundled atlases, a centroid falls outside its own shape
     # for 9% of `dk` and 41% of `tracula` shapes.
-    skip_if_not_installed("sf")
 
     for (name in c("dk", "aseg", "tracula")) {
       atlas <- getExportedValue("ggseg.formats", name)()

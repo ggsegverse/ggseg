@@ -152,7 +152,6 @@ describe("annotate_brain() takes a legacy list atlas", {
   })
 
   it("places the sf-path labels identically", {
-    skip_if_not_installed("sf")
     withr::local_options(lifecycle_verbosity = "quiet")
     position <- position_brain_sf()
     expect_same_for_legacy(function(x) {
@@ -171,14 +170,12 @@ describe("brain_join() takes a legacy list atlas", {
   )
 
   it("joins identically to the S7 object", {
-    skip_if_not_installed("sf")
     expect_same_for_legacy(function(x) {
       suppressMessages(brain_join(user_data, x))
     })
   })
 
   it("joins grouped data identically", {
-    skip_if_not_installed("sf")
     grouped <- dplyr::group_by(
       rbind(
         cbind(user_data, grp = "G1"),
@@ -194,12 +191,10 @@ describe("brain_join() takes a legacy list atlas", {
 
 describe("reposition_brain() takes a legacy list atlas", {
   it("lays the views out identically", {
-    skip_if_not_installed("sf")
     expect_same_for_legacy(function(x) reposition_brain(x, hemi ~ view))
   })
 
   it("lays a slice-based atlas out identically", {
-    skip_if_not_installed("sf")
     expect_same_for_legacy(
       function(x) reposition_brain(x, nrow = 2),
       ggseg.formats::aseg()
@@ -209,7 +204,6 @@ describe("reposition_brain() takes a legacy list atlas", {
 
 describe("geom_brain_sf() takes a legacy list atlas", {
   it("draws identically to the S7 object", {
-    skip_if_not_installed("sf")
     withr::local_options(lifecycle_verbosity = "quiet")
     expect_same_for_legacy(function(x) {
       ggplot2::layer_data(ggplot2::ggplot() + geom_brain_sf(atlas = x))
@@ -260,12 +254,10 @@ describe("the boundary errors survive the upgrade", {
     local({
       f <- entry_points[[name]]
       it(paste(name, "rejects a non-atlas"), {
-        skip_if_not_installed("sf")
         expect_error(f(1), class = "ggseg.formats_not_atlas")
       })
 
       it(paste(name, "rejects a legacy atlas with a stale core"), {
-        skip_if_not_installed("sf")
         expect_error(
           f(stale_legacy_atlas()),
           class = "ggseg.formats_invalid_atlas"
@@ -275,14 +267,12 @@ describe("the boundary errors survive the upgrade", {
       it(paste(name, "accepts a legacy hemi spelling"), {
         # Published 2.x atlases ship `vermis`; the boundary normalises it
         # rather than refusing the atlas.
-        skip_if_not_installed("sf")
         expect_no_error(f(legacy_hemi_atlas()))
       })
     })
   }
 
   it("geom_brain_sf() keeps both boundary errors", {
-    skip_if_not_installed("sf")
     withr::local_options(lifecycle_verbosity = "quiet")
     expect_error(
       geom_brain_sf(atlas = 1),
@@ -297,7 +287,6 @@ describe("the boundary errors survive the upgrade", {
 
 describe("the atlas-or-data.frame boundaries still accept a data.frame", {
   it("brain_join() keeps taking a flat atlas data.frame", {
-    skip_if_not_installed("sf")
     atlas_df <- as.data.frame(ggseg.formats::dk())
     expect_identical(
       suppressMessages(brain_join(
@@ -319,7 +308,6 @@ describe("the atlas-or-data.frame boundaries still accept a data.frame", {
   })
 
   it("reposition_brain() keeps taking a joined sf data.frame", {
-    skip_if_not_installed("sf")
     expect_identical(
       reposition_brain(as.data.frame(ggseg.formats::dk()), hemi ~ view),
       reposition_brain(legacy_atlas(), hemi ~ view)
