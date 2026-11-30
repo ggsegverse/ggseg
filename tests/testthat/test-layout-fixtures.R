@@ -98,8 +98,6 @@ describe("layout fixtures still discriminate between permutations", {
   })
 
   it("renders every permutation to a distinct SVG", {
-    skip_if_not_installed("vdiffr")
-    skip_if_not_installed("withr")
     skip_on_cran()
     render <- function(atlas, position) {
       path <- withr::local_tempfile(fileext = ".svg")

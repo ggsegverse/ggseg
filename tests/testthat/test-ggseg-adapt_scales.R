@@ -74,7 +74,6 @@ describe("adapt_scales", {
 
 describe("atlas_scale_coords()", {
   it("derives coordinates without the sf path", {
-    skip_if_not_installed("sf")
     local_sf_unusable()
     result <- adapt_scales(dk(), position = "dispersed", aesthetics = "x")
     expect_length(result$breaks, 2L)
@@ -82,7 +81,6 @@ describe("atlas_scale_coords()", {
   })
 
   it("lets the exported axis scales work without the sf path", {
-    skip_if_not_installed("sf")
     local_sf_unusable()
     expect_s3_class(scale_x_brain(atlas = dk()), "ScaleContinuousPosition")
     expect_s3_class(scale_y_brain(atlas = aseg()), "ScaleContinuousPosition")
@@ -90,7 +88,6 @@ describe("atlas_scale_coords()", {
   })
 
   it("reproduces the sf-derived coordinates exactly", {
-    skip_if_not_installed("sf")
     for (atlas in list(dk(), aseg(), tracula())) {
       sf_geo <- unnest(sf2coords(as.data.frame(atlas)), ggseg)
       for (position in c("dispersed", "stacked")) {
