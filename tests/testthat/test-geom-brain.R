@@ -190,11 +190,12 @@ describe("LayerBrainSf", {
     expect_error(
       ggplot_build(
         ggplot() +
-          layer_brain_sf(
+          ggplot2::layer(
             geom = GeomBrainSf,
             stat = "sf",
             position = position_brain_sf(),
-            params = list(na.rm = FALSE, atlas = NULL)
+            params = list(na.rm = FALSE, atlas = NULL),
+            layer_class = LayerBrainSf
           ) +
           coord_sf()
       ),
