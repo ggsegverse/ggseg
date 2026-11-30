@@ -527,6 +527,23 @@ describe("select_views()", {
     expect_identical(kept$id, c(3L, 1L, 4L))
   })
 
+  it("accepts a view in any case, as the atlas verbs do", {
+    # ggseg.formats::atlas_view_keep(dk(), "LATERAL") keeps lateral, so a
+    # capitalised view here must select, not abort. Before the fix this
+    # errored with ggseg_no_matching_views.
+    kept <- expect_no_warning(select_views(layout, c("C", "A")))
+    expect_identical(kept$view, c("c", "a", "a"))
+    expect_identical(kept$id, c(3L, 1L, 4L))
+  })
+
+  it("still names a view that matches in no case at all", {
+    expect_warning(
+      kept <- select_views(layout, c("B", "z")),
+      class = "ggseg_unmatched_views"
+    )
+    expect_identical(unique(kept$view), "b")
+  })
+
   it("warns about the requested views it drops", {
     expect_warning(
       kept <- select_views(layout, c("b", "z")),

@@ -1,5 +1,10 @@
 # ggseg (development version)
 
+- `views =` accepts a view name in any case, as the ggseg.formats atlas verbs
+  already did. `reposition_brain(aseg(), views = "Sagittal_left")` aborted with
+  "None of the requested views are in the atlas" while
+  `atlas_view_keep(aseg(), "SAGITTAL_LEFT")` succeeded.
+
 - Follows ggseg.formats in renaming the atlas type `wm` to `white_matter`,
   and reads the slice-drawn types from `atlas_types()` rather than listing
   them, so a future type is drawn rather than refused.

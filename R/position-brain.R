@@ -357,6 +357,21 @@ describe_supplied <- function(value) {
   }
 }
 
+#' Requested views in the atlas's own spelling
+#'
+#' The atlas verbs in ggseg.formats match a view name case-insensitively, so
+#' `views = "Lateral"` selects `lateral` there. Here it used to reach `%in%`
+#' unchanged and match nothing, which aborted a plot over capitalisation.
+#' Names that match no view in any case are left as the user wrote them, so
+#' the warning and the abort still quote what they asked for.
+#' @noRd
+match_view_case <- function(views, available) {
+  hit <- match(tolower(views), tolower(available))
+  views[!is.na(hit)] <- available[hit[!is.na(hit)]]
+  views
+}
+
+
 #' Warn about requested views the atlas does not have
 #'
 #' `views` filters by `%in%`, so an unknown name is a silent no-op that quietly
@@ -397,6 +412,7 @@ warn_unmatched_views <- function(views, available) {
 #' @noRd
 select_views <- function(data, views, call = rlang::caller_env()) {
   available <- unique(data$view)
+  views <- match_view_case(views, available)
   if (!any(views %in% available)) {
     cli::cli_abort(
       c(
