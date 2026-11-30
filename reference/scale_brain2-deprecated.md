@@ -1,20 +1,24 @@
-# Deprecated scale functions
+# Deprecated and defunct scale functions
 
 **\[deprecated\]**
 
-These functions have been renamed for clarity:
+These functions were renamed for clarity in 1.7.0.
+
+Defunct, and they error rather than forwarding:
 
 - `scale_brain2()` -\>
   [`scale_brain_manual()`](https://ggsegverse.github.io/ggseg/reference/scale_brain_manual.md)
-
-- `scale_fill_brain2()` -\>
-  [`scale_fill_brain_manual()`](https://ggsegverse.github.io/ggseg/reference/scale_brain_manual.md)
 
 - `scale_colour_brain2()` -\>
   [`scale_colour_brain_manual()`](https://ggsegverse.github.io/ggseg/reference/scale_brain_manual.md)
 
 - `scale_color_brain2()` -\>
   [`scale_color_brain_manual()`](https://ggsegverse.github.io/ggseg/reference/scale_brain_manual.md)
+
+Still deprecated, and still forwards with a warning:
+
+- `scale_fill_brain2()` -\>
+  [`scale_fill_brain_manual()`](https://ggsegverse.github.io/ggseg/reference/scale_brain_manual.md)
 
 ## Usage
 
@@ -36,7 +40,7 @@ scale_fill_brain2(...)
 
 ## Value
 
-A ggplot2 scale object.
+A ggplot2 scale object, for the one that still forwards.
 
 ## Examples
 
