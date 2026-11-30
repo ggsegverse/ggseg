@@ -2,22 +2,30 @@
 
 ## ggseg (development version)
 
+- `views =` accepts a view name in any case, as the ggseg.formats atlas
+  verbs already did. `reposition_brain(aseg(), views = "Sagittal_left")`
+  aborted with “None of the requested views are in the atlas” while
+  `atlas_view_keep(aseg(), "SAGITTAL_LEFT")` succeeded.
+
 - Follows ggseg.formats in renaming the atlas type `wm` to
   `white_matter`, and reads the slice-drawn types from
   [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.html)
   rather than listing them, so a future type is drawn rather than
   refused.
+
 - [`geom_brain_text()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
   keys on every join key the data carries, as
   [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
   does. Data keyed on `region` and `hemi` matched on `region` alone, so
   a left-hemisphere row’s text was also drawn on the right.
+
 - The row aggregation behind
   [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
   is now `ggseg.formats`’
   [`aggregate_brain_values()`](https://ggsegverse.github.io/ggseg.formats/reference/aggregate_brain_values.html)
   rather than a private copy of it, so `ggseg` and `ggseg3d` collapse
   duplicate rows the same way.
+
 - [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
   joins `label`-keyed data even when `label` is mapped to something
   else, e.g. `aes(fill = v, label = txt)`. The join keys now travel
