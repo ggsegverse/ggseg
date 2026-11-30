@@ -1,5 +1,4 @@
 test_that("position_formula works", {
-  skip_if_not_installed("sf")
   expect_error(
     position_formula(hemi ~ hemi, as.data.frame(dk())),
     "Cannot position brain"
@@ -33,19 +32,16 @@ test_that("position_formula works", {
 
 describe("reposition_brain", {
   it("converts data to data.frame", {
-    skip_if_not_installed("sf")
     result <- reposition_brain(dk(), hemi ~ view)
     expect_s3_class(result, "sf")
   })
 
   it("works with formula position", {
-    skip_if_not_installed("sf")
     result <- reposition_brain(dk(), view ~ hemi)
     expect_s3_class(result, "sf")
   })
 
   it("works with hemi + view formula", {
-    skip_if_not_installed("sf")
     result <- reposition_brain(dk(), hemi + view ~ .)
     expect_s3_class(result, "sf")
   })
@@ -75,7 +71,6 @@ describe("position_brain", {
 
 describe("position_brain_sf (deprecated)", {
   it("warns and returns a PositionBrain ggproto", {
-    skip_if_not_installed("sf")
     lifecycle::expect_deprecated(pos <- position_brain_sf(hemi ~ view))
     expect_s3_class(pos, "PositionBrain")
     expect_identical(pos$position, hemi ~ view)
@@ -84,7 +79,6 @@ describe("position_brain_sf (deprecated)", {
 
 describe("split_data", {
   it("works with horizontal character position", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(dk())
     result <- split_data(data, "horizontal")
     expect_type(result, "list")
@@ -92,7 +86,6 @@ describe("split_data", {
   })
 
   it("works with vertical character position", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(dk())
     result <- split_data(data, "vertical")
     expect_type(result, "list")
@@ -102,7 +95,6 @@ describe("split_data", {
 
 describe("default_order", {
   it("returns order for cortical data", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(dk())
     result <- default_order(data)
     expect_type(result, "character")
@@ -111,7 +103,6 @@ describe("default_order", {
   })
 
   it("returns views for subcortical data", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- default_order(data)
     expect_type(result, "character")
@@ -120,7 +111,6 @@ describe("default_order", {
 
 describe("split_data with subcortical", {
   it("works with subcortical atlas positions", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- split_data(data, "horizontal")
     expect_type(result, "list")
@@ -131,7 +121,6 @@ describe("split_data with subcortical", {
 
 describe("position_formula edge cases", {
   it("errors when formula missing '.' for single row/column", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(dk())
     expect_error(
       position_formula(hemi + view ~ foo, data),
@@ -171,7 +160,6 @@ describe("position_brain with nrow/ncol", {
 
 describe("split_data_grid", {
   it("creates grid layout for subcortical data", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- split_data_grid(data, nrow = 2)
     expect_type(result, "list")
@@ -180,7 +168,6 @@ describe("split_data_grid", {
   })
 
   it("respects ncol parameter", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- split_data_grid(data, ncol = 3)
     expect_type(result, "list")
@@ -191,14 +178,12 @@ describe("split_data_grid", {
 
 describe("reposition_brain with subcortical", {
   it("works with nrow parameter", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- reposition_brain(data, nrow = 2)
     expect_s3_class(result, "sf")
   })
 
   it("works with views parameter", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     views <- unique(data$view)[1:3]
     result <- reposition_brain(data, views = views)
@@ -207,7 +192,6 @@ describe("reposition_brain with subcortical", {
   })
 
   it("respects view order", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     views <- rev(unique(data$view)[1:3])
     result <- reposition_brain(data, views = views)
@@ -219,7 +203,6 @@ describe("reposition_brain with subcortical", {
 
 describe("position_formula with subcortical", {
   it("handles type ~ . formula", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     k <- position_formula(type ~ ., data)
     expect_true("position" %in% names(k))
@@ -227,7 +210,6 @@ describe("position_formula with subcortical", {
   })
 
   it("handles . ~ type formula", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     k <- position_formula(. ~ type, data)
     expect_true("position" %in% names(k))
@@ -235,14 +217,12 @@ describe("position_formula with subcortical", {
   })
 
   it("handles view ~ . formula for subcortical", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     k <- position_formula(view ~ ., data)
     expect_identical(k$position, "rows")
   })
 
   it("handles . ~ view formula for subcortical", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     k <- position_formula(. ~ view, data)
     expect_identical(k$position, "columns")
@@ -251,7 +231,6 @@ describe("position_formula with subcortical", {
 
 describe("split_data_grid with defaults", {
   it("auto-calculates nrow and ncol when both NULL", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- split_data_grid(data)
     expect_type(result, "list")
@@ -261,14 +240,12 @@ describe("split_data_grid with defaults", {
 
 describe("reposition_brain subcortical formula", {
   it("works with type ~ . formula", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- reposition_brain(data, type ~ .)
     expect_s3_class(result, "sf")
   })
 
   it("works with . ~ type formula", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- reposition_brain(data, . ~ type)
     expect_s3_class(result, "sf")
@@ -277,7 +254,6 @@ describe("reposition_brain subcortical formula", {
 
 describe("position_formula subcortical multi-var", {
   it("ignores hemi for subcortical two-variable formulas", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     data$hemi <- "left"
     expect_warning(
@@ -290,7 +266,6 @@ describe("position_formula subcortical multi-var", {
 
 describe("stack_grid numeric sorting", {
   it("works with numeric grid positions", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- reposition_brain(data, nrow = 2, ncol = 4)
     expect_s3_class(result, "sf")
@@ -379,7 +354,6 @@ describe("position_cortical", {
 
 describe("position_subcortical", {
   it("remaps type to .view_type", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- position_subcortical(type ~ ., "type", data)
     expect_identical(result$chosen, ".view_type")
@@ -387,14 +361,12 @@ describe("position_subcortical", {
   })
 
   it("detects stacking direction for single var", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     result <- position_subcortical(view ~ ., "view", data)
     expect_identical(result$position, "rows")
   })
 
   it("drops hemi for a slice-based two-var formula", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     data$hemi <- "left"
     expect_warning(
@@ -408,7 +380,6 @@ describe("position_subcortical", {
 
 describe("grid_lookup", {
   it("extracts row and column values from split data", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     split_result <- split_data_grid(data, nrow = 2)
     lookup <- grid_lookup(split_result$data, ".grid_row", ".grid_col")
@@ -418,7 +389,6 @@ describe("grid_lookup", {
   })
 
   it("coerces numeric values to character", {
-    skip_if_not_installed("sf")
     data <- as.data.frame(aseg())
     split_result <- split_data_grid(data, nrow = 2)
     lookup <- grid_lookup(split_result$data, ".grid_row", ".grid_col")
@@ -448,7 +418,6 @@ describe("drop_temp_columns", {
 
 describe("position_formula() with slice-based atlases", {
   it("ignores hemi for subcortical atlases, laying out by view only", {
-    skip_if_not_installed("sf")
     d <- as.data.frame(aseg())
     expect_warning(
       res <- position_formula(hemi ~ view, d),
@@ -459,7 +428,6 @@ describe("position_formula() with slice-based atlases", {
   })
 
   it("falls back to view when only hemi is supplied", {
-    skip_if_not_installed("sf")
     d <- as.data.frame(aseg())
     expect_warning(
       res <- position_formula(hemi ~ ., d),
@@ -469,7 +437,6 @@ describe("position_formula() with slice-based atlases", {
   })
 
   it("does not warn about hemi for cortical atlases", {
-    skip_if_not_installed("sf")
     d <- as.data.frame(dk())
     expect_no_warning(position_formula(hemi ~ view, d))
   })
@@ -500,7 +467,6 @@ describe("validate_grid_args()", {
   })
 
   it("rejects the same combination on the sf twin", {
-    skip_if_not_installed("sf")
     expect_error(
       reposition_brain(as.data.frame(dk()), hemi ~ view, nrow = 2),
       "cannot be combined"
@@ -608,7 +574,6 @@ describe("atlas_type_of()", {
   })
 
   it("rejects a mixed frame through reposition_brain()", {
-    skip_if_not_installed("sf")
     mixed <- dplyr::bind_rows(
       as.data.frame(ggseg.formats::as_sf_atlas(dk())),
       as.data.frame(ggseg.formats::as_sf_atlas(aseg()))

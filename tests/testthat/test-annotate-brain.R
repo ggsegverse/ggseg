@@ -1,6 +1,5 @@
 describe("extract_position_params", {
   it("extracts from PositionBrain object", {
-    skip_if_not_installed("sf")
     withr::local_options(lifecycle_verbosity = "quiet")
     # Built through the non-validating constructor: this test is about reading
     # the fields back, and position_brain_sf() rejects formula + nrow/ncol.
@@ -34,7 +33,6 @@ describe("extract_position_params", {
 
 describe("compute_label_positions", {
   it("produces hemi + view labels for cortical", {
-    skip_if_not_installed("sf")
     repositioned <- reposition_brain(dk(), hemi ~ view)
     label_df <- compute_label_positions(repositioned)
 
@@ -50,7 +48,6 @@ describe("compute_label_positions", {
   })
 
   it("produces view labels for subcortical", {
-    skip_if_not_installed("sf")
     repositioned <- reposition_brain(aseg())
     label_df <- compute_label_positions(repositioned)
 
@@ -61,7 +58,6 @@ describe("compute_label_positions", {
   })
 
   it("produces view labels for tract", {
-    skip_if_not_installed("sf")
     repositioned <- reposition_brain(tracula())
     label_df <- compute_label_positions(repositioned)
 
@@ -85,7 +81,6 @@ describe("annotate_brain dispatch", {
   })
 
   it("routes to the sf path when given a position_brain_sf()", {
-    skip_if_not_installed("sf")
     withr::local_options(lifecycle_verbosity = "quiet")
     layer <- annotate_brain(atlas = dk(), position = position_brain_sf())
     expect_s3_class(layer, "LayerInstance")
@@ -276,7 +271,6 @@ describe("annotate_brain() position coercion", {
   })
 
   it("still routes an explicit PositionBrain to the sf implementation", {
-    skip_if_not_installed("sf")
     withr::local_options(lifecycle_verbosity = "quiet")
     layer <- annotate_brain(dk(), position = position_brain_sf(hemi ~ view))
     expect_s3_class(layer, "LayerInstance")
