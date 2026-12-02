@@ -41,21 +41,13 @@ brain_join <- function(data, atlas, by = NULL) {
   }
 
   if (is.null(by)) {
-    # Only the atlas join keys, not every shared name: an incidental shared
-    # classification column (e.g. `lobe`) would otherwise become a join key and
-    # silently drop most of the matches (ggsegverse/ggseg#217). Same keys
-    # `geom_brain()` uses.
-    by <- intersect(brain_join_keys(), intersect(names(data), names(atlas)))
-    if (length(by) == 0) {
-      cli::cli_abort(c(
-        "{.arg data} shares no join-key column with {.arg atlas}.",
-        "i" = paste0(
-          "Auto-detection uses {.field label}, {.field region} and ",
-          "{.field hemi} only."
-        ),
-        "i" = "To join on another shared column, pass {.arg by} explicitly."
-      ))
-    }
+    # ggseg.formats owns which columns are keys, so geom_brain(), this and
+    # geom_brain_text() cannot drift apart. It restricts to the atlas join
+    # keys -- an incidental shared classification column such as `lobe` would
+    # otherwise become a key and silently drop most matches
+    # (ggsegverse/ggseg#217) -- and takes `label` alone when the data has it,
+    # since it is unique and a stale `region` beside it would match nothing.
+    by <- ggseg.formats::resolve_join_keys(data, atlas, arg = "data")
     cli::cli_inform("Merging atlas and data by {.field {by}}.")
   }
 

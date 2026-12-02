@@ -303,16 +303,7 @@ LayerBrain <- ggproto(
     # aesthetic and the atlas join key, so recomputing the keys from the
     # computed aesthetics would join on a user `aes(label = )` holding text
     # (ggsegverse/ggseg#217).
-    keys <- intersect(brain_join_keys(), intersect(names(dt), names(flat)))
-    if (length(keys) == 0) {
-      cli::cli_abort(c(
-        "{.arg data} shares no join-key column with the atlas.",
-        "i" = paste0(
-          "Auto-detection uses {.field label}, {.field region} and ",
-          "{.field hemi} only."
-        )
-      ))
-    }
+    keys <- ggseg.formats::resolve_join_keys(dt, flat, arg = "data")
     if (has_data) {
       warn_unmatched_polygon_data(dt, flat, keys)
     }
