@@ -266,10 +266,7 @@ select_labelled_regions <- function(anchors, user_data) {
   # first one. Keying on `region` alone put a left-hemisphere row's text on
   # the right hemisphere too, because an anatomically named parcellation
   # shares `region` between the sides and `hemi` is what tells them apart.
-  key <- intersect(
-    brain_join_keys(),
-    intersect(names(user_data), names(anchors))
-  )
+  key <- ggseg.formats::resolve_join_keys(user_data, anchors, arg = "data")
   if (!any(c("label", "region") %in% key)) {
     cli::cli_abort(c(
       "{.arg data} has no column in common with the atlas.",

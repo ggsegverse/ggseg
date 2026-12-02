@@ -158,7 +158,12 @@ describe("geom_brain_text()", {
       geom_brain(atlas = ggseg.formats::dk()) +
       geom_brain_text(data = data.frame(roi = "insula"))
 
-    expect_error(ggplot2::ggplot_build(plot), "no column in common")
+    # The key rule is ggseg.formats::resolve_join_keys() now, so pin its
+    # condition class rather than wording this package no longer owns.
+    expect_error(
+      ggplot2::ggplot_build(plot),
+      class = "ggseg_no_join_keys"
+    )
   })
 
   it("warns when `data` names nothing the atlas draws", {

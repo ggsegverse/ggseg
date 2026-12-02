@@ -40,10 +40,37 @@ describe("brain_join", {
     )
   })
 
+  it("joins on label alone when the data carries it", {
+    # ggseg.formats::resolve_join_keys() takes `label` by itself: it is unique
+    # per atlas row, so a `region` beside it can only remove matches. Joining
+    # by both meant a row with the right label and a stale region matched
+    # nothing and was dropped without a word.
+    labs <- as.data.frame(dk())$label[1:3]
+    stale <- data.frame(
+      label = labs,
+      region = "not-a-region",
+      p = 1:3,
+      stringsAsFactors = FALSE
+    )
+
+    result <- suppressMessages(brain_join(stale, dk()))
+
+    # One row per label per view, so count labels rather than rows.
+    expect_setequal(unique(result$label[!is.na(result$p)]), labs)
+  })
+
+  it("says which keys it merged on", {
+    labs <- as.data.frame(dk())$label[1:2]
+    expect_message(
+      brain_join(data.frame(label = labs, p = 1:2), dk()),
+      "label"
+    )
+  })
+
   it("errors when data shares no join key with the atlas", {
     expect_error(
       brain_join(data.frame(lobe = "frontal", p = 1), dk()),
-      "shares no join-key column"
+      class = "ggseg_no_join_keys"
     )
   })
 

@@ -1,5 +1,12 @@
 # ggseg (development version)
 
+- `geom_brain()`, `geom_brain_text()` and `brain_join()` resolve their join
+  keys with `ggseg.formats::resolve_join_keys()`, the same rule ggseg3d uses,
+  so the three cannot drift apart. `label` is now taken on its own when the
+  data carries it: it is unique per atlas row, so a `region` beside it could
+  only remove matches, and a row with the right label and a stale region
+  matched nothing and was dropped silently.
+
 - `scale_brain2()`, `scale_colour_brain2()` and `scale_color_brain2()` are
   defunct and now error, naming their `*_manual()` replacement. They have
   warned since 1.7.0 and nothing in the ecosystem calls them.
