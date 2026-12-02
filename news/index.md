@@ -2,6 +2,18 @@
 
 ## ggseg (development version)
 
+- [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md),
+  [`geom_brain_text()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
+  and
+  [`brain_join()`](https://ggsegverse.github.io/ggseg/reference/brain_join.md)
+  resolve their join keys with
+  [`ggseg.formats::resolve_join_keys()`](https://ggsegverse.github.io/ggseg.formats/reference/resolve_join_keys.html),
+  the same rule ggseg3d uses, so the three cannot drift apart. `label`
+  is now taken on its own when the data carries it: it is unique per
+  atlas row, so a `region` beside it could only remove matches, and a
+  row with the right label and a stale region matched nothing and was
+  dropped silently.
+
 - [`scale_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md),
   [`scale_colour_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md)
   and
