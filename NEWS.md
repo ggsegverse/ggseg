@@ -1,5 +1,9 @@
 # ggseg (development version)
 
+- The private `order_context_first()` is gone; the draw-order rule now comes
+  from `ggseg.formats::draw_context_first()`, so context is decided in one
+  place for the whole ecosystem.
+
 - `geom_brain()`, `geom_brain_text()` and `brain_join()` resolve their join
   keys with `ggseg.formats::resolve_join_keys()`, the same rule ggseg3d uses,
   so the three cannot drift apart. `label` is now taken on its own when the
