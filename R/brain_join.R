@@ -37,7 +37,11 @@ brain_join <- function(data, atlas, by = NULL) {
   # object whenever the atlas carries geometry, so the work would be thrown
   # away -- and its unmatched-data warning emitted -- before failing.
   if ("geometry" %in% names(atlas)) {
-    require_sf("brain_join()")
+    ggseg.formats::require_sf(
+      "brain_join()",
+      "Or drop the atlas geometry first; {.fn brain_join} needs it only to
+       return an {.cls sf} object."
+    )
   }
 
   if (is.null(by)) {

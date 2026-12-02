@@ -156,7 +156,10 @@ geom_brain_sf <- function(
       "`ggplot2::geom_sf()` for an sf workflow."
     )
   )
-  require_sf("geom_brain_sf()")
+  ggseg.formats::require_sf(
+    "geom_brain_sf()",
+    "Or use {.fn geom_brain}, the polygon default."
+  )
   atlas <- ggseg.formats::as_ggseg_atlas(atlas)
   if (is.null(position)) {
     position <- make_position_brain_sf()
