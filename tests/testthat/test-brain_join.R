@@ -27,7 +27,10 @@ describe("brain_join", {
   it("joins only on atlas keys, not every shared column", {
     atlas <- as.data.frame(dk())
     # Any shared non-key column does, so this does not rot if dk() drops lobe.
-    extra <- setdiff(names(atlas), c(brain_join_keys(), "geometry"))
+    extra <- setdiff(
+      names(atlas),
+      c(ggseg.formats::brain_join_keys(), "geometry")
+    )
     skip_if_not(length(extra) > 0)
     # `lobe` is shared but is not a join key: treating it as one matched only
     # the regions whose lobe happened to agree, and dropped the rest.

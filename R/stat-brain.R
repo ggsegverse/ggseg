@@ -172,20 +172,6 @@ restore_key_columns <- function(data, keys) {
 }
 
 
-#' The columns `geom_brain()` joins user data to the atlas on
-#'
-#' The single source of truth for the join keys, deliberately a subset of the
-#' atlas metadata columns. `label` comes first: it is the ecosystem's canonical
-#' matching key (unique per atlas row, hemisphere-qualified) and the key atlas
-#' palettes are built on. Every key a `data` frame carries is used, so data
-#' keyed on `region` still joins.
-#' @keywords internal
-#' @noRd
-brain_join_keys <- function() {
-  c("label", "region", "hemi")
-}
-
-
 #' Atlas metadata columns of a flattened atlas
 #'
 #' Every column of `flat` except the polygon geometry and internal bookkeeping,
