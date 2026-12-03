@@ -2,6 +2,18 @@
 
 ## ggseg (development version)
 
+- The private `order_context_first()` is gone; the draw-order rule now
+  comes from
+  [`ggseg.formats::draw_context_first()`](https://ggsegverse.github.io/ggseg.formats/reference/draw_context_first.html),
+  so context is decided in one place for the whole ecosystem.
+
+- The private
+  `has_sf()`/[`require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.html)
+  pair is gone; the sf guard now comes from
+  [`ggseg.formats::require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.html),
+  which takes the “use this instead” pointer as an argument so each
+  package keeps naming its own route.
+
 - [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md),
   [`geom_brain_text()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
   and
