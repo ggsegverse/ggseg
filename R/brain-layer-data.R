@@ -33,7 +33,6 @@ brain_layer_data <- function(plot, context = FALSE) {
     logical(1)
   ))
   if (length(idx) == 0 && !context && length(plot$layers) > 0) {
-    # The deprecated sf path tags no layer, and adds only one.
     return(ggplot2::layer_data(plot, 1L))
   }
   if (length(idx) == 0) {

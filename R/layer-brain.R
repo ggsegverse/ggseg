@@ -62,9 +62,7 @@ LayerBrainSf <- ggproto(
 
       data <- brain_join(dt, atlas)
 
-      # Rows whose join key matched no atlas region come back with empty
-      # geometry and cannot be drawn. brain_join() has already warned about
-      # them by name, so they are only dropped here.
+      # Rows matching no atlas region come back with empty geometry.
       merged <- !sf::st_is_empty(data$geometry)
       if (!all(merged)) {
         data <- data[merged, ]

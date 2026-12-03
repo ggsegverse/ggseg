@@ -33,9 +33,8 @@ brain_join <- function(data, atlas, by = NULL) {
   atlas <- atlas_or_frame_input(atlas)
   atlas <- as.data.frame(atlas)
 
-  # Guard up front rather than after the join: the return value is an sf
-  # object whenever the atlas carries geometry, so the work would be thrown
-  # away -- and its unmatched-data warning emitted -- before failing.
+  # Guard before the join: the result is sf whenever the atlas has
+  # geometry, so the work would be thrown away.
   if ("geometry" %in% names(atlas)) {
     ggseg.formats::require_sf(
       "brain_join()",
@@ -45,12 +44,6 @@ brain_join <- function(data, atlas, by = NULL) {
   }
 
   if (is.null(by)) {
-    # ggseg.formats owns which columns are keys, so geom_brain(), this and
-    # geom_brain_text() cannot drift apart. It restricts to the atlas join
-    # keys -- an incidental shared classification column such as `lobe` would
-    # otherwise become a key and silently drop most matches
-    # (ggsegverse/ggseg#217) -- and takes `label` alone when the data has it,
-    # since it is unique and a stale `region` beside it would match nothing.
     by <- ggseg.formats::resolve_join_keys(data, atlas, arg = "data")
     cli::cli_inform("Merging atlas and data by {.field {by}}.")
   }

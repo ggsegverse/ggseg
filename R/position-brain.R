@@ -40,8 +40,6 @@ reposition_brain <- function(
   ncol = NULL,
   views = NULL
 ) {
-  # Validate before the sf guard: a bad nrow/ncol combination is wrong whether
-  # or not sf is installed, and "install sf" would hide the real mistake.
   validate_grid_args(position, nrow, ncol)
   ggseg.formats::require_sf(
     "reposition_brain()",
@@ -460,8 +458,7 @@ nearest_values <- function(x, available) {
       function(a) {
         short <- if (nchar(a) <= nchar(v)) a else v
         long <- if (nchar(a) <= nchar(v)) v else a
-        # A one- or two-character pattern fuzzily matches everything, which
-        # would suggest the whole atlas instead of a near miss.
+        # A one- or two-character pattern fuzzily matches everything.
         nchar(short) >= 4 &&
           length(agrep(short, long, max.distance = 0.2, ignore.case = TRUE)) > 0
       },

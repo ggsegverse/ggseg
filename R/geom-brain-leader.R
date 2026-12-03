@@ -67,9 +67,6 @@ brain_text_geom <- function(parent, name) {
   ggproto(
     name,
     parent,
-    # `segment.colour` and `segment.linewidth` are aesthetics rather than
-    # parameters, so a figure can accent one label's connector differently
-    # from another's. `NA` colour means "whatever colour the text is".
     default_aes = {
       defaults <- parent$default_aes
       defaults$hjust <- NA
@@ -78,12 +75,7 @@ brain_text_geom <- function(parent, name) {
       defaults$segment.linewidth <- 0.4
       defaults
     },
-    # ggplot2 reads a geom's parameters off `draw_group` whenever `draw_panel`
-    # takes `...`, which ours must in order to pass the rest through, so the
-    # connector's own arguments are invisible to it. `extra_params` is what
-    # lets `layer()` accept them; `parameters()` is what stops
-    # `Geom$draw_layer()` filtering them back out before `draw_panel()` runs,
-    # because it filters on `parameters()` with `extra = FALSE`.
+    # ggplot2 reads parameters off draw_group when draw_panel takes `...`.
     extra_params = c(parent$extra_params, connector_params),
     parameters = function(self, extra = FALSE) {
       union(parent$parameters(extra), connector_params)
@@ -141,8 +133,7 @@ justify_away_from_anchor <- function(data, nudged) {
   }
 
   from_direction <- function(delta) {
-    # `TRUE ~` rather than `.default =`, which needs dplyr 1.1 and the
-    # package floors on 1.0.
+    # `TRUE ~` not `.default =`: the latter needs dplyr 1.1, floor is 1.0.
     dplyr::case_when(delta > 0 ~ 0, delta < 0 ~ 1, TRUE ~ 0.5)
   }
 
