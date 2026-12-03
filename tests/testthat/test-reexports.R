@@ -36,21 +36,14 @@ describe("re-exported ggseg.formats accessors (ggseg#183)", {
     "legacy_region_map"
   )
 
-  # Accessors deliberately left behind, each with the reason. A name here is
-  # a decision on record; a name in neither vector is an oversight, which is
-  # what the partition test below turns into a failure.
+  # Deliberately left behind: a name here is a decision on record.
   not_reexported <- c(
     brain_labels = "deprecated in ggseg.formats",
     brain_regions = "deprecated in ggseg.formats",
     brain_views = "deprecated in ggseg.formats"
   )
 
-  # ggseg.formats groups its read-only accessors with `@family atlas
-  # accessors`, which roxygen writes into every topic as a \concept. Reading
-  # the set from there rather than restating it is the point: a new accessor
-  # in ggseg.formats then lands in neither vector above and fails, instead of
-  # being quietly missing from ggseg for a release. That is not hypothetical
-  # -- `is_atlas_sf()` and `is_atlas_polygon()` were missing exactly this way.
+  # ggseg.formats groups read-only accessors with @family.
   formats_accessors <- function() {
     rd_parts <- function(rd, what) {
       tags <- vapply(

@@ -1,7 +1,4 @@
 # sf-optional annotate_brain ----
-#
-# Mirror of annotate_brain() for the polygon path. Computes label positions
-# from flat polygon data using range() instead of sf::st_bbox.
 
 #' Add view labels to a polygon-path brain plot
 #'

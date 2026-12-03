@@ -1,7 +1,4 @@
-# The label layer is the last one added. `layer_data()` rather than
-# `get_layer_data()`: the latter arrived in ggplot2 4.0 and this package
-# declares `ggplot2 (>= 3.3)`, so CI installing the newest ggplot2 would have
-# hidden a floor the tests quietly broke.
+# The label layer is added last.
 label_layer_data <- function(plot) {
   ggplot2::layer_data(plot, i = length(plot$layers))
 }
@@ -9,10 +6,7 @@ label_layer_data <- function(plot) {
 
 describe("brain_label_anchors()", {
   it("puts the anchor inside the region, not at its centroid", {
-    # The whole reason this is not `mean(x), mean(y)`: a crescent region has
-    # its centroid outside itself, which prints the name on a neighbour.
-    # Measured on the bundled atlases, a centroid falls outside its own shape
-    # for 9% of `dk` and 41% of `tracula` shapes.
+    # Not mean(x), mean(y): a crescent's centroid is outside it.
 
     for (name in c("dk", "aseg", "tracula")) {
       atlas <- getExportedValue("ggseg.formats", name)()
@@ -55,8 +49,7 @@ describe("brain_label_anchors()", {
   })
 
   it("names no context geometry", {
-    # The backdrop is anatomy without a name; labelling it would write `NA`
-    # across the medial wall.
+    # The backdrop is anatomy without a name.
     anchors <- brain_label_anchors(ggseg.formats::dk())
     core <- ggseg.formats::atlas_core(ggseg.formats::dk())
 
@@ -80,8 +73,7 @@ describe("geom_brain_text()", {
   drawn <- label_layer_data
 
   it("takes its atlas from the brain layer it follows", {
-    # The point of the layer: the plot already says which atlas it draws, and
-    # a label layer that disagreed with it would be drawing another brain.
+    # A label layer that names the atlas says nothing new.
     plot <- ggplot2::ggplot() +
       geom_brain(atlas = ggseg.formats::dk(), hemi = "left") +
       geom_brain_text()
@@ -158,8 +150,7 @@ describe("geom_brain_text()", {
       geom_brain(atlas = ggseg.formats::dk()) +
       geom_brain_text(data = data.frame(roi = "insula"))
 
-    # The key rule is ggseg.formats::resolve_join_keys() now, so pin its
-    # condition class rather than wording this package no longer owns.
+    # The key rule is resolve_join_keys(); pin its condition class.
     expect_error(
       ggplot2::ggplot_build(plot),
       class = "ggseg_no_join_keys"
@@ -191,8 +182,7 @@ describe("nudge_label_anchors()", {
   }
 
   it("records where the label came from before moving it", {
-    # The recorded anchor is the whole mechanism: it is what the leader line
-    # is drawn to and what the justification is derived from.
+    # The recorded anchor is what the leader line is drawn to.
     moved <- nudge_label_anchors(anchors(), list(x = 5, y = -7))
 
     expect_identical(moved$x_orig, c(10, 20))
@@ -202,8 +192,7 @@ describe("nudge_label_anchors()", {
   })
 
   it("leaves no trace at all when nothing is nudged", {
-    # Absence of the column is what makes the connector disable itself, so an
-    # un-nudged label must not merely have x_orig == x.
+    # Absence of the column disables the connector.
     untouched <- nudge_label_anchors(anchors(), list(x = 0, y = 0))
 
     expect_false(any(c("x_orig", "y_orig") %in% names(untouched)))
@@ -241,8 +230,7 @@ describe("justify_away_from_anchor()", {
   }
 
   it("turns the text away from the region it points at", {
-    # A label nudged left reads as belonging to its region only if its right
-    # edge is the end nearest the line.
+    # A label nudged left reads correctly only from its right edge.
     expect_identical(drawn(dx = -5, dy = 0)$hjust, 1)
     expect_identical(drawn(dx = 5, dy = 0)$hjust, 0)
     expect_identical(drawn(dx = 0, dy = -5)$vjust, 1)
@@ -271,11 +259,7 @@ describe("justify_away_from_anchor()", {
 
 describe("the label geoms", {
   it("declares the connector's arguments as its own parameters", {
-    # ggplot2 filters a geom's parameters twice, and the second filter reads
-    # `parameters(extra = FALSE)`. Declaring them only in `extra_params`
-    # cleared the first filter -- so the "unknown parameter" warning stopped
-    # -- while the second still dropped them, and the line drew default
-    # padding in default black. This is that contract, stated once.
+    # ggplot2 filters a geom's parameters twice.
     for (geom in list(GeomBrainText, GeomBrainLabel)) {
       expect_true(all(connector_params %in% geom$parameters()))
       expect_true(all(connector_params %in% geom$parameters(extra = TRUE)))
@@ -283,9 +267,7 @@ describe("the label geoms", {
   })
 
   it("takes the connector's colour and width as aesthetics", {
-    # Parameters would force every connector in a plot to look the same.
-    # As aesthetics they can be mapped, so one label can be accented and the
-    # rest left quiet.
+    # As parameters every connector in a plot would look the same.
     for (geom in list(GeomBrainText, GeomBrainLabel)) {
       expect_true(all(
         c("segment.colour", "segment.linewidth") %in% geom$aesthetics()
@@ -302,8 +284,7 @@ describe("the label geoms", {
 
 describe("segment_colour()", {
   it("falls back to the colour of the text it belongs to", {
-    # What makes the aesthetic optional: say nothing about the connector and
-    # it still matches its own label rather than turning up black.
+    # Say nothing about the connector and it still matches.
     quiet <- data.frame(colour = c("red", "blue"), segment.colour = NA)
 
     expect_identical(segment_colour(quiet), c("red", "blue"))
@@ -340,8 +321,7 @@ describe("makeContent.brain_leader()", {
     )
   }
 
-  # Millimetres do not exist without a device, and `convertX()` returns a
-  # plausible wrong number rather than erroring when there is none.
+  # Millimetres need a device; convertX() otherwise returns a wrong number.
   on_a_device <- function(code) {
     grDevices::pdf(NULL)
     on.exit(grDevices::dev.off(), add = TRUE)
@@ -370,8 +350,7 @@ describe("makeContent.brain_leader()", {
   })
 
   it("draws nothing rather than a stub", {
-    # A barely-nudged label sits on its own region; a 1mm line into it is
-    # noise, which is why ggrepel has min.segment.length at all.
+    # A 1mm line into its own region is noise.
     content <- on_a_device(grid::makeContent(leader(label_x = 0.102)))
 
     expect_length(content$children, 0)
@@ -407,8 +386,7 @@ describe("geom_brain_text(nudge_x=, nudge_y=)", {
   }
 
   it("carries the recorded anchor through to the geom", {
-    # ggplot2 drops any column the mapping does not claim, so the anchor only
-    # survives because `default_label_mapping()` maps it.
+    # ggplot2 drops any column the mapping does not claim.
     drawn <- label_layer_data(
       nudged_plot(nudge_x = c(0, -40), nudge_y = c(0, -30))
     )
@@ -418,9 +396,7 @@ describe("geom_brain_text(nudge_x=, nudge_y=)", {
   })
 
   it("moves each label by the nudge written beside it", {
-    # `merge()` returns rows in key order, so a nudge vector written against
-    # the caller's own row order landed on the wrong labels: a region asked to
-    # move up moved down instead, silently and only visibly in the render.
+    # merge() returns rows in key order, not the caller's.
     drawn <- label_layer_data(
       ggplot2::ggplot() +
         geom_brain(
@@ -441,8 +417,7 @@ describe("geom_brain_text(nudge_x=, nudge_y=)", {
   })
 
   it("moves a region the same way in every view it is drawn in", {
-    # One row written by the caller is one nudge, however many anchors that
-    # row turns into.
+    # One row written by the caller is one nudge.
     drawn <- label_layer_data(
       ggplot2::ggplot() +
         geom_brain(atlas = ggseg.formats::dk(), hemi = "left") +
@@ -491,10 +466,7 @@ describe("geom_brain_text(nudge_x=, nudge_y=)", {
   })
 
   it("renders the connector the way it was asked to", {
-    # The end-to-end half of the parameters contract. A styled connector is
-    # the only evidence that does not depend on ggplot2's internal shape:
-    # when these arguments were silently dropped, two plots differing only in
-    # `segment.colour` and `segment.linewidth` rendered byte-identically.
+    # The end-to-end half of the parameters contract.
     expect_brain_doppelganger(
       "styled leader line",
       nudged_plot(
@@ -510,10 +482,7 @@ describe("geom_brain_text(nudge_x=, nudge_y=)", {
 })
 
 describe("a region-keyed label respects the hemisphere", {
-  # `dk` names its parcels anatomically, so `region` is shared between the
-  # sides and `hemi` is the only thing that separates them. Keying on
-  # `region` alone drew a left-only row's text on the right hemisphere too --
-  # a left/right error, not a cosmetic one.
+  # `dk` names parcels anatomically, so `region` is shared across sides.
   it("labels only the hemisphere the data names", {
     anchors <- brain_label_anchors(dk())
     region <- anchors$region[!is.na(anchors$hemi)][1]

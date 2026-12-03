@@ -31,10 +31,6 @@ brain_test_plot <- function(
   position = NULL,
   na.value = "grey"
 ) {
-  # An atlas carrying the class but failing its own constructor needs to be
-  # told why: "must be a <ggseg_atlas>" reads as a wrong-argument mistake
-  # when what it means is that this atlas was built against an older core
-  # schema. `as_ggseg_atlas()` chains the constructor's own error.
   atlas <- ggseg.formats::as_ggseg_atlas(atlas)
 
   if (is.null(position)) {
@@ -54,9 +50,6 @@ brain_test_plot <- function(
     ) +
     ggplot2::theme_void()
 
-  # `atlas_plot_palette()` rather than the stored palette: an atlas may ship
-  # none, or ship one that cannot tell its regions apart, and drawing is
-  # where that is resolved into colours.
   palette <- ggseg.formats::atlas_plot_palette(atlas)
   if (!is.null(palette)) {
     p <- p +

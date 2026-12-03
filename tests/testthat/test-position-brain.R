@@ -460,8 +460,7 @@ describe("position_brain_sf() grid validation", {
 
 describe("validate_grid_args()", {
   it("rejects a layout formula combined with nrow/ncol", {
-    # `position_brain(hemi ~ view, nrow = 2)` used to be byte-identical to
-    # `position_brain(nrow = 2)`: the formula was silently discarded.
+    # These used to be byte-identical, which hid the grid path.
     expect_error(position_brain(hemi ~ view, nrow = 2), "cannot be combined")
     expect_error(position_brain(hemi ~ view, ncol = 3), "cannot be combined")
   })
@@ -528,9 +527,7 @@ describe("select_views()", {
   })
 
   it("accepts a view in any case, as the atlas verbs do", {
-    # ggseg.formats::atlas_view_keep(dk(), "LATERAL") keeps lateral, so a
-    # capitalised view here must select, not abort. Before the fix this
-    # errored with ggseg_no_matching_views.
+    # atlas_view_keep() keeps a capitalised view; this path must too.
     kept <- expect_no_warning(select_views(layout, c("C", "A")))
     expect_identical(kept$view, c("c", "a", "a"))
     expect_identical(kept$id, c(3L, 1L, 4L))
@@ -582,9 +579,7 @@ describe("atlas_type_of()", {
   })
 
   it("rejects a frame mixing atlas types", {
-    # reposition_brain() takes arbitrary sf data, so a row-bound cortical +
-    # subcortical frame is reachable; default_order() used to hit a bare
-    # "condition has length > 1" there.
+    # reposition_brain() takes arbitrary sf data.
     mixed <- data.frame(type = c("cortical", "subcortical"))
     expect_error(atlas_type_of(mixed), "cannot mix atlas types")
     expect_error(default_order(mixed), "cannot mix atlas types")
@@ -630,8 +625,7 @@ describe("split_data_grid() cells", {
 
 describe("parse_formula_vars()", {
   it("drops only the `.` placeholder", {
-    # grepl(".", fixed = TRUE) dropped every name containing a dot, so a
-    # user column like `my.col` vanished from the layout.
+    # grepl(".", fixed = TRUE) dropped every name containing a dot.
     expect_identical(parse_formula_vars(my.col ~ view), c("my.col", "view"))
     expect_identical(parse_formula_vars(hemi ~ .), "hemi")
     expect_identical(parse_formula_vars(. ~ view), "view")

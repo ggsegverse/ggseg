@@ -226,8 +226,6 @@ LayerBrainText <- ggproto(
     anchors <- select_labelled_regions(anchors, user_data)
     anchors <- nudge_label_anchors(anchors, self$brain_nudge)
 
-    # `setup_layer()` hands back the data the layer will draw; the mapping is
-    # settled on `self`, which is the environment the layer keeps.
     self$computed_mapping <- default_label_mapping(
       self$computed_mapping,
       anchors
@@ -262,10 +260,7 @@ select_labelled_regions <- function(anchors, user_data) {
     return(anchors)
   }
 
-  # Every join key the data carries, as `geom_brain()` uses them -- not the
-  # first one. Keying on `region` alone put a left-hemisphere row's text on
-  # the right hemisphere too, because an anatomically named parcellation
-  # shares `region` between the sides and `hemi` is what tells them apart.
+  # Every join key the data carries: `region` alone crosses hemispheres.
   key <- ggseg.formats::resolve_join_keys(user_data, anchors, arg = "data")
   if (!any(c("label", "region") %in% key)) {
     cli::cli_abort(c(
@@ -274,10 +269,7 @@ select_labelled_regions <- function(anchors, user_data) {
     ))
   }
 
-  # `.brain_row` is the caller's own row order, which `merge()` destroys and
-  # which a per-label `nudge_x` is written against. A region drawn in four
-  # views becomes four anchors that all belong to the one row the caller
-  # wrote, so the nudge follows the row, not the anchor.
+  # `.brain_row` is the caller's row order, which merge() destroys.
   user_data[[".brain_row"]] <- seq_len(nrow(user_data))
   named <- merge(anchors, user_data, by = key, suffixes = c("", ".data"))
   if (nrow(named) == 0) {
@@ -305,8 +297,6 @@ nudge_label_anchors <- function(anchors, nudge) {
     return(anchors)
   }
 
-  # One nudge per row the caller wrote, so a region drawn in several views
-  # moves the same way in each, and a count mismatch is their row count.
   row <- anchors$.brain_row %||% seq_len(nrow(anchors))
   wanted <- max(row)
 
@@ -384,8 +374,6 @@ brain_label_anchors <- function(
   })
   anchors <- do.call(rbind, anchors)
 
-  # A region split across pieces -- an island, a region crossing a view seam --
-  # is named once, on the piece with room to carry it.
   anchors <- anchors[order(-anchors$.area), , drop = FALSE]
   anchors <- anchors[!duplicated(anchors[, c("label", "view")]), , drop = FALSE]
   rownames(anchors) <- NULL

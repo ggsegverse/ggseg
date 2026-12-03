@@ -300,8 +300,7 @@ describe("brain_grob", {
 
 describe("geom_brain_sf() unmerged data", {
   it("warns once and drops the unmatched rows", {
-    # The layer used to repeat brain_join()'s warning with a worse message,
-    # via an emptiness test written as `length(!is.na(x)) > 0`.
+    # The layer used to repeat brain_join()'s warning, worse.
     withr::local_options(lifecycle_verbosity = "quiet")
     dt <- data.frame(region = c("precentral", "not_a_region"), p = c(1, 2))
     p <- ggplot2::ggplot() +
@@ -322,8 +321,7 @@ describe("default atlas fill", {
 
     expect_false(all(fills == "grey"))
     expect_true(all(setdiff(fills, "grey") %in% toupper(palette)))
-    # ggplot2's hue ramp would be as many distinct colours as there are
-    # labels; the dk palette shares a colour between hemispheres.
+    # ggplot2's hue ramp would give one colour per label.
     expect_lt(length(fills), length(palette))
   })
 
@@ -423,9 +421,7 @@ describe("default atlas fill", {
 
 describe("an sf-backed atlas", {
   it("deprecation-warns, because it is converted on every build", {
-    # `lifecycle_verbosity` is forced because the notice is throttled to once
-    # per session otherwise, and the suite's order would decide whether this
-    # test sees it.
+    # `lifecycle_verbosity` is forced: the notice is throttled per session.
     withr::local_options(lifecycle_verbosity = "warning")
     atlas <- suppressWarnings(ggseg.formats::as_sf_atlas(ggseg.formats::dk()))
 

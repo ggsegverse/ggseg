@@ -55,11 +55,6 @@ annotate_brain <- function(
 ) {
   atlas <- ggseg.formats::as_ggseg_atlas(atlas)
 
-  # Only an explicit `PositionBrain` ggproto selects the deprecated sf
-  # renderer. Everything else -- a spec, a formula, "horizontal"/"vertical",
-  # "identity", NULL -- is coerced the same way `geom_brain()` coerces it, so
-  # the two exports cannot disagree about one `position` value (and a string
-  # no longer drags an sf-free install into `require_sf()`).
   annotate_fn <- if (inherits(position, "PositionBrain")) {
     annotate_brain_sf
   } else {

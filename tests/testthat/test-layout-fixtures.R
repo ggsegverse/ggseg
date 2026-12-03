@@ -64,9 +64,7 @@ describe("layout fixtures", {
 })
 
 describe("layout fixtures still discriminate between permutations", {
-  # The point of the subsetted fixtures is smaller snapshots, not weaker ones.
-  # If two permutations placed the views identically their snapshots would be
-  # identical too, and the permutation matrix would be testing nothing.
+  # Subsetted fixtures mean smaller snapshots, not weaker ones.
   signatures <- function(atlas, permutations) {
     vapply(
       permutations,
@@ -91,8 +89,7 @@ describe("layout fixtures still discriminate between permutations", {
   })
 
   it("rejects an ncol that collapses onto nrow = 2", {
-    # tracula has 5 views, so `ncol = 3` would describe the same 2x3 grid as
-    # `nrow = 2`: the pair that used to be snapshotted asserted nothing.
+    # tracula has 5 views, so ncol = 3 describes the same 2x3 grid.
     sigs <- signatures(tracula_fixture(), slice_layout_permutations(ncol = 3))
     expect_gt(anyDuplicated(sigs), 0L)
   })

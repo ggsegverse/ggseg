@@ -109,9 +109,7 @@ describe("scale_fill_brain_manual", {
 describe("the scale_brain2 variants", {
   pal <- c("region1" = "#FF0000", "region2" = "#00FF00")
 
-  # Defunct in 2.2.1.9027, deprecated since 1.7.0. They error rather than
-  # forwarding, and the error has to name the replacement: a build script
-  # written in the 1.x days is the caller that meets it.
+  # Defunct in 2.2.1.9027, deprecated since 1.7.0.
   it("scale_brain2 is defunct and names its replacement", {
     expect_error(
       scale_brain2(palette = pal),
@@ -139,8 +137,7 @@ describe("the scale_brain2 variants", {
     expect_error(scale_color_brain2(palette = pal), "scale_color_brain_manual")
   })
 
-  # Kept warning on purpose: 10 atlas data-raw scripts still call this one,
-  # and updating them is parked atlas work.
+  # Kept warning on purpose: 10 atlas data-raw scripts still call it.
   it("scale_fill_brain2 still warns and delegates", {
     lifecycle::expect_deprecated(scale_fill_brain2(palette = pal))
     scale <- suppressWarnings(scale_fill_brain2(palette = pal))
@@ -194,9 +191,7 @@ describe("scale_labs_brain", {
 
 describe("scale_continous_brain", {
   it("resolves the y scale at its default aesthetics", {
-    # `aesthetics = c("y", "x")` used to reach adapt_scales() unmatched, where
-    # the vector turned the terminal `[[` into recursive indexing and silently
-    # yielded NULL. The default must behave exactly like scale_y_brain().
+    # `aesthetics = c("y", "x")` used to recurse in adapt_scales().
     expect_identical(
       scale_continous_brain(dk(), position = "stacked")$breaks,
       scale_y_brain(position = "stacked")$breaks
@@ -219,8 +214,7 @@ describe("scale_continous_brain", {
 
 describe("atlas_palette_by_name()", {
   it("rejects a name that is some other visible function", {
-    # match.fun() resolved anything, so scale_brain("mean") failed inside
-    # mean.default with no mention of atlases.
+    # match.fun() resolved anything, failing inside mean.default.
     expect_error(atlas_palette_by_name("mean"), "brain atlas function")
     expect_error(atlas_palette_by_name("mean"), "dk")
   })
@@ -265,8 +259,7 @@ describe("warn_palette_key_mismatch()", {
   })
 
   it("fires at build time for a region-mapped deprecated scale", {
-    # aes(fill = region) with a label-keyed palette greyed the whole plot
-    # with no signal at all.
+    # aes(fill = region) with a label-keyed palette greyed the plot.
     withr::local_options(lifecycle_verbosity = "quiet")
     p <- ggplot2::ggplot() +
       geom_brain(

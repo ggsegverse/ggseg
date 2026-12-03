@@ -254,8 +254,7 @@ scale_continous_brain <- function(
   position = "dispersed",
   aesthetics = c("y", "x")
 ) {
-  # match.arg() must run first: a vector `aesthetics` makes adapt_scales()'s
-  # terminal `[[` indexing recursive, which silently yields NULL breaks.
+  # match.arg() first: a vector `aesthetics` recurses in adapt_scales().
   aesthetics <- match.arg(aesthetics)
   positions <- adapt_scales(atlas, position, aesthetics)
   func <- switch(
@@ -323,9 +322,6 @@ atlas_palette_by_name <- function(name, ...) {
     ))
   }
 
-  # Resolved rather than stored: a palette is optional, and
-  # `scale_fill_brain()` on an atlas that ships none should still colour the
-  # regions instead of failing on a NULL.
   ggseg.formats::atlas_plot_palette(atlas)
 }
 

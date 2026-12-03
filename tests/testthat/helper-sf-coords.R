@@ -1,9 +1,6 @@
 library(testthat)
 
-# The sf coordinate path these two functions implement is the oracle the
-# polygon renderer is checked against: test-ggseg-adapt_scales.R asserts the
-# polygon path reproduces sf-derived coordinates exactly. Nothing in R/ calls
-# them, so they live here rather than shipping as unreachable package code.
+# The sf coordinate path is the oracle the polygon renderer copies.
 
 to_coords <- function(x, n) {
   cols <- c(".long", ".lat", ".subid", ".id", ".poly", ".order")
@@ -38,9 +35,7 @@ sf2coords <- function(x) {
   dt
 }
 
-# Mocking the whole sf coordinate surface, rather than one internal, is what
-# makes "the scales need no sf" a claim about the code under test instead of a
-# claim about a function the test itself supplies.
+# Mocking the whole sf surface is what makes the comparison honest.
 local_sf_unusable <- function(.env = parent.frame()) {
   reject <- function(...) stop("the sf coordinate path was used")
   local_mocked_bindings(

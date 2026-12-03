@@ -1,19 +1,4 @@
 # sf-optional position machinery ----
-#
-# Parallel implementations of the position primitives in position-brain.R for
-# row-per-point polygon data (the polygon path produced by
-# prepare_polygon_atlas). Where the sf path operates on `df$geometry` as sfc
-# and uses `sf::st_bbox`, these operate on `df$x`/`df$y` and use base
-# `range()` — no sf needed.
-#
-# Naming: helpers carry the `_flat` suffix to distinguish them from their sf
-# counterparts. Stacking helpers return `list(df = combined, box = c(xmin,
-# ymin, xmax, ymax))` so the rest of the pipeline reads the same fields.
-#
-# Layouts are applied at flatten time (inside prepare_polygon_atlas()) rather
-# than via a ggproto Position. That side-steps ggplot2's aesthetic-stripping
-# of non-standard columns (type / view / hemi), which the sf path's custom
-# LayerBrainSf avoids by declaring those columns as aesthetics.
 
 #' Bounding box of flat polygon coords
 #'

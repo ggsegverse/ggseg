@@ -40,9 +40,7 @@ describe("the collapse warning through a built plot", {
   }
 
   it("stays silent for a bare atlas plot", {
-    # The atlas identity rows that drive the stat are not unique on
-    # region/hemi, so the `has_data = FALSE` guard is what keeps a bare
-    # geom_brain() from warning. Without it every atlas plot would warn.
+    # The identity rows are not unique on region/hemi.
     flat <- prepare_polygon_atlas(dk())
     identity_rows <- unique(flat[, atlas_metadata_cols(flat), drop = FALSE])
     expect_gt(anyDuplicated(identity_rows[, c("region", "hemi")]), 0)

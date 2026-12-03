@@ -1,11 +1,4 @@
 # Shared, coordinate-agnostic view layout ----
-#
-# The sf path (position-brain.R) and the polygon path (position-brain-polygon.R)
-# arrange an atlas's view groups into a uniform grid with the *same* algorithm:
-# gather each group to the cell origin, centre it in a cell sized to the largest
-# group, and shift it to its grid position. That is a single translation per
-# group, derivable from the group's bounding box alone — so the math lives here
-# once and each path supplies only how to read a bbox and how to translate.
 
 #' Per-group `(dx, dy)` offsets that tile view groups into uniform cells
 #'

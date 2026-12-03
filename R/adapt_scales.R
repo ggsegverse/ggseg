@@ -16,26 +16,18 @@ adapt_scales <- function(
   position = "dispersed",
   aesthetics = "labs"
 ) {
-  # The door for the exported `scale_x_brain()`/`scale_y_brain()`/
-  # `scale_labs_brain()` family, whose only job is to call this: they share one
-  # implementation, so they share one boundary.
   geobrain <- atlas_or_frame_input(geobrain, arg = "atlas")
   if (!is.data.frame(geobrain)) {
     geobrain <- atlas_scale_coords(geobrain)
   }
 
   atlas_type <- atlas_type_of(geobrain)
-  # The remainder of the vocabulary, not a copy of it: written out, the list
-  # silently loses whichever type ggseg.formats adds or renames next, and the
-  # omission shows up as an atlas being refused for no reason.
+  # The remainder of the vocabulary: written out, it would silently lose
+  # whichever type is added later.
   slice_types <- setdiff(ggseg.formats::atlas_types(), "cortical")
   if (identical(atlas_type, "cortical")) {
     adapt_scales_cortical(geobrain, position, aesthetics)
   } else if (atlas_type %in% slice_types) {
-    # Cerebellar atlases (e.g. suit()) are slice-based like subcortical ones,
-    # so their axes are labelled by view, not hemisphere. A white-matter
-    # atlas is a subcortical atlas in all but name -- same polygons, same
-    # slab views -- so it is drawn the same way.
     adapt_scales_subcortical(geobrain, position, aesthetics)
   } else {
     cli::cli_abort(c(
