@@ -119,10 +119,7 @@ describe("adapt_scales type dispatch", {
   })
 
   it("handles white-matter atlases like slice-based ones", {
-    # A white-matter atlas carries the same polygons and slab views a
-    # subcortical one does, so its axes are labelled by view. Built by
-    # relabelling a subcortical atlas rather than from scratch: the point is
-    # that the type reaches the same branch, not that the geometry differs.
+    # A white-matter atlas carries the same polygons and slab views.
     geo <- atlas_scale_coords(aseg())
     geo$type <- "white_matter"
 
@@ -135,8 +132,7 @@ describe("adapt_scales type dispatch", {
   })
 
   it("gives a white-matter atlas the same scales as a subcortical one", {
-    # The claim the branch makes. If white_matter fell through to the error, or
-    # the cortical branch, these would differ.
+    # The claim the branch makes.
     sub <- atlas_scale_coords(aseg())
     wm <- sub
     wm$type <- "white_matter"

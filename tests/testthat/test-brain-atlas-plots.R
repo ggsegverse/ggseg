@@ -1,7 +1,4 @@
-# The permutations render against the minimal fixtures from
-# helper-layout-fixtures.R rather than the full atlases: layout is about where
-# views land, and the full geometry only made the baselines big enough to push
-# the source tarball over CRAN's limit.
+# Renders against the minimal layout fixtures.
 
 describe("position_brain visual", {
   snapshot_each_permutation <- function(atlas_name, atlas_fun, permutations) {

@@ -144,8 +144,7 @@ describe("faceting without group_by (native via StatBrain)", {
 })
 
 describe("faceting on an atlas column subsets the atlas (not replicate)", {
-  # Faceting on hemi/view should draw one slice per panel, the way the
-  # pre-StatBrain renderer did -- not the whole brain in every panel.
+  # Faceting on hemi/view draws one slice per panel.
   panel_rows <- function(p) {
     d <- brain_regions_built(ggplot2::ggplot_build(p))
     as.integer(table(d$PANEL))
@@ -157,8 +156,7 @@ describe("faceting on an atlas column subsets the atlas (not replicate)", {
         geom_brain(atlas = dk(), show.legend = FALSE) +
         ggplot2::facet_wrap(~hemi)
     )
-    # panel_rows() reads the regions layer, so count the region rows only --
-    # the context backdrop is a layer of its own now.
+    # panel_rows() reads the regions layer only.
     flat <- prepare_polygon_atlas(ggseg.formats::as_polygon_atlas(dk()))
     full <- sum(!is.na(flat$region))
     expect_length(per, 2)
@@ -196,8 +194,7 @@ describe("faceting on an atlas column subsets the atlas (not replicate)", {
   })
 
   it("facets on a non-standard atlas core column (e.g. lobe)", {
-    # The atlas columns are derived from the flattened atlas, so any column the
-    # core carries (dk() has `lobe`) can be faceted on, not just a fixed list.
+    # Atlas columns are derived from the flattened atlas.
     flat <- prepare_polygon_atlas(ggseg.formats::as_polygon_atlas(dk()))
     skip_if_not("lobe" %in% names(flat))
     per <- panel_rows(
@@ -210,11 +207,7 @@ describe("faceting on an atlas column subsets the atlas (not replicate)", {
   })
 
   it("keeps the backdrop in every panel of a slice atlas (#217)", {
-    # dk()'s context carries a hemisphere (inferred from the lh_/rh_ label
-    # prefix), so only a slice atlas exposes this: aseg()'s backdrop belongs to
-    # no hemisphere, and faceting on `hemi` filed the whole silhouette into an
-    # extra, unlabelled NA panel -- leaving the parcels with nothing behind
-    # them. Reads the *context* layer: panel_rows() above would not notice.
+    # dk()'s context carries a hemisphere from the lh_/rh_ prefix.
     atlas <- ggseg.formats::aseg()
     flat <- prepare_polygon_atlas(ggseg.formats::as_polygon_atlas(atlas))
     context_rows <- is.na(flat$region)
@@ -254,8 +247,7 @@ describe("geom_brain() with no data (atlas identity drives the stat)", {
   })
 
   it("maps aes(fill = region) to the atlas's own regions without user data", {
-    # Regression: the atlas identity columns (region/label/hemi) must be
-    # available for aesthetics even when no data is supplied.
+    # Regression: atlas identity columns must reach aesthetics.
     b <- ggplot2::ggplot_build(
       ggplot2::ggplot() +
         geom_brain(
@@ -307,8 +299,7 @@ describe("restore_key_columns()", {
   })
 
   it("leaves data alone when no key travelled, including no keys at all", {
-    # paste0() with a zero-length `keys` returns the bare prefix, so an
-    # unguarded key_aes() selected a column that does not exist.
+    # paste0() with zero-length keys returns the bare prefix.
     data <- data.frame(v = 1)
     expect_identical(restore_key_columns(data, character(0)), data)
     expect_identical(restore_key_columns(data, c("label", "region")), data)

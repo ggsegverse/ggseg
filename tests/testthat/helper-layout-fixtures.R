@@ -1,22 +1,5 @@
 # Minimal atlases for the layout snapshots ----
-#
-# The `position_brain()` snapshots assert how views are *arranged*, not what the
-# regions look like. Rendering the full bundled atlases made those baselines
-# 7.3 MB, which pushed the source tarball past CRAN's 5 MB limit (R CMD check
-# does not police it: `tests/` is not installed). The permutations therefore
-# render against subsetted atlases built here at test time -- no committed
-# binary fixtures, no hand-rolled geometry, so the coordinate frames and view
-# structure stay those of the real atlases.
-#
-# Every view is retained, because views are what layout arranges. Within each
-# view a couple of regions per hemisphere are kept, so each panel is populated
-# and left/right stay distinguishable. The contextual silhouettes (`cortex`,
-# `cortex_`) are dropped: they carry most of the vertices -- 85% of tracula's --
-# and no layout information.
-#
-# `test-layout-fixtures.R` asserts both of those properties and that the
-# permutations still render to distinct layouts, which is what keeps the
-# smaller fixtures from making the snapshots vacuous.
+# Snapshots assert how views are arranged, not which regions appear.
 
 #' Labels to keep in a layout fixture
 #'

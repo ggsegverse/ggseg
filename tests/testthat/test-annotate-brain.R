@@ -1,8 +1,7 @@
 describe("extract_position_params", {
   it("extracts from PositionBrain object", {
     withr::local_options(lifecycle_verbosity = "quiet")
-    # Built through the non-validating constructor: this test is about reading
-    # the fields back, and position_brain_sf() rejects formula + nrow/ncol.
+    # Non-validating constructor: this reads fields back.
     pos <- make_position_brain_sf(
       hemi ~ view,
       nrow = 2,
@@ -178,9 +177,6 @@ describe("annotate_brain (polygon path)", {
 })
 
 describe("annotate_brain visual", {
-  # The view labels are placed from each view's post-layout bounding box, so the
-  # minimal fixtures from helper-layout-fixtures.R exercise the placement just
-  # as the full atlases did -- and keep the baselines small enough for CRAN.
   it("dk default with labels", {
     skip_on_cran()
     atlas <- dk_fixture()
@@ -242,9 +238,7 @@ describe("annotate_brain visual", {
 
 
 describe("annotate_brain() position coercion", {
-  # annotate_brain() used to send any non-spec `position` into the sf
-  # implementation, so a string or formula hard-failed on require_sf() for an
-  # argument form geom_brain() accepts. Both exports now coerce the same way.
+  # Any non-spec `position` used to reach the sf implementation.
   it("accepts a layout string without sf", {
     expect_s3_class(
       annotate_brain(dk(), position = "vertical"),

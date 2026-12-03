@@ -32,8 +32,7 @@ describe("brain_join", {
       c(ggseg.formats::brain_join_keys(), "geometry")
     )
     skip_if_not(length(extra) > 0)
-    # `lobe` is shared but is not a join key: treating it as one matched only
-    # the regions whose lobe happened to agree, and dropped the rest.
+    # `lobe` is shared but is not a join key.
     single <- data.frame(region = regs[1:3], lobe = "frontal", p = 1:3)
     result <- suppressMessages(brain_join(single, dk()))
     expect_identical(nrow(result), nrow(atlas))
@@ -44,10 +43,7 @@ describe("brain_join", {
   })
 
   it("joins on label alone when the data carries it", {
-    # ggseg.formats::resolve_join_keys() takes `label` by itself: it is unique
-    # per atlas row, so a `region` beside it can only remove matches. Joining
-    # by both meant a row with the right label and a stale region matched
-    # nothing and was dropped without a word.
+    # resolve_join_keys() takes `label` alone: unique per row.
     labs <- as.data.frame(dk())$label[1:3]
     stale <- data.frame(
       label = labs,

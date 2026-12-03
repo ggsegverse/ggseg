@@ -21,12 +21,8 @@ describe("brain_test_plot()", {
   })
 
   it("colours an atlas that ships no palette", {
-    # A palette is optional. Drawing is where that is resolved, and it is
-    # the only place that knows which labels are regions and which are
-    # backdrop, so it colours rather than leaving the atlas one flat shade.
     atlas <- dk()
-    # `set_atlas_palette()` cannot clear a palette, so this goes via the
-    # property.
+    # set_atlas_palette() cannot clear a palette.
     atlas@palette <- NULL
     p <- brain_test_plot(atlas)
 
@@ -40,11 +36,7 @@ describe("brain_test_plot()", {
   })
 
   it("says why an atlas with a broken core is rejected", {
-    # A structurally broken core is only reachable as a legacy list atlas --
-    # which is exactly what a published atlas built before ggseg.formats
-    # 3.0.0 is, and what this message exists to explain. A legacy `hemi`
-    # spelling is not broken: those atlases ship `vermis`, and the boundary
-    # normalises it rather than refusing the atlas.
+    # A structurally broken core is only reachable as a legacy list.
     atlas <- structure(
       as.list(dk()),
       class = c("cortical_atlas", "ggseg_atlas", "list")

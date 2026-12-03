@@ -141,13 +141,7 @@ describe("geom_brain_polygon()", {
     expect_gt(nrow(ggplot2::ggplot_build(p)$data[[1]]), 0)
   })
 
-  # The backdrop and the parcels are two layers of one pair, so they must crop
-  # to the SAME focus. Deriving the focus from the flag that says "this layer
-  # has user data" gave the context layer the whole atlas while the regions
-  # layer zoomed, so the grey silhouette no longer registered with the
-  # parcellation (ggsegverse/ggseg#217). Data goes on `ggplot()` here, not on
-  # the layer: with layer-level data the plot has no top-level data and the
-  # context layer never had a focus to lose.
+  # Backdrop and parcels are one pair: they must crop to the same frame.
   it("crops the backdrop and the parcels to the same focus", {
     regs <- unique(ggseg.formats::atlas_regions(aseg()))
     regs <- regs[!is.na(regs)][1:3]
@@ -166,10 +160,7 @@ describe("geom_brain_polygon()", {
       diff(range(built$data[[1]]$x))
     }
 
-    # With no user data the backdrop legitimately focuses on every label, so
-    # comparing against that is what distinguishes "focused on the user's three
-    # regions" from "ignored the user's data". Comparing against `zoom = FALSE`
-    # is NOT enough: the broken layout still narrows, just to the wrong focus.
+    # With no user data the backdrop focuses on every label.
     expect_lt(context_span(user), context_span(NULL))
   })
 })
@@ -204,8 +195,7 @@ describe("prepare_polygon_atlas()", {
     geom <- ggseg.formats::atlas_geom(poly)
     core_labels <- ggseg.formats::atlas_labels(poly)
     is_context <- !geom$label %in% core_labels
-    # No setter reorders stored geometry, so the reordering goes via the
-    # property.
+    # No setter reorders stored geometry.
     poly@data$geom <- geom[c(which(!is_context), which(is_context)), ]
 
     flat <- prepare_polygon_atlas(poly)
@@ -217,10 +207,7 @@ describe("prepare_polygon_atlas()", {
   })
 
   it("keeps the medial wall when filtering on hemi (ggseg#210)", {
-    # Contextual geometry holds no `core` row, so the join leaves its `hemi`
-    # NA and `NA %in% "right"` is FALSE. Filtering before the hemisphere is
-    # inferred dropped the medial wall, so `hemi = "right"` drew no backdrop
-    # at all while `position_brain("right lateral")` drew one.
+    # Context holds no `core` row, so its `hemi` joins as NA.
     core_labels <- ggseg.formats::atlas_labels(dk())
     flat <- prepare_polygon_atlas(dk(), hemi = "right")
     context <- unique(flat$label[!flat$label %in% core_labels])
@@ -243,11 +230,7 @@ describe("prepare_polygon_atlas()", {
 })
 
 describe("warn_unmatched_polygon_data() (ggseg#121)", {
-  # The polygon join keeps every atlas polygon via a left join, so a data row
-  # that matches no region (a typo, or the fully spelled-out `names` value used
-  # where the short `region` key is expected) is silently dropped. The
-  # setup_layer warning surfaces the mismatch. StatBrain does the join now; the
-  # warning helper is exercised directly plus through a built plot.
+  # A left join keeps every atlas polygon.
   poly <- ggseg.formats::as_polygon_atlas(dk())
   a_region <- sort(unique(ggseg.formats::atlas_regions(dk())))[1]
 
@@ -303,9 +286,7 @@ describe("warn_unmatched_polygon_data() (ggseg#121)", {
   })
 
   it("stays silent on correct top-level data", {
-    # The backdrop layer is built with `data = NULL`, which ggplot2 reads as
-    # "inherit the plot's data". Joining that against context rows matched
-    # nothing and reported every correct row as unmatched.
+    # `data = NULL` is read by ggplot2 as inherit the plot's data.
     data <- data.frame(
       region = sort(unique(ggseg.formats::atlas_regions(dk())))[1:4],
       p = seq(0.1, 0.4, by = 0.1)
@@ -320,10 +301,7 @@ describe("warn_unmatched_polygon_data() (ggseg#121)", {
 })
 
 describe("a `label` aesthetic is not mistaken for the join key", {
-  # `label` is both a ggplot2 aesthetic and the atlas's canonical join key, so
-  # deriving the keys a second time from the computed aesthetics joined on the
-  # user's text and lost every value. The keys now travel under internal
-  # aesthetic names (see key_aes()), so the two cannot collide at all.
+  # `label` is both an aesthetic and the canonical join key.
   regs <- sort(unique(ggseg.formats::atlas_regions(dk())))[1:4]
   data <- data.frame(
     region = regs,
@@ -365,9 +343,6 @@ describe("a `label` aesthetic is not mistaken for the join key", {
   })
 
   it("joins `label`-keyed data too, which the aesthetic used to overwrite", {
-    # The ecosystem keys on `label`, so this is the standard case, not a
-    # corner: the key column was replaced by the user's text before the stat
-    # joined on it and every value was lost.
     lbls <- sort(unique(ggseg.formats::atlas_labels(dk())))[1:4]
     keyed <- data.frame(label = lbls, v = seq_along(lbls), txt = "t")
     f <- fills(
@@ -395,9 +370,7 @@ describe("a `label` aesthetic is not mistaken for the join key", {
 
 describe("a facet column a mapping points elsewhere", {
   it("warns that the panels will follow the mapped values", {
-    # Keys are safe now that they travel under internal names, but a facet
-    # variable must keep its own name for ggplot2 to resolve the panels, so
-    # this collision is still real.
+    # A facet variable must keep its own name.
     lbls <- sort(unique(ggseg.formats::atlas_labels(dk())))[1:4]
     keyed <- data.frame(label = lbls, v = seq_along(lbls), txt = "t")
     expect_warning(
@@ -412,9 +385,7 @@ describe("a facet column a mapping points elsewhere", {
 })
 
 describe("an emptied `data` still draws the atlas", {
-  # A filter that matches nothing leaves a zero-row data.frame, which takes the
-  # no-user-data branch; the atlas's own rows do not carry the user's columns,
-  # so a mapping onto them failed to evaluate.
+  # A filter matching nothing takes the no-user-data path.
   it("renders rather than failing on the mapped column", {
     data <- data.frame(
       region = sort(unique(ggseg.formats::atlas_regions(dk())))[1:4],
@@ -434,9 +405,7 @@ describe("an emptied `data` still draws the atlas", {
 })
 
 describe("geom_brain() inherits top-level data and aes (ggseg#158)", {
-  # Regression test for ggsegverse/ggseg#158: data and aesthetics set in the
-  # top-level ggplot() call were dropped by the eager polygon build, so fill
-  # fell back to the region labels instead of the user's mapped values.
+  # Regression, ggseg#158: data and aes set in the top-level ggplot().
   fill_column <- function(p) {
     brain_regions_built(ggplot2::ggplot_build(p))$fill
   }
@@ -455,8 +424,7 @@ describe("geom_brain() inherits top-level data and aes (ggseg#158)", {
       ggplot2::scale_fill_viridis_c()
     # The bug threw "Discrete value supplied to a continuous scale" at build.
     expect_no_error(fills <- fill_column(p))
-    # A continuous scale resolves to many hex colours; unmatched context
-    # regions keep the scale's grey na.value.
+    # Unmatched context keeps the scale's NA colour.
     expect_gt(length(unique(grep("^#", fills, value = TRUE))), 2)
     # Fill must not fall back to the region labels.
     expect_false(any(
@@ -476,8 +444,7 @@ describe("geom_brain() inherits top-level data and aes (ggseg#158)", {
   })
 
   it("applies the atlas palette when no fill is mapped anywhere", {
-    # The default is the atlas's own palette, keyed on `label`; `grey` is only
-    # the na.value for rows the palette has no entry for (context regions).
+    # The default palette is keyed on `label`; grey is only na.value.
     p <- ggplot2::ggplot() + geom_brain(atlas = dk())
     fills <- unique(fill_column(p))
     expect_gt(length(fills), 1)
@@ -487,8 +454,7 @@ describe("geom_brain() inherits top-level data and aes (ggseg#158)", {
   })
 
   it("does not inject a discrete palette that fights a continuous fill", {
-    # Regression: plot-level continuous fill with no user scale used to error
-    # "Continuous value supplied to a discrete scale" from the injected palette.
+    # Regression: plot-level continuous fill with no scale used to error.
     mex <- labelled_values()
     expect_no_error(
       ggplot2::ggplot_build(
@@ -515,9 +481,7 @@ describe("geom_brain() inherits top-level data and aes (ggseg#158)", {
 })
 
 describe("geom_brain() backwards-compatibility with sf atlases", {
-  # The polygon flip kept geom_brain() working on atlas objects that pre-date
-  # the polygon representation: it decomposes their sf geometry on the fly.
-  # These lock that in so a later refactor can't silently break it.
+  # The polygon flip kept geom_brain() working on pre-polygon atlases.
   it("renders a legacy ggseg_atlas object", {
     legacy <- ggseg.formats::as_ggseg_atlas(dk())
     expect_s3_class(legacy, "ggseg_atlas")
@@ -538,10 +502,7 @@ describe("geom_brain() backwards-compatibility with sf atlases", {
 
 
 describe("geom_brain() outline aesthetics (ggseg#160)", {
-  # Regression test for ggsegverse/ggseg#160: the outline colour/linewidth were
-  # injected as fixed geom params, which silently overrode a user's
-  # aes(colour = ...) / aes(linewidth = ...) mapping. GeomBrain now
-  # supplies them through default_aes, which yields to a mapping.
+  # Regression, ggseg#160: outline colour/linewidth were injected as aes.
   built <- function(p) brain_regions_built(ggplot2::ggplot_build(p))
 
   outline_data <- function() {
@@ -581,9 +542,7 @@ describe("geom_brain() outline aesthetics (ggseg#160)", {
 
 
 describe("geom_brain() protects atlas-controlled aesthetics", {
-  # x/y/group/subgroup are derived from the atlas geometry. A user mapping for
-  # them would corrupt the polygons (e.g. aes(group = region) collapses the
-  # per-feature ring grouping), so geom_brain() ignores and warns.
+  # x/y/group/subgroup are derived; a user mapping would collide.
   n_groups <- function(p) {
     length(unique(ggplot2::ggplot_build(p)$data[[1]]$group))
   }
@@ -614,10 +573,7 @@ describe("geom_brain() protects atlas-controlled aesthetics", {
 
 
 describe("draw order follows the data row order (ggseg#162)", {
-  # Regression test for ggsegverse/ggseg#162: GeomPolygon paints features in
-  # ascending .feature_id order, so the renderer must let the data row order set
-  # that id -- later rows draw on top -- rather than forcing alphabetical order.
-  # Users then control overlapping-outline layering with dplyr::arrange().
+  # Regression, ggseg#162: GeomPolygon paints in ascending .feature order.
 
   it("assigns feature ids in atlas appearance order, not alphabetically", {
     poly <- ggseg.formats::as_polygon_atlas(dk())
@@ -669,8 +625,7 @@ describe("draw order follows the data row order (ggseg#162)", {
   })
 
   it("orders each facet panel by its own data order", {
-    # StatBrain runs per panel, so each panel is joined against just its own
-    # rows -- join_brain_values() is called once per panel's data.
+    # StatBrain runs per panel, so each joins only its own rows.
     poly <- ggseg.formats::as_polygon_atlas(dk())
     flat <- prepare_polygon_atlas(poly)
     top_in <- function(panel_regs) {
@@ -685,11 +640,7 @@ describe("draw order follows the data row order (ggseg#162)", {
 
   it("layers overlapping outlines by data order", {
     skip_on_cran()
-    # Mirrors ggseg#162: fill by a statistic, outline by a threshold factor.
-    # The factor levels are fixed, so each region keeps its colour and only the
-    # row order differs between the two plots -- isolating the draw order.
-    # Regions are resolved from the rendered view itself so every row matches a
-    # polygon under either ggseg.formats schema.
+    # Mirrors ggseg#162: fill by statistic, outline by factor.
     regs <- utils::head(
       unique(stats::na.omit(
         prepare_polygon_atlas(dk(), hemi = "left", view = "lateral")$region
@@ -702,9 +653,7 @@ describe("draw order follows the data row order (ggseg#162)", {
         stat = match(order_regs, regs),
         thr = factor(order_regs, levels = regs)
       )
-      # No legend/titles: text rendering is font-dependent and differs across
-      # platforms, which would make the snapshot fail on CI. The overlapping
-      # outlines alone carry the draw-order signal.
+      # No legend or titles: font rendering differs across platforms.
       ggplot2::ggplot(d) +
         geom_brain(
           atlas = dk(),
@@ -819,10 +768,7 @@ describe("the context backdrop is a layer of its own (#182)", {
 })
 
 describe("an atlas whose geometry carries core columns", {
-  # ggsegDemoatlas ships `hemi` and `region` inside its geometry as well as in
-  # `core`. Joining both suffixed the core's copy away as `region.y`, so the
-  # flattened atlas had no `region` column at all: `context` stopped
-  # filtering and user data keyed on region could not be joined.
+  # ggsegDemoatlas ships `hemi`/`region` in its geometry as well as core.
   shadowing_atlas <- function() {
     atlas <- ggseg.formats::dk()
     geom <- ggseg.formats::atlas_geom(atlas)
@@ -853,11 +799,7 @@ describe("an atlas whose geometry carries core columns", {
 })
 
 describe("the brain is drawn whole", {
-  # The invariant the package exists to keep: however few regions carry data,
-  # every region of the atlas is still drawn, and the non-region anatomy (the
-  # medial wall, subcortical backdrop) is still drawn behind it. A plot that
-  # silently loses shapes reads as a brain with a hole in it, which is how
-  # issue 210 was reported.
+  # However few regions carry data, every region draws.
   shapes <- function(p) {
     built <- ggplot2::ggplot_build(p)
     vapply(built$data, function(d) length(unique(d$group)), integer(1))
@@ -890,14 +832,7 @@ describe("the brain is drawn whole", {
   })
 
   it("does not lose context geometry to a filter", {
-    # Not every view has context -- `superior` has none, because looking down
-    # on a brain there is no medial wall to see. The invariant is that a
-    # filter never drops context the unfiltered plot has.
-    #
-    # Looping the bundled atlases is the point: #210 was fixed for `dk` by
-    # inferring a hemisphere from an `lh_`/`rh_` label prefix, which `aseg`
-    # and `tracula` do not have, so their whole-brain backdrop was still
-    # being deleted while a dk-only test called it fixed.
+    # `superior` has no context: looking down, there is no silhouette.
     for (name in c("dk", "aseg", "tracula")) {
       atlas <- getExportedValue("ggseg.formats", name)()
       whole <- shapes(ggplot2::ggplot() + geom_brain(atlas = atlas))[[1]]
@@ -910,17 +845,14 @@ describe("the brain is drawn whole", {
         integer(1)
       )
 
-      # Every context shape survives into at least one hemisphere: a backdrop
-      # that spans both is kept twice, a sided one lands in its own.
+      # Every context shape survives into at least one hemisphere.
       expect_gte(sum(sided), whole)
       expect_true(all(sided > 0))
     }
   })
 
   it("draws the medial wall when one hemisphere is asked for", {
-    # The exact shape of ggsegverse/ggseg#210: `hemi = "right"` across both
-    # views drew the regions but no backdrop, leaving a hole in the medial
-    # view where the wall belongs.
+    # The shape of ggseg#210: `hemi = "right"` drew regions in both views.
     atlas <- ggseg.formats::dk()
 
     built <- ggplot2::ggplot_build(
@@ -944,8 +876,7 @@ describe("the brain is drawn whole", {
         )
     )
 
-    # A region with no value is grey, not invisible: an NA fill would punch a
-    # hole in the outline exactly where a reader expects anatomy.
+    # A region with no value is grey, not invisible.
     for (layer in built$data) {
       expect_false(anyNA(layer$fill))
     }

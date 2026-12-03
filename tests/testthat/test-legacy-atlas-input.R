@@ -1,13 +1,6 @@
-# Every fixture elsewhere in this suite is a current S7 atlas, so nothing here
-# would notice a public function that only works on one. All 32 atlas packages
-# still ship the plain tagged list a pre-3.0.0 ggseg.formats built, and three
-# real bugs have reached users through exactly that gap. These tests drive a
-# legacy list atlas through every public entry point that takes an atlas and
-# insist it comes out the same as the S7 object does -- not merely that it does
-# not error.
+# Legacy fixtures, unlike the rest of this suite.
 
-# The representation a pre-3.0.0 atlas package ships: the S7 object's
-# properties as a plain tagged list, with the old S3 class vector.
+# The representation a pre-3.0.0 atlas package ships.
 legacy_atlas <- function(atlas = ggseg.formats::dk()) {
   structure(
     as.list(atlas),
@@ -19,13 +12,7 @@ legacy_atlas <- function(atlas = ggseg.formats::dk()) {
   )
 }
 
-# A legacy list whose core is structurally broken -- a required column is
-# gone. The upgrade must reject it at the boundary.
-#
-# A legacy `hemi` spelling is deliberately NOT this: `vermis`, `middle`, `lh`
-# and `rh` are spellings published 2.x atlases shipped, so they are accepted
-# as input and normalised on the way in. Rejecting them is what stopped six
-# published atlas objects loading.
+# A legacy list whose core is missing a required column.
 stale_legacy_atlas <- function(atlas = ggseg.formats::dk()) {
   out <- legacy_atlas(atlas)
   out$core$label <- NULL
@@ -38,8 +25,7 @@ legacy_hemi_atlas <- function(atlas = ggseg.formats::dk()) {
   out
 }
 
-# One place to say "the legacy and S7 paths agree", so each entry point below
-# reads as the one line it is.
+# One place to say the legacy and S7 paths agree.
 expect_same_for_legacy <- function(f, atlas = ggseg.formats::dk()) {
   testthat::expect_identical(f(legacy_atlas(atlas)), f(atlas))
 }
@@ -54,8 +40,7 @@ atlas_fixtures <- function() {
 
 describe("a legacy list atlas is not already current", {
   it("needs the upgrade, so these tests exercise it", {
-    # If this ever became TRUE the comparisons below would pass vacuously:
-    # the two paths would be handed the same object.
+    # If this became TRUE the comparisons below would pass vacuously.
     expect_false(
       ggseg.formats::atlas_schema_is_current(legacy_atlas())
     )
@@ -105,12 +90,7 @@ describe("geom_brain() takes a legacy list atlas", {
 
   it("upgrades silently", {
     expect_no_message(geom_brain(atlas = legacy_atlas()))
-    # The only warning the upgrade can emit is a lifecycle deprecation, which
-    # a bare expect_no_warning() cannot see. `class =
-    # "lifecycle_warning_deprecated"` does see it, but lifecycle throttles a
-    # warning raised from another package to once per session, so whichever
-    # test ran first absorbs it. Escalating to an error is unthrottled, so
-    # this fires whatever the test order.
+    # expect_no_warning() cannot see a lifecycle deprecation.
     withr::local_options(lifecycle_verbosity = "error")
     expect_no_error(geom_brain(atlas = legacy_atlas()))
   })
@@ -142,9 +122,7 @@ describe("brain_test_plot() takes a legacy list atlas", {
 
 describe("annotate_brain() takes a legacy list atlas", {
   it("places the polygon-path labels identically", {
-    # The returned ggproto Layer is never `identical()` to another instance,
-    # so the comparison is on what the function actually computed: the label
-    # text and positions, and the fixed aesthetics around them.
+    # A ggproto Layer is never identical() to another instance.
     expect_same_for_legacy(function(x) {
       layer <- annotate_brain(x)
       list(data = layer$data, aes_params = layer$aes_params)
@@ -265,8 +243,7 @@ describe("the boundary errors survive the upgrade", {
       })
 
       it(paste(name, "accepts a legacy hemi spelling"), {
-        # Published 2.x atlases ship `vermis`; the boundary normalises it
-        # rather than refusing the atlas.
+        # Published 2.x atlases ship `vermis`; the boundary normalises it.
         expect_no_error(f(legacy_hemi_atlas()))
       })
     })
