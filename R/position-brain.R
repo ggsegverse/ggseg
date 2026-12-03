@@ -43,7 +43,10 @@ reposition_brain <- function(
   # Validate before the sf guard: a bad nrow/ncol combination is wrong whether
   # or not sf is installed, and "install sf" would hide the real mistake.
   validate_grid_args(position, nrow, ncol)
-  require_sf("reposition_brain()")
+  ggseg.formats::require_sf(
+    "reposition_brain()",
+    "Or use {.fn position_brain}, the polygon default."
+  )
   data <- atlas_or_frame_input(data)
   data <- as.data.frame(data, stringsAsFactors = FALSE)
   frame_2_position(
@@ -180,7 +183,10 @@ position_brain_sf <- function(
     )
   )
   validate_grid_args(position, nrow, ncol)
-  require_sf("position_brain_sf()")
+  ggseg.formats::require_sf(
+    "position_brain_sf()",
+    "Or use {.fn position_brain}, the polygon default."
+  )
   make_position_brain_sf(position, nrow = nrow, ncol = ncol, views = views)
 }
 

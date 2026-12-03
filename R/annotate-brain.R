@@ -99,7 +99,10 @@ annotate_brain_sf <- function(
   nudge_y = 0,
   ...
 ) {
-  require_sf("annotate_brain()")
+  ggseg.formats::require_sf(
+    "annotate_brain()",
+    "Or use {.fn geom_brain} with {.fn position_brain}."
+  )
   data <- as.data.frame(atlas)
 
   if (!is.null(hemi)) {
