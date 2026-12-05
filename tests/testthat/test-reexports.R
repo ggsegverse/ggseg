@@ -23,6 +23,7 @@ describe("re-exported ggseg.formats accessors (ggseg#183)", {
     "atlas_centerlines",
     "atlas_meshes",
     "atlas_provenance",
+    "atlas_space",
     "atlas_schema",
     "atlas_schema_version",
     "atlas_schema_is_current",

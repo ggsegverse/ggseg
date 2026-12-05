@@ -4,7 +4,7 @@
 #'   atlas_views_empty
 #'   atlas_region_semantics atlas_palette atlas_plot_palette atlas_geom
 #'   atlas_geometry_type atlas_sf atlas_polygons atlas_vertices
-#'   atlas_centerlines atlas_meshes atlas_provenance is_atlas_sf
+#'   atlas_centerlines atlas_meshes atlas_provenance atlas_space is_atlas_sf
 #'   is_atlas_polygon legacy_region_map
 NULL
 
@@ -88,6 +88,9 @@ ggseg.formats::atlas_meshes
 
 #' @export
 ggseg.formats::atlas_provenance
+
+#' @export
+ggseg.formats::atlas_space
 
 #' @export
 ggseg.formats::legacy_region_map
