@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9030</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9031</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,7 +55,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg-development-version">ggseg (development version)<a class="anchor" aria-label="anchor" href="#ggseg-development-version"></a></h2>
-<ul><li><p>The private <code>order_context_first()</code> is gone; the draw-order rule now comes from <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/draw_context_first.html">ggseg.formats::draw_context_first()</a></code>, so context is decided in one place for the whole ecosystem.</p></li>
+<ul><li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.html">atlas_space()</a></code> is re-exported, so it is reachable after <code><a href="https://ggsegverse.github.io/ggseg/">library(ggseg)</a></code> like the other ggseg.formats accessors.</p></li>
+<li><p>The private <code>order_context_first()</code> is gone; the draw-order rule now comes from <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/draw_context_first.html">ggseg.formats::draw_context_first()</a></code>, so context is decided in one place for the whole ecosystem.</p></li>
 <li><p>The private <code>has_sf()</code>/<code><a href="https://ggsegverse.github.io/ggseg.formats/reference/require_sf.html">require_sf()</a></code> pair is gone; the sf guard now comes from <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/require_sf.html">ggseg.formats::require_sf()</a></code>, which takes the “use this instead” pointer as an argument so each package keeps naming its own route.</p></li>
 <li><p><code><a href="../reference/ggbrain.html">geom_brain()</a></code>, <code><a href="../reference/geom_brain_text.html">geom_brain_text()</a></code> and <code><a href="../reference/brain_join.html">brain_join()</a></code> resolve their join keys with <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/resolve_join_keys.html">ggseg.formats::resolve_join_keys()</a></code>, the same rule ggseg3d uses, so the three cannot drift apart. <code>label</code> is now taken on its own when the data carries it: it is unique per atlas row, so a <code>region</code> beside it could only remove matches, and a row with the right label and a stale region matched nothing and was dropped silently.</p></li>
 <li><p><code><a href="../reference/scale_brain2-deprecated.html">scale_brain2()</a></code>, <code><a href="../reference/scale_brain2-deprecated.html">scale_colour_brain2()</a></code> and <code><a href="../reference/scale_brain2-deprecated.html">scale_color_brain2()</a></code> are defunct and now error, naming their <code>*_manual()</code> replacement. They have warned since 1.7.0 and nothing in the ecosystem calls them. <code><a href="../reference/scale_brain2-deprecated.html">scale_fill_brain2()</a></code> still warns: ten atlas build scripts use it.</p></li>

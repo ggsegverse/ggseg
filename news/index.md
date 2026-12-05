@@ -2,6 +2,11 @@
 
 ## ggseg (development version)
 
+- [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.html)
+  is re-exported, so it is reachable after
+  [`library(ggseg)`](https://ggsegverse.github.io/ggseg/) like the other
+  ggseg.formats accessors.
+
 - The private `order_context_first()` is gone; the draw-order rule now
   comes from
   [`ggseg.formats::draw_context_first()`](https://ggsegverse.github.io/ggseg.formats/reference/draw_context_first.html),
