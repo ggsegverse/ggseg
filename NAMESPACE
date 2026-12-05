@@ -27,6 +27,7 @@ export(atlas_schema)
 export(atlas_schema_is_current)
 export(atlas_schema_version)
 export(atlas_sf)
+export(atlas_space)
 export(atlas_type)
 export(atlas_undrawn)
 export(atlas_vertices)
@@ -129,6 +130,7 @@ importFrom(ggseg.formats,
   atlas_schema_is_current,
   atlas_schema_version,
   atlas_sf,
+  atlas_space,
   atlas_type,
   atlas_undrawn,
   atlas_vertices,

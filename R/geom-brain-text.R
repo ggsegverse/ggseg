@@ -281,8 +281,6 @@ select_labelled_regions <- function(anchors, user_data) {
   named[order(named$.brain_row, named$view), , drop = FALSE]
 }
 
-#' Write the display name unless the caller mapped something else
-#' @noRd
 #' Move each label off its anchor, remembering where it came from
 #'
 #' The remembered anchor is what the leader line is drawn to and what the
@@ -317,6 +315,7 @@ nudge_label_anchors <- function(anchors, nudge) {
   anchors
 }
 
+#' Write the display name unless the caller mapped something else
 #' @noRd
 default_label_mapping <- function(mapping, anchors) {
   mapping <- mapping %||% ggplot2::aes()

@@ -1,5 +1,8 @@
 # ggseg (development version)
 
+- `atlas_space()` is re-exported, so it is reachable after `library(ggseg)`
+  like the other ggseg.formats accessors.
+
 - The private `order_context_first()` is gone; the draw-order rule now comes
   from `ggseg.formats::draw_context_first()`, so context is decided in one
   place for the whole ecosystem.
