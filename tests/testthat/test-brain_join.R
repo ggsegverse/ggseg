@@ -93,6 +93,36 @@ describe("brain_join", {
     expect_true(all(rows_per_grp == atlas_rows))
   })
 
+  it("says nothing when every data row matches", {
+    # The atlas carries geometry, so it reaches the check as an sf frame.
+    # Subsetting its key with `[` would keep the geometry column too, and
+    # every correct row would be reported as unmatched.
+    valid <- data.frame(
+      region = sort(unique(ggseg.formats::atlas_regions(dk())))[1:4],
+      p = 1:4,
+      stringsAsFactors = FALSE
+    )
+
+    expect_no_warning(
+      suppressMessages(brain_join(valid, dk())),
+      class = "ggseg_unmatched_data"
+    )
+  })
+
+  it("reads dplyr's `by = c(atlas_col = data_col)` spelling", {
+    renamed <- data.frame(
+      roi = sort(unique(ggseg.formats::atlas_regions(dk())))[1:2],
+      p = 1:2,
+      stringsAsFactors = FALSE
+    )
+
+    expect_no_warning(
+      joined <- brain_join(renamed, dk(), by = c("region" = "roi")),
+      class = "ggseg_unmatched_data"
+    )
+    expect_identical(unique(stats::na.omit(joined$p)), 1:2)
+  })
+
   it("warns when data has unmatched regions", {
     bad_data <- data.frame(
       region = "not a real region",

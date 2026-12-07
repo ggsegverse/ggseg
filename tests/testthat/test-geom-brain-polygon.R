@@ -250,10 +250,12 @@ describe("unmatched data is reported (ggseg#121)", {
   it("reports an unmatched row once, not once per facet panel", {
     # The layer warns at setup, where the whole data frame is in hand; the
     # stat joins once per panel and must not warn again.
+    # The unmatched row has to appear in every panel: with it in only one,
+    # a per-panel warning would also fire exactly once.
     data <- data.frame(
-      region = c(a_region, "notaregion"),
-      p = c(0.9, 0.1),
-      grp = c("a", "b")
+      region = rep(c(a_region, "notaregion"), 2),
+      p = c(0.9, 0.1, 0.8, 0.2),
+      grp = rep(c("a", "b"), each = 2)
     )
     p <- ggplot2::ggplot(data) +
       geom_brain(atlas = dk(), ggplot2::aes(fill = p)) +

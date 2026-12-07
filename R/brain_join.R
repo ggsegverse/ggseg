@@ -47,7 +47,19 @@ brain_join <- function(data, atlas, by = NULL) {
     cli::cli_inform("Merging atlas and data by {.field {by}}.")
   }
 
-  ggseg.formats::warn_unmatched_atlas_data(data, atlas, by, arg = "data")
+  # `by = c(atlas_col = data_col)` is dplyr's spelling, which the shared
+  # check cannot read: it takes one set of names for both frames.
+  atlas_keys <- if (is.null(names(by))) {
+    by
+  } else {
+    ifelse(names(by) == "", by, names(by))
+  }
+  ggseg.formats::warn_unmatched_atlas_data(
+    stats::setNames(as.data.frame(data)[unname(by)], atlas_keys),
+    atlas,
+    atlas_keys,
+    arg = "data"
+  )
 
   if (is.grouped_df(data)) {
     data2 <- nest(data)

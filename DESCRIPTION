@@ -27,7 +27,7 @@ Imports:
     cli,
     dplyr (>= 1.0.0),
     ggplot2 (>= 3.3),
-    ggseg.formats (>= 0.0.4.9048),
+    ggseg.formats (>= 0.0.4.9049),
     grid,
     lifecycle,
     rlang,
