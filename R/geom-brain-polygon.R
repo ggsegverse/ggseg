@@ -237,7 +237,7 @@ LayerBrain <- ggproto(
 
     keys <- ggseg.formats::resolve_join_keys(dt, flat, arg = "data")
     if (has_data) {
-      warn_unmatched_polygon_data(dt, flat, keys)
+      ggseg.formats::warn_unmatched_atlas_data(dt, flat, keys, arg = "data")
     }
 
     facet_atlas_cols <- intersect(
@@ -496,39 +496,4 @@ prepare_polygon_atlas <- function(
   }
 
   flat
-}
-
-
-#' Warn about user data rows that match no atlas region
-#'
-#' The polygon join keeps every atlas polygon and drops unmatched user rows
-#' (e.g. a mistyped or renamed region), so a mismatch would otherwise vanish
-#' silently. This mirrors the sf-path [brain_join()] warning so the dropped rows
-#' are surfaced (ggsegverse/ggseg#121). Grouping columns are ignored when
-#' detecting matches -- only the `by` keys (region/label/hemi) decide a match --
-#' so the unmatched rows are reported once across all groups.
-#'
-#' @param data The user data.frame (possibly grouped) being joined.
-#' @param flat The flattened atlas rows joined against.
-#' @param by Character vector of join columns.
-#' @return `invisible(NULL)`, called for its warning side effect.
-#' @keywords internal
-#' @noRd
-warn_unmatched_polygon_data <- function(data, flat, by) {
-  unmatched <- dplyr::anti_join(dplyr::ungroup(data), flat, by = by)
-  if (nrow(unmatched) == 0) {
-    return(invisible(NULL))
-  }
-  cli::cli_warn(
-    c(
-      "Some data not merged properly.",
-      "i" = "Check for naming errors in {.arg data}:",
-      " " = paste(
-        utils::capture.output(print(dplyr::as_tibble(unmatched))),
-        collapse = "\n"
-      )
-    ),
-    class = "ggseg_unmatched_data"
-  )
-  invisible(NULL)
 }

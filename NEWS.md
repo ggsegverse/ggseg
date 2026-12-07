@@ -1,5 +1,11 @@
 # ggseg (development version)
 
+- An unmatched data row is reported by
+  `ggseg.formats::warn_unmatched_atlas_data()` in both the polygon layer and
+  `brain_join()`. The two carried their own copies of the warning, with
+  different wording, and `brain_join()`'s set no condition class, so it
+  could not be caught with `tryCatch()` or silenced on its own.
+
 - `atlas_space()` is re-exported, so it is reachable after `library(ggseg)`
   like the other ggseg.formats accessors.
 

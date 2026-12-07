@@ -18,7 +18,6 @@
 #' @export
 #' @importFrom dplyr is.grouped_df full_join as_tibble
 #' @importFrom tidyr nest unnest
-#' @importFrom utils capture.output
 #' @examplesIf requireNamespace("sf", quietly = TRUE)
 #' someData <- data.frame(
 #'   region = sort(unique(ggseg.formats::atlas_regions(dk())))[1:4],
@@ -48,6 +47,8 @@ brain_join <- function(data, atlas, by = NULL) {
     cli::cli_inform("Merging atlas and data by {.field {by}}.")
   }
 
+  ggseg.formats::warn_unmatched_atlas_data(data, atlas, by, arg = "data")
+
   if (is.grouped_df(data)) {
     data2 <- nest(data)
     data2$data <- lapply(seq_len(nrow(data2)), function(x) {
@@ -57,19 +58,6 @@ brain_join <- function(data, atlas, by = NULL) {
     dt <- unnest(data2, data)
   } else {
     dt <- full_join(atlas, data, by = by)
-  }
-
-  errs <- dt[is.na(dt$atlas), ]
-
-  if (nrow(errs) > 0) {
-    errs <- dplyr::select(errs, -dplyr::starts_with("."))
-    errs <- dplyr::as_tibble(errs)
-
-    cli::cli_warn(c(
-      "Some data not merged properly.",
-      "i" = "Check for naming errors in data:",
-      " " = paste(capture.output(errs)[-1], collapse = "\n")
-    ))
   }
 
   if ("geometry" %in% names(dt)) {

@@ -7,7 +7,7 @@
 #' (defined in geom-brain-polygon.R). Parallel to the default
 #' polygon [LayerBrain].
 #'
-#' @importFrom utils capture.output getFromNamespace
+#' @importFrom utils getFromNamespace
 #' @importFrom ggplot2 ggproto ggproto_parent
 #' @keywords internal
 #' @noRd

@@ -242,7 +242,7 @@ describe("LayerBrainSf", {
         ),
         "Merging atlas and data"
       ),
-      "not merged properly"
+      class = "ggseg_unmatched_data"
     )
   })
 
@@ -309,7 +309,7 @@ describe("geom_brain_sf() unmerged data", {
     warns <- capture_warnings(
       suppressMessages(ggplot2::ggplot_build(p))
     )
-    expect_length(grep("not merged", warns, fixed = TRUE), 1)
+    expect_length(grep("matched no atlas row", warns, fixed = TRUE), 1)
   })
 })
 

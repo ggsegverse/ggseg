@@ -101,7 +101,7 @@ describe("brain_join", {
     )
     expect_warning(
       expect_message(brain_join(bad_data, dk())),
-      "not merged"
+      class = "ggseg_unmatched_data"
     )
   })
 
