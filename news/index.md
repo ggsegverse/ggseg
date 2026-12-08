@@ -2,6 +2,18 @@
 
 ## ggseg (development version)
 
+- The polygon layer reports an unmatched data row with
+  [`ggseg.formats::warn_unmatched_atlas_data()`](https://ggsegverse.github.io/ggseg.formats/reference/warn_unmatched_atlas_data.html)
+  rather than its own copy of the warning, so its wording changes and it
+  names the unmatched keys. It no longer counts a row the layer was told
+  not to draw, with `hemi=` or `view=`, as one the atlas lacks.
+
+- [`brain_join()`](https://ggsegverse.github.io/ggseg/reference/brain_join.md)’s
+  unmatched-row warning carries the `"ggseg_unmatched_data"` class, as
+  the layer’s already did, so it can be caught with
+  [`tryCatch()`](https://rdrr.io/r/base/conditions.html) or silenced on
+  its own.
+
 - [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.html)
   is re-exported, so it is reachable after
   [`library(ggseg)`](https://ggsegverse.github.io/ggseg/) like the other
@@ -237,10 +249,9 @@ upgrading.
   unlabelled `NA` panel
   ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
 
-- “Some data not merged properly” no longer fires on correct data: the
+- The unmatched-data warning no longer fires on correct data: the
   context backdrop no longer inherits the plot’s data
-  ([\#217](https://github.com/ggsegverse/ggseg/issues/217)). The warning
-  now carries the condition class `ggseg_unmatched_data`.
+  ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
 
 - A zero-row `data` draws the bare atlas instead of failing on the
   mapped column

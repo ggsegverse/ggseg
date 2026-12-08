@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9031</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9032</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,7 +55,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg-development-version">ggseg (development version)<a class="anchor" aria-label="anchor" href="#ggseg-development-version"></a></h2>
-<ul><li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.html">atlas_space()</a></code> is re-exported, so it is reachable after <code><a href="https://ggsegverse.github.io/ggseg/">library(ggseg)</a></code> like the other ggseg.formats accessors.</p></li>
+<ul><li><p>The polygon layer reports an unmatched data row with <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/warn_unmatched_atlas_data.html">ggseg.formats::warn_unmatched_atlas_data()</a></code> rather than its own copy of the warning, so its wording changes and it names the unmatched keys. It no longer counts a row the layer was told not to draw, with <code>hemi=</code> or <code>view=</code>, as one the atlas lacks.</p></li>
+<li><p><code><a href="../reference/brain_join.html">brain_join()</a></code>’s unmatched-row warning carries the <code>"ggseg_unmatched_data"</code> class, as the layer’s already did, so it can be caught with <code><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch()</a></code> or silenced on its own.</p></li>
+<li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.html">atlas_space()</a></code> is re-exported, so it is reachable after <code><a href="https://ggsegverse.github.io/ggseg/">library(ggseg)</a></code> like the other ggseg.formats accessors.</p></li>
 <li><p>The private <code>order_context_first()</code> is gone; the draw-order rule now comes from <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/draw_context_first.html">ggseg.formats::draw_context_first()</a></code>, so context is decided in one place for the whole ecosystem.</p></li>
 <li><p>The private <code>has_sf()</code>/<code><a href="https://ggsegverse.github.io/ggseg.formats/reference/require_sf.html">require_sf()</a></code> pair is gone; the sf guard now comes from <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/require_sf.html">ggseg.formats::require_sf()</a></code>, which takes the “use this instead” pointer as an argument so each package keeps naming its own route.</p></li>
 <li><p><code><a href="../reference/ggbrain.html">geom_brain()</a></code>, <code><a href="../reference/geom_brain_text.html">geom_brain_text()</a></code> and <code><a href="../reference/brain_join.html">brain_join()</a></code> resolve their join keys with <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/resolve_join_keys.html">ggseg.formats::resolve_join_keys()</a></code>, the same rule ggseg3d uses, so the three cannot drift apart. <code>label</code> is now taken on its own when the data carries it: it is unique per atlas row, so a <code>region</code> beside it could only remove matches, and a row with the right label and a stale region matched nothing and was dropped silently.</p></li>
@@ -96,7 +98,7 @@
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li><p>A <code>label</code> aesthetic no longer silently loses every value. <code>label</code> is both a ggplot2 aesthetic and the atlas join key; the keys are now resolved once and handed to the stat (<a href="https://github.com/ggsegverse/ggseg/issues/217" class="external-link">#217</a>).</p></li>
 <li><p><code>facet_wrap(~hemi)</code> on a slice atlas (<code>aseg</code>, <code>suit</code>, <code>tracula</code>) keeps the brain outline behind every panel instead of filing it into an unlabelled <code>NA</code> panel (<a href="https://github.com/ggsegverse/ggseg/issues/217" class="external-link">#217</a>).</p></li>
-<li><p>“Some data not merged properly” no longer fires on correct data: the context backdrop no longer inherits the plot’s data (<a href="https://github.com/ggsegverse/ggseg/issues/217" class="external-link">#217</a>). The warning now carries the condition class <code>ggseg_unmatched_data</code>.</p></li>
+<li><p>The unmatched-data warning no longer fires on correct data: the context backdrop no longer inherits the plot’s data (<a href="https://github.com/ggsegverse/ggseg/issues/217" class="external-link">#217</a>).</p></li>
 <li><p>A zero-row <code>data</code> draws the bare atlas instead of failing on the mapped column (<a href="https://github.com/ggsegverse/ggseg/issues/217" class="external-link">#217</a>).</p></li>
 <li><p>Filtering on <code>hemi</code> no longer deletes an atlas’s backdrop. Context geometry belongs to no hemisphere, so <code>aseg</code> and <code>tracula</code> lost their whole-brain silhouette entirely, and a cortical atlas kept its medial wall only by the <code>lh_</code>/<code>rh_</code> naming convention.</p></li>
 <li><p>Requires R &gt;= 4.2, which is the floor of <code>S7</code>, and so of <code>ggseg.formats</code>. The package advertised an older R than its own dependency could install on.</p></li>
