@@ -16,6 +16,7 @@
 #'
 #' @return An `sf` object if the atlas contains geometry, otherwise a tibble.
 #' @export
+#' @importFrom utils capture.output
 #' @importFrom dplyr is.grouped_df full_join as_tibble
 #' @importFrom tidyr nest unnest
 #' @examplesIf requireNamespace("sf", quietly = TRUE)
@@ -47,20 +48,6 @@ brain_join <- function(data, atlas, by = NULL) {
     cli::cli_inform("Merging atlas and data by {.field {by}}.")
   }
 
-  # `by = c(atlas_col = data_col)` is dplyr's spelling, which the shared
-  # check cannot read: it takes one set of names for both frames.
-  atlas_keys <- if (is.null(names(by))) {
-    by
-  } else {
-    ifelse(names(by) == "", by, names(by))
-  }
-  ggseg.formats::warn_unmatched_atlas_data(
-    stats::setNames(as.data.frame(data)[unname(by)], atlas_keys),
-    atlas,
-    atlas_keys,
-    arg = "data"
-  )
-
   if (is.grouped_df(data)) {
     data2 <- nest(data)
     data2$data <- lapply(seq_len(nrow(data2)), function(x) {
@@ -70,6 +57,25 @@ brain_join <- function(data, atlas, by = NULL) {
     dt <- unnest(data2, data)
   } else {
     dt <- full_join(atlas, data, by = by)
+  }
+
+  # Detected after the join, so dplyr reads `by`: it may be a plain or named
+  # character vector or a `join_by()` object. A `full_join()` keeps these
+  # rows, so they did not merge rather than went undrawn.
+  errs <- dt[is.na(dt$atlas), ]
+
+  if (nrow(errs) > 0) {
+    errs <- dplyr::select(errs, -dplyr::starts_with("."))
+    errs <- dplyr::as_tibble(errs)
+
+    cli::cli_warn(
+      c(
+        "Some data not merged properly.",
+        "i" = "Check for naming errors in data:",
+        " " = paste(capture.output(errs)[-1], collapse = "\n")
+      ),
+      class = "ggseg_unmatched_data"
+    )
   }
 
   if ("geometry" %in% names(dt)) {

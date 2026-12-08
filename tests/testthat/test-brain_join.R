@@ -109,18 +109,30 @@ describe("brain_join", {
     )
   })
 
-  it("reads dplyr's `by = c(atlas_col = data_col)` spelling", {
+  it("reads every dplyr `by` spelling", {
+    # The unmatched check runs after the join precisely so dplyr parses
+    # `by`: a pre-join key comparison cannot read `join_by()`.
     renamed <- data.frame(
       roi = sort(unique(ggseg.formats::atlas_regions(dk())))[1:2],
       p = 1:2,
       stringsAsFactors = FALSE
     )
 
-    expect_no_warning(
-      joined <- brain_join(renamed, dk(), by = c("region" = "roi")),
-      class = "ggseg_unmatched_data"
+    spellings <- list(
+      named = c("region" = "roi"),
+      join_by = dplyr::join_by(region == roi)
     )
-    expect_identical(unique(stats::na.omit(joined$p)), 1:2)
+
+    joined <- lapply(spellings, function(by) {
+      expect_no_warning(
+        out <- brain_join(renamed, dk(), by = by),
+        class = "ggseg_unmatched_data"
+      )
+      unique(stats::na.omit(out$p))
+    })
+
+    expect_identical(joined$named, 1:2)
+    expect_identical(joined$join_by, 1:2)
   })
 
   it("warns when data has unmatched regions", {

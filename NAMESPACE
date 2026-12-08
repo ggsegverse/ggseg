@@ -153,4 +153,7 @@ importFrom(tidyr,
   nest,
   unnest
 )
-importFrom(utils,getFromNamespace)
+importFrom(utils,
+  capture.output,
+  getFromNamespace
+)
