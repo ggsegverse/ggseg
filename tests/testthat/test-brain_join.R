@@ -93,6 +93,46 @@ describe("brain_join", {
     expect_true(all(rows_per_grp == atlas_rows))
   })
 
+  it("says nothing when every data row matches", {
+    # A valid join must not warn; nothing asserted that before.
+    valid <- data.frame(
+      region = sort(unique(ggseg.formats::atlas_regions(dk())))[1:4],
+      p = 1:4,
+      stringsAsFactors = FALSE
+    )
+
+    expect_no_warning(
+      suppressMessages(brain_join(valid, dk())),
+      class = "ggseg_unmatched_data"
+    )
+  })
+
+  it("reads every dplyr `by` spelling", {
+    # The unmatched check runs after the join precisely so dplyr parses
+    # `by`: a pre-join key comparison cannot read `join_by()`.
+    renamed <- data.frame(
+      roi = sort(unique(ggseg.formats::atlas_regions(dk())))[1:2],
+      p = 1:2,
+      stringsAsFactors = FALSE
+    )
+
+    spellings <- list(
+      named = c("region" = "roi"),
+      join_by = dplyr::join_by(region == roi)
+    )
+
+    joined <- lapply(spellings, function(by) {
+      expect_no_warning(
+        out <- brain_join(renamed, dk(), by = by),
+        class = "ggseg_unmatched_data"
+      )
+      unique(stats::na.omit(out$p))
+    })
+
+    expect_identical(joined$named, 1:2)
+    expect_identical(joined$join_by, 1:2)
+  })
+
   it("warns when data has unmatched regions", {
     bad_data <- data.frame(
       region = "not a real region",
@@ -101,7 +141,7 @@ describe("brain_join", {
     )
     expect_warning(
       expect_message(brain_join(bad_data, dk())),
-      "not merged"
+      class = "ggseg_unmatched_data"
     )
   })
 

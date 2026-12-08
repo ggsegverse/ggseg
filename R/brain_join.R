@@ -59,17 +59,21 @@ brain_join <- function(data, atlas, by = NULL) {
     dt <- full_join(atlas, data, by = by)
   }
 
+  # After the join, so dplyr parses `by` -- `join_by()` included.
   errs <- dt[is.na(dt$atlas), ]
 
   if (nrow(errs) > 0) {
     errs <- dplyr::select(errs, -dplyr::starts_with("."))
     errs <- dplyr::as_tibble(errs)
 
-    cli::cli_warn(c(
-      "Some data not merged properly.",
-      "i" = "Check for naming errors in data:",
-      " " = paste(capture.output(errs)[-1], collapse = "\n")
-    ))
+    cli::cli_warn(
+      c(
+        "Some data not merged properly.",
+        "i" = "Check for naming errors in data:",
+        " " = paste(capture.output(errs)[-1], collapse = "\n")
+      ),
+      class = "ggseg_unmatched_data"
+    )
   }
 
   if ("geometry" %in% names(dt)) {

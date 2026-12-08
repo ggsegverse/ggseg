@@ -1,5 +1,14 @@
 # ggseg (development version)
 
+- The polygon layer reports an unmatched data row with
+  `ggseg.formats::warn_unmatched_atlas_data()` rather than its own copy of
+  the warning, so its wording changes and it names the unmatched keys. It
+  no longer counts a row the layer was told not to draw, with `hemi=` or
+  `view=`, as one the atlas lacks.
+- `brain_join()`'s unmatched-row warning carries the
+  `"ggseg_unmatched_data"` class, as the layer's already did, so it can be
+  caught with `tryCatch()` or silenced on its own.
+
 - `atlas_space()` is re-exported, so it is reachable after `library(ggseg)`
   like the other ggseg.formats accessors.
 
@@ -161,9 +170,8 @@ figures, so read the breaking changes before upgrading.
   brain outline behind every panel instead of filing it into an unlabelled
   `NA` panel (#217).
 
-- "Some data not merged properly" no longer fires on correct data: the context
-  backdrop no longer inherits the plot's data (#217). The warning now carries
-  the condition class `ggseg_unmatched_data`.
+- The unmatched-data warning no longer fires on correct data: the context
+  backdrop no longer inherits the plot's data (#217).
 
 - A zero-row `data` draws the bare atlas instead of failing on the mapped
   column (#217).

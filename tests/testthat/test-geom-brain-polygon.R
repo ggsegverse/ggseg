@@ -229,60 +229,78 @@ describe("prepare_polygon_atlas()", {
   })
 })
 
-describe("warn_unmatched_polygon_data() (ggseg#121)", {
-  # A left join keeps every atlas polygon.
-  poly <- ggseg.formats::as_polygon_atlas(dk())
+describe("unmatched data is reported (ggseg#121)", {
+  # The warning itself belongs to ggseg.formats, which tests it; these are
+  # the layer's own wiring, which decides what is handed to it.
   a_region <- sort(unique(ggseg.formats::atlas_regions(dk())))[1]
 
-  it("warns when a data region matches no atlas region", {
-    flat <- prepare_polygon_atlas(poly)
+  it("surfaces the mismatch through a built plot", {
     data <- data.frame(region = c(a_region, "notaregion"), p = c(0.9, 0.1))
-    expect_warning(
-      warn_unmatched_polygon_data(data, flat, "region"),
-      "not merged"
-    )
-  })
+    p <- ggplot2::ggplot(data) +
+      geom_brain(atlas = dk(), ggplot2::aes(fill = p))
 
-  it("names the unmatched value in the message", {
-    flat <- prepare_polygon_atlas(poly)
-    data <- data.frame(region = c(a_region, "notaregion"), p = c(0.9, 0.1))
     w <- expect_warning(
-      warn_unmatched_polygon_data(data, flat, "region"),
-      "not merged",
+      ggplot2::ggplot_build(p),
       class = "ggseg_unmatched_data"
     )
     expect_match(conditionMessage(w), "notaregion")
     expect_no_match(conditionMessage(w), a_region, fixed = TRUE)
   })
 
-  it("stays silent when every data row matches", {
-    flat <- prepare_polygon_atlas(poly)
+  it("reports an unmatched row once, not once per facet panel", {
+    # The layer warns at setup, where the whole data frame is in hand; the
+    # stat joins once per panel and must not warn again.
+    # The unmatched row has to appear in every panel: with it in only one,
+    # a per-panel warning would also fire exactly once.
     data <- data.frame(
-      region = sort(unique(ggseg.formats::atlas_regions(dk())))[1:2],
-      p = c(0.9, 0.1)
+      region = rep(c(a_region, "notaregion"), 2),
+      p = c(0.9, 0.1, 0.8, 0.2),
+      grp = rep(c("a", "b"), each = 2)
     )
-    expect_no_warning(warn_unmatched_polygon_data(data, flat, "region"))
+    p <- ggplot2::ggplot(data) +
+      geom_brain(atlas = dk(), ggplot2::aes(fill = p)) +
+      ggplot2::facet_wrap(~grp)
+
+    seen <- new.env(parent = emptyenv())
+    seen$n <- 0L
+    withCallingHandlers(
+      ggplot2::ggplot_build(p),
+      ggseg_unmatched_data = function(w) {
+        seen$n <- seen$n + 1L
+        rlang::cnd_muffle(w)
+      }
+    )
+
+    expect_identical(seen$n, 1L)
+  })
+
+  it("keeps quiet about rows the layer was told not to draw", {
+    # hemi= narrows the atlas; an rh_ label the user supplied is still a
+    # label the atlas has, so saying it matched no atlas row is false.
+    data <- data.frame(
+      label = ggseg.formats::atlas_labels(dk()),
+      p = 1,
+      stringsAsFactors = FALSE
+    )
+    p <- ggplot2::ggplot(data) +
+      geom_brain(atlas = dk(), hemi = "left", ggplot2::aes(fill = p))
+
+    expect_no_warning(
+      ggplot2::ggplot_build(p),
+      class = "ggseg_unmatched_data"
+    )
   })
 
   it("matches by label without warning", {
-    flat <- prepare_polygon_atlas(poly)
-    a_label <- sub(
-      "^lh_",
-      "",
-      sort(unique(ggseg.formats::atlas_labels(dk())))[1]
-    )
-    data <- data.frame(
-      label = paste0(c("lh_", "rh_"), a_label),
-      p = c(0.9, 0.9)
-    )
-    expect_no_warning(warn_unmatched_polygon_data(data, flat, "label"))
-  })
-
-  it("surfaces the mismatch through a built plot", {
-    data <- data.frame(region = c(a_region, "notaregion"), p = c(0.9, 0.1))
+    a_label <- sort(unique(ggseg.formats::atlas_labels(dk())))[1:2]
+    data <- data.frame(label = a_label, p = c(0.9, 0.9))
     p <- ggplot2::ggplot(data) +
       geom_brain(atlas = dk(), ggplot2::aes(fill = p))
-    expect_warning(ggplot2::ggplot_build(p), "not merged")
+
+    expect_no_warning(
+      ggplot2::ggplot_build(p),
+      class = "ggseg_unmatched_data"
+    )
   })
 
   it("stays silent on correct top-level data", {

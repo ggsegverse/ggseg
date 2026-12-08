@@ -242,7 +242,7 @@ describe("LayerBrainSf", {
         ),
         "Merging atlas and data"
       ),
-      "not merged properly"
+      class = "ggseg_unmatched_data"
     )
   })
 
