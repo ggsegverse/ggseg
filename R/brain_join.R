@@ -16,9 +16,9 @@
 #'
 #' @return An `sf` object if the atlas contains geometry, otherwise a tibble.
 #' @export
-#' @importFrom utils capture.output
 #' @importFrom dplyr is.grouped_df full_join as_tibble
 #' @importFrom tidyr nest unnest
+#' @importFrom utils capture.output
 #' @examplesIf requireNamespace("sf", quietly = TRUE)
 #' someData <- data.frame(
 #'   region = sort(unique(ggseg.formats::atlas_regions(dk())))[1:4],
@@ -59,9 +59,7 @@ brain_join <- function(data, atlas, by = NULL) {
     dt <- full_join(atlas, data, by = by)
   }
 
-  # Detected after the join, so dplyr reads `by`: it may be a plain or named
-  # character vector or a `join_by()` object. A `full_join()` keeps these
-  # rows, so they did not merge rather than went undrawn.
+  # After the join, so dplyr parses `by` -- `join_by()` included.
   errs <- dt[is.na(dt$atlas), ]
 
   if (nrow(errs) > 0) {

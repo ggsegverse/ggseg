@@ -274,6 +274,23 @@ describe("unmatched data is reported (ggseg#121)", {
     expect_identical(seen$n, 1L)
   })
 
+  it("keeps quiet about rows the layer was told not to draw", {
+    # hemi= narrows the atlas; an rh_ label the user supplied is still a
+    # label the atlas has, so saying it matched no atlas row is false.
+    data <- data.frame(
+      label = ggseg.formats::atlas_labels(dk()),
+      p = 1,
+      stringsAsFactors = FALSE
+    )
+    p <- ggplot2::ggplot(data) +
+      geom_brain(atlas = dk(), hemi = "left", ggplot2::aes(fill = p))
+
+    expect_no_warning(
+      ggplot2::ggplot_build(p),
+      class = "ggseg_unmatched_data"
+    )
+  })
+
   it("matches by label without warning", {
     a_label <- sort(unique(ggseg.formats::atlas_labels(dk())))[1:2]
     data <- data.frame(label = a_label, p = c(0.9, 0.9))

@@ -237,7 +237,15 @@ LayerBrain <- ggproto(
 
     keys <- ggseg.formats::resolve_join_keys(dt, flat, arg = "data")
     if (has_data) {
-      ggseg.formats::warn_unmatched_atlas_data(dt, flat, keys, arg = "data")
+      # Against the whole atlas: `hemi=`, `view=`, `rows=` and `focus` have
+      # already narrowed `flat`, and a region this layer was asked not to
+      # draw is not a region the atlas lacks.
+      ggseg.formats::warn_unmatched_atlas_data(
+        dt,
+        ggseg.formats::atlas_core(atlas),
+        keys,
+        arg = "data"
+      )
     }
 
     facet_atlas_cols <- intersect(

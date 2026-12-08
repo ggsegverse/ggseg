@@ -94,9 +94,7 @@ describe("brain_join", {
   })
 
   it("says nothing when every data row matches", {
-    # The atlas carries geometry, so it reaches the check as an sf frame.
-    # Subsetting its key with `[` would keep the geometry column too, and
-    # every correct row would be reported as unmatched.
+    # A valid join must not warn; nothing asserted that before.
     valid <- data.frame(
       region = sort(unique(ggseg.formats::atlas_regions(dk())))[1:4],
       p = 1:4,
