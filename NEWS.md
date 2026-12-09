@@ -1,5 +1,8 @@
 # ggseg (development version)
 
+- `atlas_surface()` is re-exported, so it is reachable after
+  `library(ggseg)` like the other ggseg.formats accessors.
+
 - The polygon layer reports an unmatched data row with
   `ggseg.formats::warn_unmatched_atlas_data()` rather than its own copy of
   the warning, so its wording changes and it names the unmatched keys. It
