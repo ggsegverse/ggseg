@@ -2,6 +2,11 @@
 
 ## ggseg (development version)
 
+- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.html)
+  is re-exported, so it is reachable after
+  [`library(ggseg)`](https://ggsegverse.github.io/ggseg/) like the other
+  ggseg.formats accessors.
+
 - The polygon layer reports an unmatched data row with
   [`ggseg.formats::warn_unmatched_atlas_data()`](https://ggsegverse.github.io/ggseg.formats/reference/warn_unmatched_atlas_data.html)
   rather than its own copy of the warning, so its wording changes and it

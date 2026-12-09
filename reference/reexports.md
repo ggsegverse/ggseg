@@ -28,6 +28,7 @@ to see their documentation.
   [`atlas_schema_version()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_schema_version.html),
   [`atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html),
   [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.html),
+  [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.html),
   [`atlas_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.html),
   [`atlas_undrawn()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_undrawn.html),
   [`atlas_vertices()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_vertices.html),
