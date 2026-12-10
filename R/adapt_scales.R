@@ -1,7 +1,7 @@
 #' Compute axis scale positions for brain atlas plots
 #'
 #' Returns axis breaks, labels, and lab strings based on atlas layout.
-#' Used internally by [scale_continous_brain()] and related functions.
+#' Used internally by [scale_continuous_brain()] and related functions.
 #'
 #' @param geobrain A `ggseg_atlas`, or a flattened atlas data.frame with columns
 #'   `hemi`, `view`, `type`, `.lat`, and `.long`.

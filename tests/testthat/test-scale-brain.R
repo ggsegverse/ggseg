@@ -287,3 +287,31 @@ describe("warn_palette_key_mismatch()", {
     expect_gt(length(unique(brain_regions_built(built)$fill)), 2)
   })
 })
+
+
+describe("the scale_continuous_brain() spelling", {
+  # Released as scale_continous_brain(), missing the second "u". ggseg is on
+  # CRAN, so the typo stays as a deprecated alias rather than vanishing.
+  it("exports the correct spelling", {
+    expect_true("scale_continuous_brain" %in% getNamespaceExports("ggseg"))
+  })
+
+  it("keeps the misspelling working, with a warning", {
+    withr::local_options(lifecycle_verbosity = "warning")
+
+    expect_warning(
+      old <- scale_continous_brain(),
+      class = "lifecycle_warning_deprecated"
+    )
+    new <- scale_continuous_brain()
+
+    expect_identical(class(old), class(new))
+  })
+
+  it("routes the x and y helpers through the correct spelling", {
+    withr::local_options(lifecycle_verbosity = "warning")
+
+    expect_no_warning(scale_x_brain(), class = "lifecycle_warning_deprecated")
+    expect_no_warning(scale_y_brain(), class = "lifecycle_warning_deprecated")
+  })
+})

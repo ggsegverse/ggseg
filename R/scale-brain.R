@@ -236,7 +236,7 @@ NULL
 #' @param ... Additional arguments passed to `adapt_scales()`.
 #'
 #' @return A ggplot2 scale or labs object.
-#' @rdname scale_continous_brain
+#' @rdname scale_continuous_brain
 #' @export
 #' @examples
 #' \donttest{
@@ -249,7 +249,7 @@ NULL
 #'   scale_labs_brain()
 #' }
 #'
-scale_continous_brain <- function(
+scale_continuous_brain <- function(
   atlas = dk(),
   position = "dispersed",
   aesthetics = c("y", "x")
@@ -266,19 +266,19 @@ scale_continous_brain <- function(
 }
 
 #' @export
-#' @rdname scale_continous_brain
+#' @rdname scale_continuous_brain
 scale_x_brain <- function(...) {
-  scale_continous_brain(..., aesthetics = "x")
+  scale_continuous_brain(..., aesthetics = "x")
 }
 
 #' @export
-#' @rdname scale_continous_brain
+#' @rdname scale_continuous_brain
 scale_y_brain <- function(...) {
-  scale_continous_brain(..., aesthetics = "y")
+  scale_continuous_brain(..., aesthetics = "y")
 }
 
 #' @export
-#' @rdname scale_continous_brain
+#' @rdname scale_continuous_brain
 #' @importFrom ggplot2 labs
 scale_labs_brain <- function(
   atlas = dk(),
@@ -376,4 +376,30 @@ scale_warning_on_key_mismatch <- function(scale, palette, aesthetic) {
       ggplot2::ggproto_parent(scale, self)$map(x, ...)
     }
   )
+}
+
+
+#' Deprecated spelling of `scale_continuous_brain()`
+#'
+#' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Released as `scale_continous_brain()`, missing the second "u". Use
+#' [scale_continuous_brain()].
+#'
+#' @inheritParams scale_continuous_brain
+#' @return A ggplot2 scale object.
+#' @export
+#' @keywords internal
+scale_continous_brain <- function(
+  atlas = dk(),
+  position = "dispersed",
+  aesthetics = c("y", "x")
+) {
+  lifecycle::deprecate_warn(
+    "2.2.2",
+    "scale_continous_brain()",
+    "scale_continuous_brain()"
+  )
+  scale_continuous_brain(atlas, position, aesthetics)
 }

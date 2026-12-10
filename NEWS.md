@@ -1,5 +1,11 @@
 # ggseg (development version)
 
+- `scale_continuous_brain()` is the correct spelling of what shipped as
+  `scale_continous_brain()`, missing the second "u". The misspelling was the
+  `@rdname` owner for `scale_x_brain()`, `scale_y_brain()` and
+  `scale_labs_brain()`, so it had spread to four help pages. It stays as a
+  deprecated alias, since it is on CRAN.
+
 - Regenerated the 24 vdiffr snapshots that the rebuilt bundled atlases moved
   (ggseg.formats 0.0.4.9051). Geometry only: no region, label, palette entry or
   view name changed. One exception worth knowing when reading the diff --

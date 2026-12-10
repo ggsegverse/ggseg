@@ -2,22 +2,13 @@
 % Please edit documentation in R/scale-brain.R
 \name{scale_continous_brain}
 \alias{scale_continous_brain}
-\alias{scale_x_brain}
-\alias{scale_y_brain}
-\alias{scale_labs_brain}
-\title{Axis and label scales for brain atlas plots}
+\title{Deprecated spelling of \code{scale_continuous_brain()}}
 \usage{
 scale_continous_brain(
   atlas = dk(),
   position = "dispersed",
   aesthetics = c("y", "x")
 )
-
-scale_x_brain(...)
-
-scale_y_brain(...)
-
-scale_labs_brain(atlas = dk(), position = "dispersed", aesthetics = "labs")
 }
 \arguments{
 \item{atlas}{A \code{ggseg_atlas} object or data.frame containing atlas data.}
@@ -25,26 +16,14 @@ scale_labs_brain(atlas = dk(), position = "dispersed", aesthetics = "labs")
 \item{position}{Layout style: \code{"dispersed"} (default) or \code{"stacked"}.}
 
 \item{aesthetics}{Which axis to scale: \code{"x"}, \code{"y"}, or \code{"labs"}.}
-
-\item{...}{Additional arguments passed to \code{adapt_scales()}.}
 }
 \value{
-A ggplot2 scale or labs object.
+A ggplot2 scale object.
 }
 \description{
-Add axis labels and tick labels corresponding to brain atlas regions.
-These scales add hemisphere or view labels to the x and y axes based on
-the atlas layout.
-}
-\examples{
-\donttest{
-library(ggplot2)
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 
-ggplot() +
-  geom_brain(atlas = dk(), show.legend = FALSE) +
-  scale_x_brain() +
-  scale_y_brain() +
-  scale_labs_brain()
+Released as \code{scale_continous_brain()}, missing the second "u". Use
+\code{\link[=scale_continuous_brain]{scale_continuous_brain()}}.
 }
-
-}
+\keyword{internal}
