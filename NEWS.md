@@ -1,5 +1,13 @@
 # ggseg (development version)
 
+- Regenerated the 24 vdiffr snapshots that the rebuilt bundled atlases moved
+  (ggseg.formats 0.0.4.9051). Geometry only: no region, label, palette entry or
+  view name changed. One exception worth knowing when reading the diff --
+  `tracula`'s layout fixture keeps the first two labels per view and hemisphere
+  by sorted label, and now that `rh.ar.bbr.prep` is drawn in the coronal view it
+  takes a slot from `rh.fx.bbr.prep`, which appeared nowhere else. So a tract
+  disappears from the five tracula layout snapshots and none replaces it.
+
 - `atlas_surface()` is re-exported, so it is reachable after
   `library(ggseg)` like the other ggseg.formats accessors.
 
