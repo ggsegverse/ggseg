@@ -9,8 +9,8 @@
   it used. It was a stale copy of the ggseg.formats suite, testing three of
   that package's exports from this one and passing only because a helper
   attaches ggseg.formats when installed.
-- The FreeSurfer vignette is now the plotting walkthrough only. What each
-  reader expects and returns moved to
+- The FreeSurfer vignette now covers only the plotting. What each reader
+  expects and returns moved to
   `vignette("reading-freesurfer", package = "ggseg.formats")`, next to the
   code it describes.
 
