@@ -180,10 +180,10 @@ Colour scales for brain plots
   [`scale_color_brain_manual()`](https://ggsegverse.github.io/ggseg/reference/scale_brain_manual.md)
   [`scale_fill_brain_manual()`](https://ggsegverse.github.io/ggseg/reference/scale_brain_manual.md)
   : Manual colour and fill scales for brain plots
-- [`scale_continous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md)
-  [`scale_x_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md)
-  [`scale_y_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md)
-  [`scale_labs_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md)
+- [`scale_continuous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
+  [`scale_x_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
+  [`scale_y_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
+  [`scale_labs_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
   : Axis and label scales for brain atlas plots
 
 ## Themes

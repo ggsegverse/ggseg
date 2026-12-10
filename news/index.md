@@ -2,6 +2,27 @@
 
 ## ggseg (development version)
 
+- [`scale_continuous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
+  is the correct spelling of what shipped as
+  [`scale_continous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md),
+  missing the second “u”. The misspelling was the `@rdname` owner for
+  [`scale_x_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md),
+  [`scale_y_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
+  and
+  [`scale_labs_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md),
+  so it had spread to four help pages. It stays as a deprecated alias,
+  since it is on CRAN.
+
+- [`stat_brain()`](https://ggsegverse.github.io/ggseg/reference/stat_brain.md)
+  carries the same guards as
+  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md).
+  They are a geom/stat pair in the ggplot2 sense – one layer, two doors
+  – but the deprecated `side=` shim and the sf-atlas warning sat on
+  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
+  only, so `stat_brain(side = "lateral")` silently drew all views
+  instead of one and an sf atlas passed through it unremarked. Both now
+  reach those guards through the shared constructor.
+
 - The FreeSurfer vignette no longer claims ggseg re-exports the stats
   readers. It does not –
   [`read_freesurfer_stats()`](https://ggsegverse.github.io/ggseg.formats/reference/read_freesurfer_stats.html),
@@ -20,8 +41,8 @@
 
 - The FreeSurfer vignette now covers only the plotting. What each reader
   expects and returns moved to
-  `vignette("reading-freesurfer", package = "ggseg.formats")`, next to
-  the code it describes.
+  [`vignette("reading-freesurfer", package = "ggseg.formats")`](https://ggsegverse.github.io/ggseg.formats/articles/reading-freesurfer.html),
+  next to the code it describes.
 
 - Regenerated the 24 vdiffr snapshots that the rebuilt bundled atlases
   moved (ggseg.formats 0.0.4.9051). Geometry only: no region, label,
@@ -343,10 +364,10 @@ upgrading.
   when rows of your `data` match no region
   ([\#121](https://github.com/ggsegverse/ggseg/issues/121)).
 
-- [`scale_x_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md),
-  [`scale_y_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md)
+- [`scale_x_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md),
+  [`scale_y_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
   and
-  [`scale_labs_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md)
+  [`scale_labs_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
   no longer require the optional `sf`; they read coordinates from the
   polygon representation. Breaks and labels are unchanged.
 

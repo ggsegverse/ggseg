@@ -1,8 +1,9 @@
-# Axis and label scales for brain atlas plots
+# Deprecated spelling of `scale_continuous_brain()`
 
-Add axis labels and tick labels corresponding to brain atlas regions.
-These scales add hemisphere or view labels to the x and y axes based on
-the atlas layout.
+**\[deprecated\]**
+
+Released as `scale_continous_brain()`, missing the second "u". Use
+[`scale_continuous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md).
 
 ## Usage
 
@@ -12,12 +13,6 @@ scale_continous_brain(
   position = "dispersed",
   aesthetics = c("y", "x")
 )
-
-scale_x_brain(...)
-
-scale_y_brain(...)
-
-scale_labs_brain(atlas = dk(), position = "dispersed", aesthetics = "labs")
 ```
 
 ## Arguments
@@ -34,25 +29,15 @@ scale_labs_brain(atlas = dk(), position = "dispersed", aesthetics = "labs")
 
   Which axis to scale: `"x"`, `"y"`, or `"labs"`.
 
-- ...:
-
-  Additional arguments passed to `adapt_scales()`.
-
 ## Value
 
-A ggplot2 scale or labs object.
+A ggplot2 scale object.
 
 ## Examples
 
 ``` r
-# \donttest{
-library(ggplot2)
-
-ggplot() +
-  geom_brain(atlas = dk(), show.legend = FALSE) +
-  scale_x_brain() +
-  scale_y_brain() +
-  scale_labs_brain()
-
-# }
+scale_continuous_brain()
+#> <ScaleContinuousPosition>
+#>  Range:  
+#>  Limits:    0 --    1
 ```

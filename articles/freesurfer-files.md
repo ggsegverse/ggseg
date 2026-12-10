@@ -8,7 +8,7 @@ names verbatim so they still match an atlas’s `label` column.
 All three live in `ggseg.formats`, and ggseg does not re-export them, so
 load that package too. This vignette is about getting those files onto a
 brain; for what each reader expects and returns, see
-`vignette("reading-freesurfer", package = "ggseg.formats")`.
+[`vignette("reading-freesurfer", package = "ggseg.formats")`](https://ggsegverse.github.io/ggseg.formats/articles/reading-freesurfer.html).
 
 ``` r
 
