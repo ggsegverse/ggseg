@@ -70,7 +70,24 @@ geom_brain_polygon <- function(
     mapping <- mapping[setdiff(names(mapping), reserved)]
   }
 
+  # Upgraded, warned about and shimmed here rather than in each entry point:
+  # geom_brain() and stat_brain() are two doors onto this one layer, as
+  # geom_*()/stat_*() pairs are throughout ggplot2, and a guard on one door
+  # only is a guard a user can walk around.
+  atlas <- ggseg.formats::as_ggseg_atlas(atlas)
+  warn_sf_atlas(atlas)
+
   dots <- list(...)
+  if ("side" %in% names(dots)) {
+    cli::cli_warn(c(
+      "The {.arg side} argument is deprecated.",
+      "i" = "Use {.arg view} instead. Your value has been passed to view."
+    ))
+    if (is.null(view)) {
+      view <- dots$side
+    }
+    dots$side <- NULL
+  }
 
   # check.aes = FALSE: LayerBrain injects non-standard aesthetics.
   brain_layer <- layer(
