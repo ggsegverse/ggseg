@@ -23,7 +23,9 @@ directly into data frames shaped for plotting, keeping region names verbatim
 so they still match an atlas's `label` column.
 
 All three live in `ggseg.formats`, and ggseg does not re-export them, so load
-that package too.
+that package too. This vignette is about getting those files onto a brain;
+for what each reader expects and returns, see
+`vignette("reading-freesurfer", package = "ggseg.formats")`.
 
 ```{r}
 #| label: load-packages
@@ -72,11 +74,8 @@ dat <- read_atlas_files(subjects_dir, "aparc.stats$")
 dat
 ```
 
-The trailing `$` matters -- it ensures you get `aparc.stats` but not
-`aparc.a2009s.stats`.
-
-The function adds hemisphere prefixes automatically, so the data is ready
-for plotting:
+This reader adds the hemisphere prefixes itself, so the data is ready to plot
+as it comes:
 
 ```{r}
 #| label: fig-atlas-files
@@ -117,13 +116,10 @@ table_path <- "path/to/aparc.volume.table"
 read_freesurfer_table(table_path)
 ```
 
-The output has three columns: subject, label, and value.
-
 ## Cleaning label suffixes
 
-Stats tables append the measure name to each label
-(e.g. `lh_bankssts_volume`). The `measure` argument strips that suffix and
-renames the value column:
+The labels in these tables carry the measure name as a suffix, which stops
+them matching the atlas. `measure` strips it:
 
 ```{r}
 #| label: read-fs-table-measure

@@ -9,6 +9,10 @@
   it used. It was a stale copy of the ggseg.formats suite, testing three of
   that package's exports from this one and passing only because a helper
   attaches ggseg.formats when installed.
+- The FreeSurfer vignette is now the plotting walkthrough only. What each
+  reader expects and returns moved to
+  `vignette("reading-freesurfer", package = "ggseg.formats")`, next to the
+  code it describes.
 
 - Regenerated the 24 vdiffr snapshots that the rebuilt bundled atlases moved
   (ggseg.formats 0.0.4.9051). Geometry only: no region, label, palette entry or
