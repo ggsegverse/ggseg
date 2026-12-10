@@ -18,15 +18,17 @@ knitr::opts_chunk$set(
 ```
 
 FreeSurfer's `recon-all` produces stats files with region-level measures --
-cortical thickness, surface area, volume. ggseg includes readers that pull
-these files directly into data frames shaped for plotting.
+cortical thickness, surface area, volume. The readers below pull those files
+directly into data frames shaped for plotting, keeping region names verbatim
+so they still match an atlas's `label` column.
 
-All three functions below come from the `ggseg.formats` package, which ggseg
-re-exports.
+All three live in `ggseg.formats`, and ggseg does not re-export them, so load
+that package too.
 
 ```{r}
 #| label: load-packages
 library(ggseg)
+library(ggseg.formats)
 library(ggplot2)
 library(dplyr)
 ```
