@@ -145,16 +145,16 @@ describe("the scale_brain2 variants", {
   })
 })
 
-describe("scale_continous_brain", {
+describe("scale_continuous_brain", {
   it("returns y scale by default", {
     atlas <- unnest(sf2coords(as.data.frame(dk())), ggseg)
-    scale <- scale_continous_brain(atlas = atlas)
+    scale <- scale_continuous_brain(atlas = atlas)
     expect_s3_class(scale, "Scale")
   })
 
   it("returns x scale", {
     atlas <- unnest(sf2coords(as.data.frame(dk())), ggseg)
-    scale <- scale_continous_brain(atlas = atlas, aesthetics = "x")
+    scale <- scale_continuous_brain(atlas = atlas, aesthetics = "x")
     expect_s3_class(scale, "Scale")
   })
 })
@@ -189,20 +189,23 @@ describe("scale_labs_brain", {
   })
 })
 
-describe("scale_continous_brain", {
+describe("scale_continuous_brain", {
   it("resolves the y scale at its default aesthetics", {
     # `aesthetics = c("y", "x")` used to recurse in adapt_scales().
     expect_identical(
-      scale_continous_brain(dk(), position = "stacked")$breaks,
+      scale_continuous_brain(dk(), position = "stacked")$breaks,
       scale_y_brain(position = "stacked")$breaks
     )
-    expect_false(is.null(scale_continous_brain(dk(), "stacked")$breaks))
-    expect_false(is.null(scale_continous_brain(dk(), "stacked")$labels))
+    expect_false(is.null(scale_continuous_brain(dk(), "stacked")$breaks))
+    expect_false(is.null(scale_continuous_brain(dk(), "stacked")$labels))
   })
 
   it("matches scale_y_brain() for the dispersed default", {
-    expect_identical(scale_continous_brain(dk())$breaks, scale_y_brain()$breaks)
-    expect_true("y" %in% scale_continous_brain(dk())$aesthetics)
+    expect_identical(
+      scale_continuous_brain(dk())$breaks,
+      scale_y_brain()$breaks
+    )
+    expect_true("y" %in% scale_continuous_brain(dk())$aesthetics)
   })
 
   it("produces non-empty axis scales for a cerebellar atlas", {
@@ -285,5 +288,42 @@ describe("warn_palette_key_mismatch()", {
       scale_fill_brain("dk")
     built <- muffle_breaking_warnings(ggplot2::ggplot_build(p))
     expect_gt(length(unique(brain_regions_built(built)$fill)), 2)
+  })
+})
+
+
+describe("the scale_continuous_brain() spelling", {
+  # Released as scale_continous_brain(), missing the second "u". ggseg is on
+  # CRAN, so the typo stays as a deprecated alias rather than vanishing.
+  it("exports the correct spelling", {
+    expect_true("scale_continuous_brain" %in% getNamespaceExports("ggseg"))
+  })
+
+  it("keeps the misspelling working, with a warning", {
+    withr::local_options(lifecycle_verbosity = "warning")
+
+    expect_warning(
+      old <- scale_continous_brain(),
+      class = "lifecycle_warning_deprecated"
+    )
+    new <- scale_continuous_brain()
+
+    expect_s3_class(old, class(new), exact = TRUE)
+  })
+
+  it("forwards its arguments to the correct spelling", {
+    withr::local_options(lifecycle_verbosity = "quiet")
+
+    expect_identical(
+      scale_continous_brain(dk(), "stacked", "x")$breaks,
+      scale_continuous_brain(dk(), "stacked", "x")$breaks
+    )
+  })
+
+  it("routes the x and y helpers through the correct spelling", {
+    withr::local_options(lifecycle_verbosity = "warning")
+
+    expect_no_warning(scale_x_brain(), class = "lifecycle_warning_deprecated")
+    expect_no_warning(scale_y_brain(), class = "lifecycle_warning_deprecated")
   })
 })

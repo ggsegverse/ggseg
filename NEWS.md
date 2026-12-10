@@ -1,5 +1,10 @@
 # ggseg (development version)
 
+- `scale_continuous_brain()` is the correct spelling of what shipped as
+  `scale_continous_brain()`, missing the second "u". The misspelling was the
+  `@rdname` owner for `scale_x_brain()`, `scale_y_brain()` and
+  `scale_labs_brain()`, so it had spread to four help pages. It stays as a
+  deprecated alias, since it is on CRAN.
 - `stat_brain()` carries the same guards as `geom_brain()`. They are a
   geom/stat pair in the ggplot2 sense -- one layer, two doors -- but the
   deprecated `side=` shim and the sf-atlas warning sat on `geom_brain()` only,
