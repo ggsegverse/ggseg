@@ -78,39 +78,19 @@ geom_brain <- function(
   inherit.aes = TRUE,
   ...
 ) {
-  atlas <- ggseg.formats::as_ggseg_atlas(atlas)
-  warn_sf_atlas(atlas)
-
-  dots <- list(...)
-  if ("side" %in% names(dots)) {
-    cli::cli_warn(c(
-      "The {.arg side} argument is deprecated.",
-      "i" = "Use {.arg view} instead. Your value has been passed to view."
-    ))
-    if (is.null(view)) {
-      view <- dots$side
-    }
-    dots$side <- NULL
-  }
-
-  do.call(
-    geom_brain_polygon,
-    c(
-      list(
-        mapping = mapping,
-        data = data,
-        atlas = atlas,
-        hemi = hemi,
-        view = view,
-        position = position,
-        context = context,
-        context_fill = context_fill,
-        fun = fun,
-        show.legend = show.legend,
-        inherit.aes = inherit.aes
-      ),
-      dots
-    )
+  geom_brain_polygon(
+    mapping = mapping,
+    data = data,
+    atlas = atlas,
+    hemi = hemi,
+    view = view,
+    position = position,
+    context = context,
+    context_fill = context_fill,
+    fun = fun,
+    show.legend = show.legend,
+    inherit.aes = inherit.aes,
+    ...
   )
 }
 

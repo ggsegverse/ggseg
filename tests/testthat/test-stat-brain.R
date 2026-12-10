@@ -305,3 +305,42 @@ describe("restore_key_columns()", {
     expect_identical(restore_key_columns(data, c("label", "region")), data)
   })
 })
+
+
+describe("stat_brain() and geom_brain() are one layer, two doors", {
+  # They are a geom_*()/stat_*() pair in the ggplot2 sense -- geom_brain()
+  # lets you swap the stat, stat_brain() lets you swap the geom -- so a guard
+  # on one door only is a guard the user can walk around. Both now reach it
+  # through geom_brain_polygon().
+  views_drawn <- function(layer) {
+    p <- ggplot2::ggplot() + layer
+    length(unique(suppressWarnings(ggplot2::ggplot_build(p))$data[[1]]$view))
+  }
+
+  it("honours the deprecated side= in both", {
+    expect_warning(geom_brain(atlas = dk(), side = "lateral"), "side")
+    expect_warning(stat_brain(atlas = dk(), side = "lateral"), "side")
+
+    expect_identical(
+      views_drawn(suppressWarnings(stat_brain(atlas = dk(), side = "lateral"))),
+      views_drawn(suppressWarnings(geom_brain(atlas = dk(), side = "lateral")))
+    )
+  })
+
+  it("warns about an sf atlas from either door", {
+    for (door in list(geom_brain, stat_brain)) {
+      withr::local_options(lifecycle_verbosity = "warning")
+      expect_warning(
+        door(atlas = as_sf_atlas(dk())),
+        class = "lifecycle_warning_deprecated"
+      )
+    }
+  })
+
+  it("draws the same views when given the same request", {
+    expect_identical(
+      views_drawn(stat_brain(atlas = dk())),
+      views_drawn(geom_brain(atlas = dk()))
+    )
+  })
+})

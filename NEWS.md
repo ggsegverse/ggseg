@@ -1,5 +1,12 @@
 # ggseg (development version)
 
+- `stat_brain()` carries the same guards as `geom_brain()`. They are a
+  geom/stat pair in the ggplot2 sense -- one layer, two doors -- but the
+  deprecated `side=` shim and the sf-atlas warning sat on `geom_brain()` only,
+  so `stat_brain(side = "lateral")` silently drew all views instead of one and
+  an sf atlas passed through it unremarked. Both now reach those guards
+  through the shared constructor.
+
 - Regenerated the 24 vdiffr snapshots that the rebuilt bundled atlases moved
   (ggseg.formats 0.0.4.9051). Geometry only: no region, label, palette entry or
   view name changed. One exception worth knowing when reading the diff --
