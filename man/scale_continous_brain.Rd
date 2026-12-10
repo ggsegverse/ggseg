@@ -26,4 +26,7 @@ A ggplot2 scale object.
 Released as \code{scale_continous_brain()}, missing the second "u". Use
 \code{\link[=scale_continuous_brain]{scale_continuous_brain()}}.
 }
+\examples{
+scale_continuous_brain()
+}
 \keyword{internal}
