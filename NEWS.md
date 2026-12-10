@@ -6,6 +6,19 @@
   so `stat_brain(side = "lateral")` silently drew all views instead of one and
   an sf atlas passed through it unremarked. Both now reach those guards
   through the shared constructor.
+- The FreeSurfer vignette no longer claims ggseg re-exports the stats
+  readers. It does not -- `read_freesurfer_stats()`, `read_atlas_files()` and
+  `read_freesurfer_table()` live in ggseg.formats and are not reachable after
+  `library(ggseg)` alone, which the vignette hid by running with
+  `eval = FALSE`. It now loads ggseg.formats too.
+- Removed `tests/testthat/test-read_freesurfer_stats.R` and the fixtures only
+  it used. It was a stale copy of the ggseg.formats suite, testing three of
+  that package's exports from this one and passing only because a helper
+  attaches ggseg.formats when installed.
+- The FreeSurfer vignette now covers only the plotting. What each reader
+  expects and returns moved to
+  `vignette("reading-freesurfer", package = "ggseg.formats")`, next to the
+  code it describes.
 
 - Regenerated the 24 vdiffr snapshots that the rebuilt bundled atlases moved
   (ggseg.formats 0.0.4.9051). Geometry only: no region, label, palette entry or
