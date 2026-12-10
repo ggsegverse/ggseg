@@ -48,19 +48,19 @@ p <- ggplot() + geom_brain(atlas = dk())
 # the regions, whichever layer they are
 head(brain_layer_data(p))
 #>   PANEL group         label     view        x        y .group subgroup hemi
-#> 1     1     8 lh_precentral inferior 66.57283 103.3961      1        1 left
-#> 2     1     8 lh_precentral inferior 75.43627 107.7048      1        1 left
-#> 3     1     8 lh_precentral inferior 83.73107 112.1067      1        1 left
-#> 4     1     8 lh_precentral inferior 88.97667 114.1050      1        1 left
-#> 5     1     8 lh_precentral inferior 86.58294 112.3535      1        1 left
-#> 6     1     8 lh_precentral inferior 86.15597 106.5335      1        1 left
+#> 1     1     7 lh_precentral inferior 89.11392 113.6705      1        1 left
+#> 2     1     7 lh_precentral inferior 87.61784 112.5758      1        1 left
+#> 3     1     7 lh_precentral inferior 86.86937 111.1942      1        1 left
+#> 4     1     7 lh_precentral inferior 86.58694 107.4434      1        1 left
+#> 5     1     7 lh_precentral inferior 87.09743 106.0757      1        1 left
+#> 6     1     7 lh_precentral inferior 87.89112 105.5887      1        1 left
 #>       region    display    lobe atlas     type .feature_id    fill colour
-#> 1 precentral precentral frontal    dk cortical           8 #3C14DC grey35
-#> 2 precentral precentral frontal    dk cortical           8 #3C14DC grey35
-#> 3 precentral precentral frontal    dk cortical           8 #3C14DC grey35
-#> 4 precentral precentral frontal    dk cortical           8 #3C14DC grey35
-#> 5 precentral precentral frontal    dk cortical           8 #3C14DC grey35
-#> 6 precentral precentral frontal    dk cortical           8 #3C14DC grey35
+#> 1 precentral precentral frontal    dk cortical           7 #3C14DC grey35
+#> 2 precentral precentral frontal    dk cortical           7 #3C14DC grey35
+#> 3 precentral precentral frontal    dk cortical           7 #3C14DC grey35
+#> 4 precentral precentral frontal    dk cortical           7 #3C14DC grey35
+#> 5 precentral precentral frontal    dk cortical           7 #3C14DC grey35
+#> 6 precentral precentral frontal    dk cortical           7 #3C14DC grey35
 #>   linewidth linetype alpha
 #> 1       0.2        1    NA
 #> 2       0.2        1    NA
@@ -72,12 +72,12 @@ head(brain_layer_data(p))
 # and the backdrop behind them
 head(brain_layer_data(p, context = TRUE))
 #>   PANEL group      label     view        x        y .group subgroup hemi region
-#> 1     1     1 lh_unknown inferior 59.99261 37.94643      1        1 left   <NA>
-#> 2     1     1 lh_unknown inferior 59.29154 39.90608      1        1 left   <NA>
-#> 3     1     1 lh_unknown inferior 62.22706 42.19811      1        1 left   <NA>
-#> 4     1     1 lh_unknown inferior 58.87957 48.37019      1        1 left   <NA>
-#> 5     1     1 lh_unknown inferior 58.73218 49.28655      1        1 left   <NA>
-#> 6     1     1 lh_unknown inferior 61.62657 50.40204      1        1 left   <NA>
+#> 1     1     1 lh_unknown inferior 60.39396 58.11272      1        1 left   <NA>
+#> 2     1     1 lh_unknown inferior 62.17068 57.86255      1        1 left   <NA>
+#> 3     1     1 lh_unknown inferior 63.44973 58.28338      1        1 left   <NA>
+#> 4     1     1 lh_unknown inferior 64.14505 59.29921      1        1 left   <NA>
+#> 5     1     1 lh_unknown inferior 64.36496 61.61740      1        1 left   <NA>
+#> 6     1     1 lh_unknown inferior 65.15531 62.68913      1        1 left   <NA>
 #>   display lobe atlas     type .feature_id colour fill linewidth linetype alpha
 #> 1    <NA> <NA>    dk cortical           1 grey35 grey       0.2        1    NA
 #> 2    <NA> <NA>    dk cortical           1 grey35 grey       0.2        1    NA

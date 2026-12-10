@@ -61,18 +61,18 @@ ggseg.formats::atlas_geom(dk())
 #> 
 #> Labels: 72
 #> Views: inferior, lateral, medial, superior
-#> Total points: 5391
+#> Total points: 6766
 #>                      label       geometry
-#> 1               lh_unknown <df [113 x 5]>
-#> 2               rh_unknown <df [111 x 5]>
-#> 3            lh_precentral <df [150 x 5]>
-#> 4  lh_lateralorbitofrontal  <df [89 x 5]>
-#> 5      lh_superiortemporal <df [178 x 5]>
-#> 6      lh_lateraloccipital <df [114 x 5]>
-#> 7  lh_rostralmiddlefrontal <df [117 x 5]>
-#> 8                lh_insula <df [132 x 5]>
-#> 9       lh_parsopercularis  <df [69 x 5]>
-#> 10        lh_supramarginal <df [117 x 5]>
+#> 1               lh_unknown <df [147 x 5]>
+#> 2               rh_unknown <df [148 x 5]>
+#> 3            lh_precentral <df [191 x 5]>
+#> 4  lh_lateralorbitofrontal <df [122 x 5]>
+#> 5      lh_superiortemporal <df [210 x 5]>
+#> 6      lh_lateraloccipital <df [164 x 5]>
+#> 7  lh_rostralmiddlefrontal <df [145 x 5]>
+#> 8                lh_insula <df [169 x 5]>
+#> 9       lh_parsopercularis  <df [82 x 5]>
+#> 10        lh_supramarginal <df [151 x 5]>
 #> ... with 62 more rows
 ```
 
@@ -96,10 +96,10 @@ some_data <- tibble(
 some_data |>
   brain_join(dk())
 #> Merging atlas and data by region.
-#> Simple feature collection with 185 features and 10 fields
+#> Simple feature collection with 186 features and 10 fields
 #> Geometry type: MULTIPOLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: 0.899055 ymin: 0.0853615 xmax: 1938.834 ymax: 146.1192
+#> Bounding box:  xmin: 0.1983624 ymin: 0.2967482 xmax: 1938.991 ymax: 145.8975
 #> CRS:           NA
 #> First 10 features:
 #>                         label     view  hemi                  region
@@ -125,16 +125,16 @@ some_data |>
 #> 9  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
 #> 10         caudal anterior cingulate cingulate    dk cortical #7D64A0 0.406
 #>                          geometry
-#> 1  MULTIPOLYGON (((59.87309 38...
-#> 2  MULTIPOLYGON (((309.1881 20...
-#> 3  MULTIPOLYGON (((561.9354 46...
-#> 4  MULTIPOLYGON (((1056.938 47...
-#> 5  MULTIPOLYGON (((1376.635 14...
-#> 6  MULTIPOLYGON (((1539.551 20...
-#> 7  MULTIPOLYGON (((126.4784 10...
-#> 8  MULTIPOLYGON (((373.1208 44...
-#> 9  MULTIPOLYGON (((888.6798 41...
-#> 10 MULTIPOLYGON (((632.9766 10...
+#> 1  MULTIPOLYGON (((60.04165 58...
+#> 2  MULTIPOLYGON (((306.684 22....
+#> 3  MULTIPOLYGON (((561.4976 69...
+#> 4  MULTIPOLYGON (((1130.029 65...
+#> 5  MULTIPOLYGON (((1376.877 14...
+#> 6  MULTIPOLYGON (((1539.089 20...
+#> 7  MULTIPOLYGON (((128.4064 10...
+#> 8  MULTIPOLYGON (((396.2659 73...
+#> 9  MULTIPOLYGON (((889.868 41....
+#> 10 MULTIPOLYGON (((673.0287 77...
 ```
 
 The result is a standard sf object you can pass to
@@ -201,7 +201,7 @@ some_data |>
     show.legend = FALSE
   )
 #> Merging atlas and data by region.
-#> Warning: Removed 171 rows containing missing values or values outside the scale range
+#> Warning: Removed 172 rows containing missing values or values outside the scale range
 #> (`geom_label()`).
 ```
 
