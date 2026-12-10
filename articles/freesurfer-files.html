@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9034</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9036</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,13 +92,17 @@
     
     
 <p>FreeSurfer’s <code>recon-all</code> produces stats files with
-region-level measures – cortical thickness, surface area, volume. ggseg
-includes readers that pull these files directly into data frames shaped
-for plotting.</p>
-<p>All three functions below come from the <code>ggseg.formats</code>
-package, which ggseg re-exports.</p>
+region-level measures – cortical thickness, surface area, volume. The
+readers below pull those files directly into data frames shaped for
+plotting, keeping region names verbatim so they still match an atlas’s
+<code>label</code> column.</p>
+<p>All three live in <code>ggseg.formats</code>, and ggseg does not
+re-export them, so load that package too. This vignette is about getting
+those files onto a brain; for what each reader expects and returns, see
+<code>vignette("reading-freesurfer", package = "ggseg.formats")</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggsegverse.github.io/ggseg/">ggseg</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ggsegverse/ggseg.formats" class="external-link">ggseg.formats</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
@@ -106,12 +110,12 @@ package, which ggseg re-exports.</p>
 </h2>
 <p>After <code>recon-all</code> finishes, each subject has a
 <code>stats/</code> folder with parcellation data.
-<code>read_freesurfer_stats()</code> reads one file at a time:</p>
+<code><a href="https://ggsegverse.github.io/ggseg.formats/reference/read_freesurfer_stats.html">read_freesurfer_stats()</a></code> reads one file at a time:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">subjects_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"SUBJECTS_DIR"</span><span class="op">)</span></span>
 <span><span class="va">stats_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">subjects_dir</span>, <span class="st">"bert/stats/lh.aparc.stats"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">read_freesurfer_stats</span><span class="op">(</span><span class="va">stats_file</span><span class="op">)</span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/read_freesurfer_stats.html">read_freesurfer_stats</a></span><span class="op">(</span><span class="va">stats_file</span><span class="op">)</span></span>
 <span><span class="va">data</span></span></code></pre></div>
 <p>The hemisphere is encoded in the filename (<code>lh.</code> or
 <code>rh.</code>). To match the atlas, prepend it to the label
@@ -127,16 +131,14 @@ column:</p>
 <div class="section level2">
 <h2 id="reading-stats-files-across-subjects">Reading stats files across subjects<a class="anchor" aria-label="anchor" href="#reading-stats-files-across-subjects"></a>
 </h2>
-<p><code>read_atlas_files()</code> reads all matching stats files from a
+<p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/read_atlas_files.html">read_atlas_files()</a></code> reads all matching stats files from a
 subjects directory. Pass a regular expression to select the right
 files:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu">read_atlas_files</span><span class="op">(</span><span class="va">subjects_dir</span>, <span class="st">"aparc.stats$"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/read_atlas_files.html">read_atlas_files</a></span><span class="op">(</span><span class="va">subjects_dir</span>, <span class="st">"aparc.stats$"</span><span class="op">)</span></span>
 <span><span class="va">dat</span></span></code></pre></div>
-<p>The trailing <code>$</code> matters – it ensures you get
-<code>aparc.stats</code> but not <code>aparc.a2009s.stats</code>.</p>
-<p>The function adds hemisphere prefixes automatically, so the data is
-ready for plotting:</p>
+<p>This reader adds the hemisphere prefixes itself, so the data is ready
+to plot as it comes:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/ggbrain.html">geom_brain</a></span><span class="op">(</span>atlas <span class="op">=</span> <span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/dk.html">dk</a></span><span class="op">(</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">dat</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="va">ThickStd</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -160,21 +162,19 @@ ready for plotting:</p>
 </h2>
 <p>FreeSurfer’s <code>aparcstats2table</code> and
 <code>asegstats2table</code> commands create summary tables across
-subjects. Read these with <code>read_freesurfer_table()</code>:</p>
+subjects. Read these with <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/read_freesurfer_table.html">read_freesurfer_table()</a></code>:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">table_path</span> <span class="op">&lt;-</span> <span class="st">"path/to/aparc.volume.table"</span></span>
 <span></span>
-<span><span class="fu">read_freesurfer_table</span><span class="op">(</span><span class="va">table_path</span><span class="op">)</span></span></code></pre></div>
-<p>The output has three columns: subject, label, and value.</p>
+<span><span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/read_freesurfer_table.html">read_freesurfer_table</a></span><span class="op">(</span><span class="va">table_path</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="cleaning-label-suffixes">Cleaning label suffixes<a class="anchor" aria-label="anchor" href="#cleaning-label-suffixes"></a>
 </h2>
-<p>Stats tables append the measure name to each label
-(e.g. <code>lh_bankssts_volume</code>). The <code>measure</code>
-argument strips that suffix and renames the value column:</p>
+<p>The labels in these tables carry the measure name as a suffix, which
+stops them matching the atlas. <code>measure</code> strips it:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu">read_freesurfer_table</span><span class="op">(</span><span class="va">table_path</span>, measure <span class="op">=</span> <span class="st">"volume"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/read_freesurfer_table.html">read_freesurfer_table</a></span><span class="op">(</span><span class="va">table_path</span>, measure <span class="op">=</span> <span class="st">"volume"</span><span class="op">)</span></span>
 <span><span class="va">dat</span></span></code></pre></div>
 </div>
 <div class="section level2">
