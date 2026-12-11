@@ -2,6 +2,14 @@
 
 ## ggseg (development version)
 
+- Spelling failures fail `R CMD check`. `tests/spelling.R` ran with
+  `error = FALSE` and this package has no `spelling.Rout.save`, so a
+  misspelling was printed and the test passed.
+
+- `Language` is en-GB, which is what the prose is. Declaring it drops 29
+  words from `inst/WORDLIST` that an en-US dictionary had made
+  necessary.
+
 - The `geom_sf` vignette reaches the geometry through
   [`atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html).
   It used
