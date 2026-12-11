@@ -58,11 +58,16 @@ accessor rather than by list indexing:
 
 ```{r}
 #| label: atlas-data
-ggseg.formats::atlas_geom(dk())
+ggseg.formats::atlas_sf(dk())
 ```
 
-The `geometry` column holds the polygons. This is a standard sf object, so
+The `geometry` column holds the polygons, and the result is an sf object, so
 any sf-compatible tool works with it.
+
+`atlas_geom()` returns `brain_polygons` instead, which is what the bundled
+atlases ship and what sf-compatible tools do not accept; `atlas_sf()` is the
+accessor that converts. sf is a `Suggests` dependency, and anything that
+needs it says so when it is missing.
 
 ## Joining your data
 
