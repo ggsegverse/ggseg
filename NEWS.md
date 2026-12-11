@@ -1,5 +1,8 @@
 # ggseg (development version)
 
+- The `geom_sf` vignette reaches the geometry through `atlas_sf()`. It used
+  `atlas_geom()` and called the result a standard sf object; that accessor
+  returns `brain_polygons`, which sf-compatible tools do not accept.
 - `scale_continuous_brain()` is the correct spelling of what shipped as
   `scale_continous_brain()`, missing the second "u". The misspelling was the
   `@rdname` owner for `scale_x_brain()`, `scale_y_brain()` and
