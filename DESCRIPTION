@@ -1,6 +1,6 @@
 Package: ggseg
 Title: Plotting Tool for Brain Atlases
-Version: 2.2.1.9038
+Version: 2.2.1.9039
 Authors@R: c(
     person("Athanasia Mo", "Mowinckel", , "a.m.mowinckel@psykologi.uio.no", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5756-0223")),
@@ -50,6 +50,6 @@ Config/Needs/website: ggsegverse/ggseg.docs
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Encoding: UTF-8
-Language: en-US
+Language: en-GB
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
