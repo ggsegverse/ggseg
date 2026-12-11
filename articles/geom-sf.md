@@ -55,29 +55,48 @@ the accessor rather than by list indexing:
 
 ``` r
 
-ggseg.formats::atlas_geom(dk())
-#> 
-#> ── brain_polygons ──
-#> 
-#> Labels: 72
+ggseg.formats::atlas_sf(dk())
+#> ── <ggseg_sf> data: 186 × 8 ────────────────────────────────────────────────────
 #> Views: inferior, lateral, medial, superior
-#> Total points: 6766
-#>                      label       geometry
-#> 1               lh_unknown <df [147 x 5]>
-#> 2               rh_unknown <df [148 x 5]>
-#> 3            lh_precentral <df [191 x 5]>
-#> 4  lh_lateralorbitofrontal <df [122 x 5]>
-#> 5      lh_superiortemporal <df [210 x 5]>
-#> 6      lh_lateraloccipital <df [164 x 5]>
-#> 7  lh_rostralmiddlefrontal <df [145 x 5]>
-#> 8                lh_insula <df [169 x 5]>
-#> 9       lh_parsopercularis  <df [82 x 5]>
-#> 10        lh_supramarginal <df [151 x 5]>
-#> ... with 62 more rows
+#> Simple feature collection with 186 features and 7 fields
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 0.1983624 ymin: 0.2967482 xmax: 1938.991 ymax: 145.8975
+#> CRS:           NA
+#> First 10 features:
+#>             label     view hemi     region    display    lobe
+#> 181    lh_unknown inferior <NA>       <NA>       <NA>    <NA>
+#> 182    lh_unknown  lateral <NA>       <NA>       <NA>    <NA>
+#> 183    lh_unknown   medial <NA>       <NA>       <NA>    <NA>
+#> 184    rh_unknown inferior <NA>       <NA>       <NA>    <NA>
+#> 185    rh_unknown  lateral <NA>       <NA>       <NA>    <NA>
+#> 186    rh_unknown   medial <NA>       <NA>       <NA>    <NA>
+#> 1   lh_precentral inferior left precentral precentral frontal
+#> 2   lh_precentral  lateral left precentral precentral frontal
+#> 3   lh_precentral   medial left precentral precentral frontal
+#> 4   lh_precentral superior left precentral precentral frontal
+#>                           geometry  colour
+#> 181 MULTIPOLYGON (((60.04165 58...    <NA>
+#> 182 MULTIPOLYGON (((306.684 22....    <NA>
+#> 183 MULTIPOLYGON (((561.4976 69...    <NA>
+#> 184 MULTIPOLYGON (((1130.029 65...    <NA>
+#> 185 MULTIPOLYGON (((1376.877 14...    <NA>
+#> 186 MULTIPOLYGON (((1539.089 20...    <NA>
+#> 1   MULTIPOLYGON (((88.76161 11... #3C14DC
+#> 2   MULTIPOLYGON (((325.3362 12... #3C14DC
+#> 3   MULTIPOLYGON (((578.8369 14... #3C14DC
+#> 4   MULTIPOLYGON (((871.3183 12... #3C14DC
 ```
 
-The `geometry` column holds the polygons. This is a standard sf object,
-so any sf-compatible tool works with it.
+The `geometry` column holds the polygons, and the result is an sf
+object, so any sf-compatible tool works with it.
+
+[`atlas_geom()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_geom.html)
+returns `brain_polygons` instead, which is what the bundled atlases ship
+and what sf-compatible tools do not accept;
+[`atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html)
+is the accessor that converts. sf is a `Suggests` dependency, and
+anything that needs it says so when it is missing.
 
 ## Joining your data
 

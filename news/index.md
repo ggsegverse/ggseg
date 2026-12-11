@@ -2,6 +2,13 @@
 
 ## ggseg (development version)
 
+- The `geom_sf` vignette reaches the geometry through
+  [`atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html).
+  It used
+  [`atlas_geom()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_geom.html)
+  and called the result a standard sf object; that accessor returns
+  `brain_polygons`, which sf-compatible tools do not accept.
+
 - [`scale_continuous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
   is the correct spelling of what shipped as
   [`scale_continous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md),

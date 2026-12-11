@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9037</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9038</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -136,27 +136,44 @@ labels</li>
 <p>A brain atlas stores its geometry in the <code>data</code> slot.
 Reach it through the accessor rather than by list indexing:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">ggseg.formats</span><span class="fu">::</span><span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_geom.html">atlas_geom</a></span><span class="op">(</span><span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/dk.html">dk</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ── <span style="font-weight: bold;">brain_polygons</span> ──</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="font-weight: bold;">Labels:</span> 72</span></span>
-<span><span class="co">#&gt; <span style="font-weight: bold;">Views:</span> inferior, lateral, medial, superior</span></span>
-<span><span class="co">#&gt; <span style="font-weight: bold;">Total points:</span> 6766</span></span>
-<span><span class="co">#&gt;                      label       geometry</span></span>
-<span><span class="co">#&gt; 1               lh_unknown &lt;df [147 x 5]&gt;</span></span>
-<span><span class="co">#&gt; 2               rh_unknown &lt;df [148 x 5]&gt;</span></span>
-<span><span class="co">#&gt; 3            lh_precentral &lt;df [191 x 5]&gt;</span></span>
-<span><span class="co">#&gt; 4  lh_lateralorbitofrontal &lt;df [122 x 5]&gt;</span></span>
-<span><span class="co">#&gt; 5      lh_superiortemporal &lt;df [210 x 5]&gt;</span></span>
-<span><span class="co">#&gt; 6      lh_lateraloccipital &lt;df [164 x 5]&gt;</span></span>
-<span><span class="co">#&gt; 7  lh_rostralmiddlefrontal &lt;df [145 x 5]&gt;</span></span>
-<span><span class="co">#&gt; 8                lh_insula &lt;df [169 x 5]&gt;</span></span>
-<span><span class="co">#&gt; 9       lh_parsopercularis  &lt;df [82 x 5]&gt;</span></span>
-<span><span class="co">#&gt; 10        lh_supramarginal &lt;df [151 x 5]&gt;</span></span>
-<span><span class="co">#&gt; <span style="font-style: italic;">... with 62 more rows</span></span></span></code></pre></div>
-<p>The <code>geometry</code> column holds the polygons. This is a
-standard sf object, so any sf-compatible tool works with it.</p>
+<code class="sourceCode R"><span><span class="fu">ggseg.formats</span><span class="fu">::</span><span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html">atlas_sf</a></span><span class="op">(</span><span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/dk.html">dk</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; ── <span style="color: #0000BB;">&lt;ggseg_sf&gt;</span> data: 186 × 8 ────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Views: inferior, lateral, medial, superior</span></span>
+<span><span class="co">#&gt; Simple feature collection with 186 features and 7 fields</span></span>
+<span><span class="co">#&gt; Geometry type: MULTIPOLYGON</span></span>
+<span><span class="co">#&gt; Dimension:     XY</span></span>
+<span><span class="co">#&gt; Bounding box:  xmin: 0.1983624 ymin: 0.2967482 xmax: 1938.991 ymax: 145.8975</span></span>
+<span><span class="co">#&gt; CRS:           NA</span></span>
+<span><span class="co">#&gt; First 10 features:</span></span>
+<span><span class="co">#&gt;             label     view hemi     region    display    lobe</span></span>
+<span><span class="co">#&gt; 181    lh_unknown inferior &lt;NA&gt;       &lt;NA&gt;       &lt;NA&gt;    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 182    lh_unknown  lateral &lt;NA&gt;       &lt;NA&gt;       &lt;NA&gt;    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 183    lh_unknown   medial &lt;NA&gt;       &lt;NA&gt;       &lt;NA&gt;    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 184    rh_unknown inferior &lt;NA&gt;       &lt;NA&gt;       &lt;NA&gt;    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 185    rh_unknown  lateral &lt;NA&gt;       &lt;NA&gt;       &lt;NA&gt;    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 186    rh_unknown   medial &lt;NA&gt;       &lt;NA&gt;       &lt;NA&gt;    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 1   lh_precentral inferior left precentral precentral frontal</span></span>
+<span><span class="co">#&gt; 2   lh_precentral  lateral left precentral precentral frontal</span></span>
+<span><span class="co">#&gt; 3   lh_precentral   medial left precentral precentral frontal</span></span>
+<span><span class="co">#&gt; 4   lh_precentral superior left precentral precentral frontal</span></span>
+<span><span class="co">#&gt;                           geometry  colour</span></span>
+<span><span class="co">#&gt; 181 MULTIPOLYGON (((60.04165 58...    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 182 MULTIPOLYGON (((306.684 22....    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 183 MULTIPOLYGON (((561.4976 69...    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 184 MULTIPOLYGON (((1130.029 65...    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 185 MULTIPOLYGON (((1376.877 14...    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 186 MULTIPOLYGON (((1539.089 20...    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 1   MULTIPOLYGON (((88.76161 11... #3C14DC</span></span>
+<span><span class="co">#&gt; 2   MULTIPOLYGON (((325.3362 12... #3C14DC</span></span>
+<span><span class="co">#&gt; 3   MULTIPOLYGON (((578.8369 14... #3C14DC</span></span>
+<span><span class="co">#&gt; 4   MULTIPOLYGON (((871.3183 12... #3C14DC</span></span></code></pre></div>
+<p>The <code>geometry</code> column holds the polygons, and the result
+is an sf object, so any sf-compatible tool works with it.</p>
+<p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_geom.html">atlas_geom()</a></code> returns <code>brain_polygons</code>
+instead, which is what the bundled atlases ship and what sf-compatible
+tools do not accept; <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html">atlas_sf()</a></code> is the accessor that
+converts. sf is a <code>Suggests</code> dependency, and anything that
+needs it says so when it is missing.</p>
 </div>
 <div class="section level2">
 <h2 id="joining-your-data">Joining your data<a class="anchor" aria-label="anchor" href="#joining-your-data"></a>
