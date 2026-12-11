@@ -64,14 +64,10 @@ ggseg.formats::atlas_sf(dk())
 The `geometry` column holds the polygons, and the result is an sf object, so
 any sf-compatible tool works with it.
 
-`atlas_sf()` is the accessor that gives you sf. The bundled atlases ship
-their geometry as `brain_polygons`, which `atlas_geom()` returns unconverted
--- useful, but not an sf object, so sf-compatible tools do not accept it.
-
-sf is a `Suggests` dependency, and `atlas_sf()` is not the only thing that
-needs it: `brain_join()` below does too, as do `as.data.frame()` on an atlas
-and the view and prune verbs. Each says so when sf is missing rather than
-failing obscurely.
+`atlas_geom()` returns `brain_polygons` instead, which is what the bundled
+atlases ship and what sf-compatible tools do not accept; `atlas_sf()` is the
+accessor that converts. sf is a `Suggests` dependency, and anything that
+needs it says so when it is missing.
 
 ## Joining your data
 
