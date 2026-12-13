@@ -924,19 +924,15 @@ describe("unknown parameters", {
 
   it("reports it once, not once per layer", {
     # `context = TRUE` builds a second layer from the same arguments.
-    n <- 0L
-    withCallingHandlers(
+    warnings <- testthat::capture_warnings(
       geom_brain(
         atlas = ggseg.formats::dk(),
         context = TRUE,
         total_nonsense = 42
-      ),
-      warning = function(w) {
-        n <<- n + 1L
-        invokeRestart("muffleWarning")
-      }
+      )
     )
-    expect_identical(n, 1L)
+    expect_length(warnings, 1L)
+    expect_match(warnings, "Ignoring unknown parameters")
   })
 
   it("still takes the parameters the layer does", {
