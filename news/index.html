@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9039</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9040</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,7 +55,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg-development-version">ggseg (development version)<a class="anchor" aria-label="anchor" href="#ggseg-development-version"></a></h2>
-<ul><li><p>Spelling failures fail <code>R CMD check</code>. <code>tests/spelling.R</code> ran with <code>error = FALSE</code> and this package has no <code>spelling.Rout.save</code>, so a misspelling was printed and the test passed.</p></li>
+<ul><li><p>An argument <code><a href="../reference/ggbrain.html">geom_brain()</a></code> and <code><a href="../reference/stat_brain.html">stat_brain()</a></code> do not take is reported rather than dropped in silence. <code>geom_brain(atlas = dk(), hemi = "left")</code> — or any typo — used to draw a figure that ignored it and say nothing. The layer now reports it the way every other ggplot2 geom does.</p></li>
+<li><p>Spelling failures fail <code>R CMD check</code>. <code>tests/spelling.R</code> ran with <code>error = FALSE</code> and this package has no <code>spelling.Rout.save</code>, so a misspelling was printed and the test passed.</p></li>
 <li><p><code>Language</code> is en-GB, which is what the prose is. Declaring it drops 29 words from <code>inst/WORDLIST</code> that an en-US dictionary had made necessary.</p></li>
 <li><p>The <code>geom_sf</code> vignette reaches the geometry through <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html">atlas_sf()</a></code>. It used <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_geom.html">atlas_geom()</a></code> and called the result a standard sf object; that accessor returns <code>brain_polygons</code>, which sf-compatible tools do not accept.</p></li>
 <li><p><code><a href="../reference/scale_continuous_brain.html">scale_continuous_brain()</a></code> is the correct spelling of what shipped as <code><a href="../reference/scale_continous_brain.html">scale_continous_brain()</a></code>, missing the second “u”. The misspelling was the <code>@rdname</code> owner for <code><a href="../reference/scale_continuous_brain.html">scale_x_brain()</a></code>, <code><a href="../reference/scale_continuous_brain.html">scale_y_brain()</a></code> and <code><a href="../reference/scale_continuous_brain.html">scale_labs_brain()</a></code>, so it had spread to four help pages. It stays as a deprecated alias, since it is on CRAN.</p></li>

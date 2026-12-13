@@ -2,6 +2,15 @@
 
 ## ggseg (development version)
 
+- An argument
+  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
+  and
+  [`stat_brain()`](https://ggsegverse.github.io/ggseg/reference/stat_brain.md)
+  do not take is reported rather than dropped in silence.
+  `geom_brain(atlas = dk(), hemi = "left")` — or any typo — used to draw
+  a figure that ignored it and say nothing. The layer now reports it the
+  way every other ggplot2 geom does.
+
 - Spelling failures fail `R CMD check`. `tests/spelling.R` ran with
   `error = FALSE` and this package has no `spelling.Rout.save`, so a
   misspelling was printed and the test passed.
