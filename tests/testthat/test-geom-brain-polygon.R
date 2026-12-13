@@ -900,3 +900,59 @@ describe("the brain is drawn whole", {
     }
   })
 })
+
+
+describe("unknown parameters", {
+  # A misspelt or wrong-for-this-geom argument used to be dropped in silence,
+  # so the user published a figure that ignored what they asked for. The
+  # layer now reports it the way every other ggplot2 geom does.
+  it("reports an argument the layer does not take", {
+    expect_warning(
+      geom_brain(atlas = ggseg.formats::dk(), total_nonsense = 42),
+      "Ignoring unknown parameters"
+    )
+  })
+
+  it("reports it from stat_brain() too", {
+    # geom_brain() and stat_brain() are two doors onto one layer, and a guard
+    # on one door only is a guard a user can walk around.
+    expect_warning(
+      stat_brain(atlas = ggseg.formats::dk(), total_nonsense = 42),
+      "Ignoring unknown parameters"
+    )
+  })
+
+  it("reports it once, not once per layer", {
+    # `context = TRUE` builds a second layer from the same arguments.
+    n <- 0L
+    withCallingHandlers(
+      geom_brain(
+        atlas = ggseg.formats::dk(),
+        context = TRUE,
+        total_nonsense = 42
+      ),
+      warning = function(w) {
+        n <<- n + 1L
+        invokeRestart("muffleWarning")
+      }
+    )
+    expect_identical(n, 1L)
+  })
+
+  it("still takes the parameters the layer does", {
+    expect_no_warning(
+      geom_brain(
+        atlas = ggseg.formats::dk(),
+        colour = "red",
+        linewidth = 0.2,
+        alpha = 0.5
+      )
+    )
+  })
+
+  it("still takes the stat's own parameters", {
+    expect_no_warning(
+      geom_brain(atlas = ggseg.formats::dk(), fun = mean, flat = TRUE)
+    )
+  })
+})
