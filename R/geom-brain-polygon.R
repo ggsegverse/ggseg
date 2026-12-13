@@ -102,7 +102,7 @@ geom_brain_polygon <- function(
     params = c(list(fun = fun, na.rm = FALSE), dots),
     layer_class = LayerBrain,
     check.aes = FALSE,
-    check.param = FALSE
+    check.param = TRUE
   )
   brain_layer$brain_atlas <- atlas
   brain_layer$brain_hemi <- hemi
@@ -126,6 +126,8 @@ geom_brain_polygon <- function(
     params = c(list(fun = fun, na.rm = FALSE, fill = context_fill), dots),
     layer_class = LayerBrain,
     check.aes = FALSE,
+    # The brain layer above was handed the same `dots` and has already
+    # reported anything unknown in them.
     check.param = FALSE
   )
   context_layer$brain_atlas <- atlas
