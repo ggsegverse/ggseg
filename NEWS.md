@@ -1,3 +1,10 @@
+# ggseg 2.2.1.9041
+
+- `atlas_template()` is re-exported. ggseg imports
+  ggseg.formats rather than attaching it, so only the deprecated
+  `atlas_surface()` was reachable and following its advice gave
+  `could not find function "atlas_template"`.
+
 # ggseg (development version)
 
 - An argument `geom_brain()` and `stat_brain()` do not take is reported
