@@ -1,5 +1,14 @@
 # Changelog
 
+## ggseg 2.2.1.9041
+
+- [`atlas_template()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html)
+  is re-exported. ggseg imports ggseg.formats rather than attaching it,
+  so only the deprecated
+  [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html)
+  was reachable and following its advice gave
+  `could not find function "atlas_template"`.
+
 ## ggseg (development version)
 
 - An argument
@@ -77,7 +86,7 @@
   `rh.fx.bbr.prep`, which appeared nowhere else. So a tract disappears
   from the five tracula layout snapshots and none replaces it.
 
-- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.html)
+- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html)
   is re-exported, so it is reachable after
   [`library(ggseg)`](https://ggsegverse.github.io/ggseg/) like the other
   ggseg.formats accessors.
