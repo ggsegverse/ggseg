@@ -1,5 +1,10 @@
 on:
   workflow_dispatch:
+  # Daily: nothing else here reacts to a ggseg.formats release. The
+  # atlas_template rename published 2026-12-16 and broke ggseg for two days
+  # because no push triggered this between 12-13 and 12-18.
+  schedule:
+    - cron: "27 5 * * *"
   push:
     branches: [main, master]
   pull_request:
