@@ -1,331 +1,140 @@
-# ggseg 2.2.1.9041
+# ggseg 2.2.1.9042
 
-- `atlas_template()` is re-exported. ggseg imports
-  ggseg.formats rather than attaching it, so only the deprecated
-  `atlas_surface()` was reachable and following its advice gave
-  `could not find function "atlas_template"`.
-
-# ggseg (development version)
-
-- An argument `geom_brain()` and `stat_brain()` do not take is reported
-  rather than dropped in silence. `geom_brain(atlas = dk(), hemi = "left")`
-  --- or any typo --- used to draw a figure that ignored it and say nothing.
-  The layer now reports it the way every other ggplot2 geom does.
-
-- Spelling failures fail `R CMD check`. `tests/spelling.R` ran with
-  `error = FALSE` and this package has no `spelling.Rout.save`, so a
-  misspelling was printed and the test passed.
-- `Language` is en-GB, which is what the prose is. Declaring it drops 29
-  words from `inst/WORDLIST` that an en-US dictionary had made necessary.
-- The `geom_sf` vignette reaches the geometry through `atlas_sf()`. It used
-  `atlas_geom()` and called the result a standard sf object; that accessor
-  returns `brain_polygons`, which sf-compatible tools do not accept.
-- `scale_continuous_brain()` is the correct spelling of what shipped as
-  `scale_continous_brain()`, missing the second "u". The misspelling was the
-  `@rdname` owner for `scale_x_brain()`, `scale_y_brain()` and
-  `scale_labs_brain()`, so it had spread to four help pages. It stays as a
-  deprecated alias, since it is on CRAN.
-- `stat_brain()` carries the same guards as `geom_brain()`. They are a
-  geom/stat pair in the ggplot2 sense -- one layer, two doors -- but the
-  deprecated `side=` shim and the sf-atlas warning sat on `geom_brain()` only,
-  so `stat_brain(side = "lateral")` silently drew all views instead of one and
-  an sf atlas passed through it unremarked. Both now reach those guards
-  through the shared constructor.
-- The FreeSurfer vignette no longer claims ggseg re-exports the stats
-  readers. It does not -- `read_freesurfer_stats()`, `read_atlas_files()` and
-  `read_freesurfer_table()` live in ggseg.formats and are not reachable after
-  `library(ggseg)` alone, which the vignette hid by running with
-  `eval = FALSE`. It now loads ggseg.formats too.
-- Removed `tests/testthat/test-read_freesurfer_stats.R` and the fixtures only
-  it used. It was a stale copy of the ggseg.formats suite, testing three of
-  that package's exports from this one and passing only because a helper
-  attaches ggseg.formats when installed.
-- The FreeSurfer vignette now covers only the plotting. What each reader
-  expects and returns moved to
-  `vignette("reading-freesurfer", package = "ggseg.formats")`, next to the
-  code it describes.
-
-- Regenerated the 24 vdiffr snapshots that the rebuilt bundled atlases moved
-  (ggseg.formats 0.0.4.9051). Geometry only: no region, label, palette entry or
-  view name changed. One exception worth knowing when reading the diff --
-  `tracula`'s layout fixture keeps the first two labels per view and hemisphere
-  by sorted label, and now that `rh.ar.bbr.prep` is drawn in the coronal view it
-  takes a slot from `rh.fx.bbr.prep`, which appeared nowhere else. So a tract
-  disappears from the five tracula layout snapshots and none replaces it.
-
-- `atlas_surface()` is re-exported, so it is reachable after
-  `library(ggseg)` like the other ggseg.formats accessors.
-
-- The polygon layer reports an unmatched data row with
-  `ggseg.formats::warn_unmatched_atlas_data()` rather than its own copy of
-  the warning, so its wording changes and it names the unmatched keys. It
-  no longer counts a row the layer was told not to draw, with `hemi=` or
-  `view=`, as one the atlas lacks.
-- `brain_join()`'s unmatched-row warning carries the
-  `"ggseg_unmatched_data"` class, as the layer's already did, so it can be
-  caught with `tryCatch()` or silenced on its own.
-
-- `atlas_space()` is re-exported, so it is reachable after `library(ggseg)`
-  like the other ggseg.formats accessors.
-
-- The private `order_context_first()` is gone; the draw-order rule now comes
-  from `ggseg.formats::draw_context_first()`, so context is decided in one
-  place for the whole ecosystem.
-
-- The private `has_sf()`/`require_sf()` pair is gone; the sf guard now comes
-  from `ggseg.formats::require_sf()`, which takes the "use this instead"
-  pointer as an argument so each package keeps naming its own route.
-
-- `geom_brain()`, `geom_brain_text()` and `brain_join()` resolve their join
-  keys with `ggseg.formats::resolve_join_keys()`, the same rule ggseg3d uses,
-  so the three cannot drift apart. `label` is now taken on its own when the
-  data carries it: it is unique per atlas row, so a `region` beside it could
-  only remove matches, and a row with the right label and a stale region
-  matched nothing and was dropped silently.
-
-- `scale_brain2()`, `scale_colour_brain2()` and `scale_color_brain2()` are
-  defunct and now error, naming their `*_manual()` replacement. They have
-  warned since 1.7.0 and nothing in the ecosystem calls them.
-  `scale_fill_brain2()` still warns: ten atlas build scripts use it.
-
-- `views =` accepts a view name in any case, as the ggseg.formats atlas verbs
-  already did. `reposition_brain(aseg(), views = "Sagittal_left")` aborted with
-  "None of the requested views are in the atlas" while
-  `atlas_view_keep(aseg(), "SAGITTAL_LEFT")` succeeded.
-
-- Follows ggseg.formats in renaming the atlas type `wm` to `white_matter`,
-  and reads the slice-drawn types from `atlas_types()` rather than listing
-  them, so a future type is drawn rather than refused.
-- `geom_brain_text()` keys on every join key the data carries, as
-  `geom_brain()` does. Data keyed on `region` and `hemi` matched on `region`
-  alone, so a left-hemisphere row's text was also drawn on the right.
-- The row aggregation behind `geom_brain()` is now `ggseg.formats`'
-  `aggregate_brain_values()` rather than a private copy of it, so `ggseg` and
-  `ggseg3d` collapse duplicate rows the same way.
-- `geom_brain()` joins `label`-keyed data even when `label` is mapped to
-  something else, e.g. `aes(fill = v, label = txt)`. The join keys now travel
-  under internal aesthetic names, so the mapping and the atlas key no longer
-  compete for one column; the warning that case used to raise is gone with it.
-  A facet variable a mapping points elsewhere still warns
-  (`ggseg_shadowed_facet_column`), because panels are resolved by column name.
-
-A major release. The atlas geometry now comes from the re-keyed
-`ggseg.formats` atlases (`>= 0.0.4.9008`), and `geom_brain()` has been rebuilt
-on a `Stat` so that faceting, inherited `data`/`aes()`, and outline aesthetics
-work the way ggplot2 users expect. Several of those fixes change existing
-figures, so read the breaking changes before upgrading.
+A major release. Atlas geometry now comes from the re-keyed `ggseg.formats`
+atlases, and `geom_brain()` is rebuilt on a `Stat`, so faceting, inherited
+`data`/`aes()` and outline aesthetics work the way ggplot2 users expect.
+Several of these changes alter existing figures; read the breaking changes
+before upgrading.
 
 ## Breaking changes
 
-- `brain_join()` auto-detects `by` as the atlas join keys (`label`, `region`,
-  `hemi`) only, not every shared column name, matching `geom_brain()`. Data
-  keyed on another shared column -- `dk()` carries `lobe` -- now errors rather
-  than joining; pass `by = "lobe"` to keep that join (#217).
+- `region` holds short keys (`"superiorparietal"`) and the spelled-out names
+  moved to `display`. Re-key data joined by `region` with
+  `legacy_region_map()`, or join by the schema-stable `label`.
+- `geom_brain()` draws the context backdrop as a layer of its own beneath the
+  regions, so `p$layers[[1]]` and `layer_data(p)` return the backdrop. Use
+  `brain_layer_data()` for the region data, and `context_fill` to colour the
+  backdrop.
+- `na.value` colours only regions your data has no value for; it no longer
+  also sets the backdrop colour.
+- `GeomBrain` is now the polygon geom. The sf geom it used to be is exported
+  as `GeomBrainSf`.
+- `geom_brain()` gained `fun`, positionally before `show.legend`; name
+  `show.legend` and `inherit.aes` if you passed them positionally.
+- Multiple `data` rows per region are combined with `fun` (default `mean`)
+  instead of overplotted, with a warning once per session. Pass
+  `fun = dplyr::last` for the old behaviour; non-numeric columns take the
+  first value.
+- `aes()` mappings for `x`, `y`, `group` and `subgroup` are ignored with a
+  warning; they are derived from the atlas geometry.
+- Polygon draw order follows your data's row order, later rows on top;
+  regions with no value stay underneath in atlas order (#162).
+- `position_brain()` ignores the `hemi` term for slice-based atlases, with a
+  warning, so `hemi ~ view` plots lay out differently.
+- `brain_join()` auto-detects `by` as `label`, `region` and `hemi` only, not
+  every shared column; pass `by =` for any other join (#217).
+- `geom_brain()`, `geom_brain_text()` and `brain_join()` key on `label` alone
+  when the data carries it, since it is unique per atlas row.
+- The atlas type `wm` is renamed `white_matter`, and takes the same axis
+  scales as a subcortical atlas, labelled by view.
+- `scale_brain2()`, `scale_colour_brain2()` and `scale_color_brain2()` are
+  defunct and error, naming their `*_manual()` replacement.
+  `scale_fill_brain2()` still warns.
+- An argument `geom_brain()` or `stat_brain()` does not take is reported
+  rather than silently dropped.
+- Requires R >= 4.2 and `ggseg.formats (>= 0.0.4.9060)`.
 
-- Passing an sf-backed atlas to `geom_brain()` is deprecated. It still draws:
-  `geom_brain()` converts it with `atlas_polygons()`, but it does so on every
-  build of the plot. Convert once with `ggseg.formats::as_polygon_atlas()`, or
-  use `ggplot2::geom_sf()` directly for an sf workflow.
+## Deprecations
 
-- **`geom_brain()` adds two layers.** The context backdrop is drawn by a layer
-  of its own, underneath the regions, so a mapped `fill` cannot reach it and it
-  claims no legend key (#182). `layer_data(p)` and `p$layers[[1]]` therefore
-  return the backdrop; use `brain_layer_data()` for the regions.
-
-- **`na.value` no longer sets the backdrop colour.** It now means what it says
-  on a fill scale -- the colour of regions your data has no value for -- and
-  the backdrop takes `context_fill` instead. Previously one setting did both,
-  so reddening `na.value` to find your data's gaps also reddened the whole
-  silhouette. Code that set `na.value` to style the backdrop wants
-  `context_fill`.
-
-- **Region keys changed.** The `region` column now holds short keys (e.g.
-  `"superiorparietal"`) and the spelled-out names moved to `display`. **Any
-  user data joined by `region` must be re-keyed**; `geom_brain()` warns that
-  the rows were not merged. Use `ggseg.formats::legacy_region_map()` to
-  translate, or join by the schema-stable `label` instead. Requires
-  `ggseg.formats (>= 0.0.4.9008)`.
-
-- **`GeomBrain` is a different object**: the polygon geom backing the default
-  `geom_brain()`. The sf geom it used to be is now `GeomBrainSf`, which this
-  release exports as a migration target. The export name did not change, so
-  extension code reaching for `GeomBrain` fails as a rendering error rather
-  than an object-not-found error.
-
-- **`geom_brain()` gained `fun`, positionally before `show.legend`.** Callers
-  passing `show.legend` or `inherit.aes` positionally shift by one -- name
-  those arguments.
-
-- **Multiple `data` rows per region are combined, not overplotted.** `fun`
-  (default `mean`) reduces them within each panel; it used to be last-wins.
-  `geom_brain()` warns once per session when `fun` collapses rows. Pass
-  `fun = dplyr::last` for the old numeric behaviour. Non-numeric columns
-  take the first value regardless of `fun`.
-
-- **`aes()` mappings for `x`, `y`, `group` and `subgroup` are ignored, with a
-  warning.** They are derived from the atlas geometry, so mapping them
-  corrupted the rendering silently.
-
-- **Polygon draw order follows your data's row order** (later rows on top);
-  regions you supply no value for stay underneath in atlas order. `arrange()`
-  your data to control layering. Visual-only, but it restacks overlapping
-  outlines (#162).
-
-- **`position_brain()` ignores the `hemi` term for slice-based atlases**
-  (subcortical, cerebellar, tract), with a warning. Those views are whole
-  slices containing both hemispheres. Plots using `hemi ~ view` lay out
-  differently.
-
-- A `"wm"` atlas gets the same axis scales as a subcortical one, labelled by
-  view rather than hemisphere.
+- Passing an sf-backed atlas to `geom_brain()` is deprecated. It still draws,
+  but converts on every build; convert once with
+  `ggseg.formats::as_polygon_atlas()`, or use `ggplot2::geom_sf()`.
+- `scale_continous_brain()` is renamed `scale_continuous_brain()`; the
+  misspelling remains as a deprecated alias.
 
 ## New features
 
 - `geom_brain_text()` and `geom_brain_label()` write region names onto a
-  brain, working out where each one goes. The anchor is the middle of the
-  widest run of region a horizontal line crosses, not the centroid: a crescent
-  region has its centroid outside itself, which would print the name on a
-  neighbour, and that is 9% of `dk`'s shapes and 41% of `tracula`'s. Name the
-  regions a figure is about by handing the layer `data` holding them, keyed on
-  `label` or `region`, as any other ggplot2 layer takes a subset. Added after
-  a `geom_brain()` layer it takes that layer's atlas, layout, hemisphere and
-  view, so `ggplot() + geom_brain(atlas = dk()) + geom_brain_text()` names
-  every region it drew.
-
-- The label geoms gain `nudge_x`/`nudge_y`, in atlas units, for a region too
-  small for its name. A nudged label keeps a leader line back to its region
-  and turns to face away from it; a label left where it is draws no line. The
-  line's gaps are `box.padding` and `point.padding`, and `min.segment.length`
-  is the length below which it is not drawn.
-
+  brain, anchored inside the region rather than at its centroid. Added after
+  a `geom_brain()` layer they inherit its atlas, layout, hemisphere and view;
+  pass `data` to name a subset.
+- The label geoms take `nudge_x`/`nudge_y` in atlas units, drawing a leader
+  line back to the region, tuned with `box.padding`, `point.padding` and
+  `min.segment.length`.
+- `stat_brain()` and `StatBrain`, the stat-first spelling of `geom_brain()`.
 - `geom_brain()` and `stat_brain()` gain `context_fill`, the colour of the
   context backdrop (default `"grey"`).
-
-- New `brain_layer_data()` returns a brain plot's region data whatever the
-  layer order, with `context = TRUE` for the backdrop.
-
-- The read-only atlas accessors from `ggseg.formats` are re-exported, so
-  `atlas_palette()`, `atlas_regions()` and their siblings work after
-  `library(ggseg)` without attaching `ggseg.formats`. The atlas-editing verbs
-  stay in `ggseg.extra`. Requires `ggseg.formats (>= 0.0.4.9015)` (#183).
-
-- `stat_brain()` and `StatBrain`: the stat-first spelling of `geom_brain()`.
-
-- `brain_test_plot()` builds a minimal, deterministic atlas plot -- the
+- `brain_layer_data()` returns a brain plot's region data whatever the layer
+  order, with `context = TRUE` for the backdrop.
+- `brain_test_plot()` builds a minimal, deterministic atlas plot, the
   canonical construction for `vdiffr` snapshots across the ggsegverse.
-
-- `GeomBrainSf` is exported.
+- The read-only `ggseg.formats` accessors are re-exported, so `atlas_core()`,
+  `atlas_regions()`, `atlas_labels()`, `atlas_display()`, `atlas_palette()`,
+  `atlas_plot_palette()`, `atlas_geom()`, `atlas_polygons()`, `atlas_sf()`,
+  `atlas_vertices()`, `atlas_meshes()`, `atlas_centerlines()`,
+  `atlas_context()`, `atlas_undrawn()`, `atlas_data()`, `atlas_hemi()`,
+  `atlas_name()`, `atlas_type()`, `atlas_geometry_type()`, `atlas_space()`,
+  `atlas_template()`, `atlas_surface()`, `atlas_views()`,
+  `atlas_views_empty()`, `atlas_provenance()`, `atlas_region_semantics()`,
+  `atlas_schema()`, `atlas_schema_version()`, `atlas_schema_is_current()`,
+  `has_atlas_geom()`, `has_atlas_3d()`, `has_atlas_vertices()`,
+  `has_atlas_meshes()`, `has_atlas_centerlines()`, `is_atlas_polygon()`,
+  `is_atlas_sf()` and `legacy_region_map()` work after `library(ggseg)`
+  alone (#183). The atlas-editing verbs stay in `ggseg.extra`.
+- `views =` accepts a view name in any case, so
+  `reposition_brain(aseg(), views = "Sagittal_left")` works.
 
 ## Bug fixes
-
-- A `label` aesthetic no longer silently loses every value. `label` is both a
-  ggplot2 aesthetic and the atlas join key; the keys are now resolved once and
-  handed to the stat (#217).
-
-- `facet_wrap(~hemi)` on a slice atlas (`aseg`, `suit`, `tracula`) keeps the
-  brain outline behind every panel instead of filing it into an unlabelled
-  `NA` panel (#217).
 
 - The unmatched-data warning no longer fires on correct data: the context
   backdrop no longer inherits the plot's data (#217).
 
-- A zero-row `data` draws the bare atlas instead of failing on the mapped
-  column (#217).
-
-
-- Filtering on `hemi` no longer deletes an atlas's backdrop. Context geometry
-  belongs to no hemisphere, so `aseg` and `tracula` lost their whole-brain
-  silhouette entirely, and a cortical atlas kept its medial wall only by the
-  `lh_`/`rh_` naming convention.
-
-- Requires R >= 4.2, which is the floor of `S7`, and so of `ggseg.formats`.
-  The package advertised an older R than its own dependency could install on.
-
-- `geom_brain(hemi = ...)` draws the medial wall again. The hemisphere was
-  inferred from the `lh_`/`rh_` label prefix only after the filter had run, so
-  contextual geometry -- which carries no `core` row and so no `hemi` -- was
-  dropped before it could be assigned one (#210).
-
-- A mapped `fill` no longer colours the context backdrop. `aes(fill = label)`
-  used to paint the whole silhouette as one enormous parcel, because context
-  rows carry a `label` but no `region` (#182).
-
-- `geom_brain()` draws an atlas's context behind its structures, whatever
-  order the atlas stores its geometry in. An atlas built with its context
-  last hid every structure under a grey silhouette (#181).
-
-- Colour is resolved when the atlas is drawn, not read from what it stores,
-  via `ggseg.formats::atlas_plot_palette()`. An atlas shipping no palette
-  drew every region in the same ink.
-
-- A bare `geom_brain()` colours the atlas by its palette, keyed on `label`.
-  The default is installed at build time, so a top-level `aes(fill = value)`
-  wins instead of erroring.
-
-- Faceting no longer needs `dplyr::group_by()`: the geometry is drawn by
-  `StatBrain`, which ggplot2 recomputes per panel.
-
 - `geom_brain()` respects `data` and aesthetics set in the top-level
-  `ggplot()` call (#158), maps `aes(colour = )` and `aes(linewidth = )` to
-  region outlines (#160), and warns when rows of your `data` match no region
-  (#121).
-
-- `scale_x_brain()`, `scale_y_brain()` and `scale_labs_brain()` no longer
-  require the optional `sf`; they read coordinates from the polygon
-  representation. Breaks and labels are unchanged.
-
+  `ggplot()` call (#158), and maps `aes(colour = )` and `aes(linewidth = )`
+  to region outlines (#160).
+- A `label` aesthetic no longer silently loses every value, including when
+  `label` is mapped to another column (#217).
+- `facet_wrap(~hemi)` on a slice atlas keeps the brain outline behind every
+  panel instead of filing it into an unlabelled `NA` panel (#217).
+- Faceting no longer needs `dplyr::group_by()`; the geometry is recomputed
+  per panel by `StatBrain`.
+- Filtering on `hemi` no longer deletes an atlas's backdrop, and
+  `geom_brain(hemi = )` draws the medial wall again (#210).
+- A mapped `fill` no longer paints the context backdrop as one parcel (#182).
+- `geom_brain()` draws context behind structures whatever order the atlas
+  stores its geometry in (#181).
+- Colour is resolved at draw time from `atlas_plot_palette()`, keyed on
+  `label`, so an atlas shipping no palette no longer draws every region in
+  the same ink, and a top-level `aes(fill = )` wins over the default.
+- A zero-row `data` draws the bare atlas instead of erroring on the mapped
+  column (#217).
+- `geom_brain()` warns on rows of your `data` that match no region (#121),
+  naming the unmatched keys and ignoring rows excluded by `hemi =` or
+  `view =`. `brain_join()`'s warning carries the same
+  `"ggseg_unmatched_data"` class.
+- `scale_x_brain()`, `scale_y_brain()`, `scale_labs_brain()` and
+  `annotate_brain()` no longer require the optional `sf`; breaks and labels
+  are unchanged.
 - `geom_brain(position = )` applies a layout string or formula; previously
-  only a `position_brain()` spec took effect and anything else was silently
-  dropped.
-
+  anything but a `position_brain()` spec was silently dropped.
 - Axis scales work for cerebellar atlases such as `suit()`; unsupported types
-  now error rather than producing empty scales.
-
+  error rather than producing empty scales.
 - `scale_continous_brain()` returns a scale with breaks at its default
   `aesthetics`.
-
 - `position_brain(views = )` and `reposition_brain(views = )` error with the
-  atlas's available views when none of the requested views exist, and warn
-  on individual views the atlas lacks. `position_brain(zoom = )` warns on
-  regions the atlas lacks; `zoom = TRUE` resolves its focus from `label`
-  before `region`.
-
-- `position_brain(hemi ~ view, nrow = 2)` errors instead of silently
-  discarding the formula, and `nrow`/`ncol` must be positive whole numbers. A
-  `nrow`/`ncol` grid on a cortical atlas gives each hemisphere/view pair its
-  own cell.
-
+  atlas's available views when none exist, and warn on individual missing
+  views. `position_brain(zoom = )` warns on missing regions and resolves
+  `zoom = TRUE` from `label` before `region`.
+- `position_brain(hemi ~ view, nrow = 2)` errors instead of discarding the
+  formula; `nrow`/`ncol` must be positive whole numbers and give each
+  hemisphere/view pair its own cell.
 - A layout formula variable containing a dot (e.g. `my.col ~ view`) is no
   longer dropped.
-
-- `annotate_brain()` accepts a layout string or formula without requiring
-  `sf`.
-
 - `scale_brain()` and friends error with the available atlas names when
   `name` is not an atlas.
-
 - The deprecated `scale_*_brain()` scales warn at build time when no mapped
   value is a palette key.
-
-- `brain_test_plot()` reports why an atlas it rejects is invalid.
-
 - Laying out a data frame that mixes atlas types errors with an explanation.
-
-## Documentation and internals
-
-- Roxygen documentation uses markdown.
-
-- Tests, examples and vignettes resolve region names through
-  `ggseg.formats::atlas_regions()` and the schema-stable `label` rather than
-  hard-coding them; `positioning-views.Rmd` no longer uses names no atlas
-  has.
-
-- `vdiffr` snapshots are keyed by atlas schema through testthat's `variant`
-  mechanism.
-
-- The test helpers no longer attach Suggests packages unconditionally, so the
-  suite degrades to skips under `_R_CHECK_DEPENDS_ONLY_=true`.
-
 # ggseg 2.2.1
 
 - The test suite now builds its `sf` fixtures through the public atlas
