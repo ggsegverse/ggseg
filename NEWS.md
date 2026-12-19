@@ -1,3 +1,8 @@
+# ggseg 2.2.1.9043
+
+- A `# nolint` directive that sat on its own line is removed. It named a
+  check but applied to the comment line itself, so it suppressed nothing.
+
 # ggseg 2.2.1.9042
 
 A major release. Atlas geometry now comes from the re-keyed `ggseg.formats`
