@@ -1,437 +1,242 @@
 # Changelog
 
-## ggseg 2.2.1.9041
+## ggseg 2.2.1.9042
 
-- [`atlas_template()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html)
-  is re-exported. ggseg imports ggseg.formats rather than attaching it,
-  so only the deprecated
-  [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html)
-  was reachable and following its advice gave
-  `could not find function "atlas_template"`.
-
-## ggseg (development version)
-
-- An argument
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  and
-  [`stat_brain()`](https://ggsegverse.github.io/ggseg/reference/stat_brain.md)
-  do not take is reported rather than dropped in silence.
-  `geom_brain(atlas = dk(), hemi = "left")` — or any typo — used to draw
-  a figure that ignored it and say nothing. The layer now reports it the
-  way every other ggplot2 geom does.
-
-- Spelling failures fail `R CMD check`. `tests/spelling.R` ran with
-  `error = FALSE` and this package has no `spelling.Rout.save`, so a
-  misspelling was printed and the test passed.
-
-- `Language` is en-GB, which is what the prose is. Declaring it drops 29
-  words from `inst/WORDLIST` that an en-US dictionary had made
-  necessary.
-
-- The `geom_sf` vignette reaches the geometry through
-  [`atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html).
-  It used
-  [`atlas_geom()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_geom.html)
-  and called the result a standard sf object; that accessor returns
-  `brain_polygons`, which sf-compatible tools do not accept.
-
-- [`scale_continuous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
-  is the correct spelling of what shipped as
-  [`scale_continous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md),
-  missing the second “u”. The misspelling was the `@rdname` owner for
-  [`scale_x_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md),
-  [`scale_y_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
-  and
-  [`scale_labs_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md),
-  so it had spread to four help pages. It stays as a deprecated alias,
-  since it is on CRAN.
-
-- [`stat_brain()`](https://ggsegverse.github.io/ggseg/reference/stat_brain.md)
-  carries the same guards as
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md).
-  They are a geom/stat pair in the ggplot2 sense – one layer, two doors
-  – but the deprecated `side=` shim and the sf-atlas warning sat on
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  only, so `stat_brain(side = "lateral")` silently drew all views
-  instead of one and an sf atlas passed through it unremarked. Both now
-  reach those guards through the shared constructor.
-
-- The FreeSurfer vignette no longer claims ggseg re-exports the stats
-  readers. It does not –
-  [`read_freesurfer_stats()`](https://ggsegverse.github.io/ggseg.formats/reference/read_freesurfer_stats.html),
-  [`read_atlas_files()`](https://ggsegverse.github.io/ggseg.formats/reference/read_atlas_files.html)
-  and
-  [`read_freesurfer_table()`](https://ggsegverse.github.io/ggseg.formats/reference/read_freesurfer_table.html)
-  live in ggseg.formats and are not reachable after
-  [`library(ggseg)`](https://ggsegverse.github.io/ggseg/) alone, which
-  the vignette hid by running with `eval = FALSE`. It now loads
-  ggseg.formats too.
-
-- Removed `tests/testthat/test-read_freesurfer_stats.R` and the fixtures
-  only it used. It was a stale copy of the ggseg.formats suite, testing
-  three of that package’s exports from this one and passing only because
-  a helper attaches ggseg.formats when installed.
-
-- The FreeSurfer vignette now covers only the plotting. What each reader
-  expects and returns moved to
-  [`vignette("reading-freesurfer", package = "ggseg.formats")`](https://ggsegverse.github.io/ggseg.formats/articles/reading-freesurfer.html),
-  next to the code it describes.
-
-- Regenerated the 24 vdiffr snapshots that the rebuilt bundled atlases
-  moved (ggseg.formats 0.0.4.9051). Geometry only: no region, label,
-  palette entry or view name changed. One exception worth knowing when
-  reading the diff – `tracula`’s layout fixture keeps the first two
-  labels per view and hemisphere by sorted label, and now that
-  `rh.ar.bbr.prep` is drawn in the coronal view it takes a slot from
-  `rh.fx.bbr.prep`, which appeared nowhere else. So a tract disappears
-  from the five tracula layout snapshots and none replaces it.
-
-- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html)
-  is re-exported, so it is reachable after
-  [`library(ggseg)`](https://ggsegverse.github.io/ggseg/) like the other
-  ggseg.formats accessors.
-
-- The polygon layer reports an unmatched data row with
-  [`ggseg.formats::warn_unmatched_atlas_data()`](https://ggsegverse.github.io/ggseg.formats/reference/warn_unmatched_atlas_data.html)
-  rather than its own copy of the warning, so its wording changes and it
-  names the unmatched keys. It no longer counts a row the layer was told
-  not to draw, with `hemi=` or `view=`, as one the atlas lacks.
-
-- [`brain_join()`](https://ggsegverse.github.io/ggseg/reference/brain_join.md)’s
-  unmatched-row warning carries the `"ggseg_unmatched_data"` class, as
-  the layer’s already did, so it can be caught with
-  [`tryCatch()`](https://rdrr.io/r/base/conditions.html) or silenced on
-  its own.
-
-- [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.html)
-  is re-exported, so it is reachable after
-  [`library(ggseg)`](https://ggsegverse.github.io/ggseg/) like the other
-  ggseg.formats accessors.
-
-- The private `order_context_first()` is gone; the draw-order rule now
-  comes from
-  [`ggseg.formats::draw_context_first()`](https://ggsegverse.github.io/ggseg.formats/reference/draw_context_first.html),
-  so context is decided in one place for the whole ecosystem.
-
-- The private
-  `has_sf()`/[`require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.html)
-  pair is gone; the sf guard now comes from
-  [`ggseg.formats::require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.html),
-  which takes the “use this instead” pointer as an argument so each
-  package keeps naming its own route.
-
-- [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md),
-  [`geom_brain_text()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
-  and
-  [`brain_join()`](https://ggsegverse.github.io/ggseg/reference/brain_join.md)
-  resolve their join keys with
-  [`ggseg.formats::resolve_join_keys()`](https://ggsegverse.github.io/ggseg.formats/reference/resolve_join_keys.html),
-  the same rule ggseg3d uses, so the three cannot drift apart. `label`
-  is now taken on its own when the data carries it: it is unique per
-  atlas row, so a `region` beside it could only remove matches, and a
-  row with the right label and a stale region matched nothing and was
-  dropped silently.
-
-- [`scale_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md),
-  [`scale_colour_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md)
-  and
-  [`scale_color_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md)
-  are defunct and now error, naming their `*_manual()` replacement. They
-  have warned since 1.7.0 and nothing in the ecosystem calls them.
-  [`scale_fill_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md)
-  still warns: ten atlas build scripts use it.
-
-- `views =` accepts a view name in any case, as the ggseg.formats atlas
-  verbs already did. `reposition_brain(aseg(), views = "Sagittal_left")`
-  aborted with “None of the requested views are in the atlas” while
-  `atlas_view_keep(aseg(), "SAGITTAL_LEFT")` succeeded.
-
-- Follows ggseg.formats in renaming the atlas type `wm` to
-  `white_matter`, and reads the slice-drawn types from
-  [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.html)
-  rather than listing them, so a future type is drawn rather than
-  refused.
-
-- [`geom_brain_text()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
-  keys on every join key the data carries, as
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  does. Data keyed on `region` and `hemi` matched on `region` alone, so
-  a left-hemisphere row’s text was also drawn on the right.
-
-- The row aggregation behind
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  is now `ggseg.formats`’
-  [`aggregate_brain_values()`](https://ggsegverse.github.io/ggseg.formats/reference/aggregate_brain_values.html)
-  rather than a private copy of it, so `ggseg` and `ggseg3d` collapse
-  duplicate rows the same way.
-
-- [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  joins `label`-keyed data even when `label` is mapped to something
-  else, e.g. `aes(fill = v, label = txt)`. The join keys now travel
-  under internal aesthetic names, so the mapping and the atlas key no
-  longer compete for one column; the warning that case used to raise is
-  gone with it. A facet variable a mapping points elsewhere still warns
-  (`ggseg_shadowed_facet_column`), because panels are resolved by column
-  name.
-
-A major release. The atlas geometry now comes from the re-keyed
-`ggseg.formats` atlases (`>= 0.0.4.9008`), and
+A major release. Atlas geometry now comes from the re-keyed
+`ggseg.formats` atlases, and
 [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-has been rebuilt on a `Stat` so that faceting, inherited
-`data`/[`aes()`](https://ggplot2.tidyverse.org/reference/aes.html), and
-outline aesthetics work the way ggplot2 users expect. Several of those
-fixes change existing figures, so read the breaking changes before
+is rebuilt on a `Stat`, so faceting, inherited
+`data`/[`aes()`](https://ggplot2.tidyverse.org/reference/aes.html) and
+outline aesthetics work the way ggplot2 users expect. Several of these
+changes alter existing figures; read the breaking changes before
 upgrading.
 
 ### Breaking changes
 
+- `region` holds short keys (`"superiorparietal"`) and the spelled-out
+  names moved to `display`. Re-key data joined by `region` with
+  [`legacy_region_map()`](https://ggsegverse.github.io/ggseg.formats/reference/legacy_region_map.html),
+  or join by the schema-stable `label`.
+- [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
+  draws the context backdrop as a layer of its own beneath the regions,
+  so `p$layers[[1]]` and `layer_data(p)` return the backdrop. Use
+  [`brain_layer_data()`](https://ggsegverse.github.io/ggseg/reference/brain_layer_data.md)
+  for the region data, and `context_fill` to colour the backdrop.
+- `na.value` colours only regions your data has no value for; it no
+  longer also sets the backdrop colour.
+- `GeomBrain` is now the polygon geom. The sf geom it used to be is
+  exported as `GeomBrainSf`.
+- [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
+  gained `fun`, positionally before `show.legend`; name `show.legend`
+  and `inherit.aes` if you passed them positionally.
+- Multiple `data` rows per region are combined with `fun` (default
+  `mean`) instead of overplotted, with a warning once per session. Pass
+  `fun = dplyr::last` for the old behaviour; non-numeric columns take
+  the first value.
+- [`aes()`](https://ggplot2.tidyverse.org/reference/aes.html) mappings
+  for `x`, `y`, `group` and `subgroup` are ignored with a warning; they
+  are derived from the atlas geometry.
+- Polygon draw order follows your data’s row order, later rows on top;
+  regions with no value stay underneath in atlas order
+  ([\#162](https://github.com/ggsegverse/ggseg/issues/162)).
+- [`position_brain()`](https://ggsegverse.github.io/ggseg/reference/position_brain.md)
+  ignores the `hemi` term for slice-based atlases, with a warning, so
+  `hemi ~ view` plots lay out differently.
 - [`brain_join()`](https://ggsegverse.github.io/ggseg/reference/brain_join.md)
-  auto-detects `by` as the atlas join keys (`label`, `region`, `hemi`)
-  only, not every shared column name, matching
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md).
-  Data keyed on another shared column –
-  [`dk()`](https://ggsegverse.github.io/ggseg.formats/reference/dk.html)
-  carries `lobe` – now errors rather than joining; pass `by = "lobe"` to
-  keep that join
+  auto-detects `by` as `label`, `region` and `hemi` only, not every
+  shared column; pass `by =` for any other join
   ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
+- [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md),
+  [`geom_brain_text()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
+  and
+  [`brain_join()`](https://ggsegverse.github.io/ggseg/reference/brain_join.md)
+  key on `label` alone when the data carries it, since it is unique per
+  atlas row.
+- The atlas type `wm` is renamed `white_matter`, and takes the same axis
+  scales as a subcortical atlas, labelled by view.
+- [`scale_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md),
+  [`scale_colour_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md)
+  and
+  [`scale_color_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md)
+  are defunct and error, naming their `*_manual()` replacement.
+  [`scale_fill_brain2()`](https://ggsegverse.github.io/ggseg/reference/scale_brain2-deprecated.md)
+  still warns.
+- An argument
+  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
+  or
+  [`stat_brain()`](https://ggsegverse.github.io/ggseg/reference/stat_brain.md)
+  does not take is reported rather than silently dropped.
+- Requires R \>= 4.2 and `ggseg.formats (>= 0.0.4.9060)`.
+
+### Deprecations
 
 - Passing an sf-backed atlas to
   [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  is deprecated. It still draws:
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  converts it with
-  [`atlas_polygons()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_polygons.html),
-  but it does so on every build of the plot. Convert once with
+  is deprecated. It still draws, but converts on every build; convert
+  once with
   [`ggseg.formats::as_polygon_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/as_polygon_atlas.html),
   or use
-  [`ggplot2::geom_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html)
-  directly for an sf workflow.
-
-- **[`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  adds two layers.** The context backdrop is drawn by a layer of its
-  own, underneath the regions, so a mapped `fill` cannot reach it and it
-  claims no legend key
-  ([\#182](https://github.com/ggsegverse/ggseg/issues/182)).
-  `layer_data(p)` and `p$layers[[1]]` therefore return the backdrop; use
-  [`brain_layer_data()`](https://ggsegverse.github.io/ggseg/reference/brain_layer_data.md)
-  for the regions.
-
-- **`na.value` no longer sets the backdrop colour.** It now means what
-  it says on a fill scale – the colour of regions your data has no value
-  for – and the backdrop takes `context_fill` instead. Previously one
-  setting did both, so reddening `na.value` to find your data’s gaps
-  also reddened the whole silhouette. Code that set `na.value` to style
-  the backdrop wants `context_fill`.
-
-- **Region keys changed.** The `region` column now holds short keys
-  (e.g. `"superiorparietal"`) and the spelled-out names moved to
-  `display`. **Any user data joined by `region` must be re-keyed**;
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  warns that the rows were not merged. Use
-  [`ggseg.formats::legacy_region_map()`](https://ggsegverse.github.io/ggseg.formats/reference/legacy_region_map.html)
-  to translate, or join by the schema-stable `label` instead. Requires
-  `ggseg.formats (>= 0.0.4.9008)`.
-
-- **`GeomBrain` is a different object**: the polygon geom backing the
-  default
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md).
-  The sf geom it used to be is now `GeomBrainSf`, which this release
-  exports as a migration target. The export name did not change, so
-  extension code reaching for `GeomBrain` fails as a rendering error
-  rather than an object-not-found error.
-
-- **[`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  gained `fun`, positionally before `show.legend`.** Callers passing
-  `show.legend` or `inherit.aes` positionally shift by one – name those
-  arguments.
-
-- **Multiple `data` rows per region are combined, not overplotted.**
-  `fun` (default `mean`) reduces them within each panel; it used to be
-  last-wins.
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  warns once per session when `fun` collapses rows. Pass
-  `fun = dplyr::last` for the old numeric behaviour. Non-numeric columns
-  take the first value regardless of `fun`.
-
-- **[`aes()`](https://ggplot2.tidyverse.org/reference/aes.html) mappings
-  for `x`, `y`, `group` and `subgroup` are ignored, with a warning.**
-  They are derived from the atlas geometry, so mapping them corrupted
-  the rendering silently.
-
-- **Polygon draw order follows your data’s row order** (later rows on
-  top); regions you supply no value for stay underneath in atlas order.
-  [`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html) your
-  data to control layering. Visual-only, but it restacks overlapping
-  outlines ([\#162](https://github.com/ggsegverse/ggseg/issues/162)).
-
-- **[`position_brain()`](https://ggsegverse.github.io/ggseg/reference/position_brain.md)
-  ignores the `hemi` term for slice-based atlases** (subcortical,
-  cerebellar, tract), with a warning. Those views are whole slices
-  containing both hemispheres. Plots using `hemi ~ view` lay out
-  differently.
-
-- A `"wm"` atlas gets the same axis scales as a subcortical one,
-  labelled by view rather than hemisphere.
+  [`ggplot2::geom_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html).
+- [`scale_continous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md)
+  is renamed
+  [`scale_continuous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md);
+  the misspelling remains as a deprecated alias.
 
 ### New features
 
 - [`geom_brain_text()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
   and
   [`geom_brain_label()`](https://ggsegverse.github.io/ggseg/reference/geom_brain_text.md)
-  write region names onto a brain, working out where each one goes. The
-  anchor is the middle of the widest run of region a horizontal line
-  crosses, not the centroid: a crescent region has its centroid outside
-  itself, which would print the name on a neighbour, and that is 9% of
-  `dk`’s shapes and 41% of `tracula`’s. Name the regions a figure is
-  about by handing the layer `data` holding them, keyed on `label` or
-  `region`, as any other ggplot2 layer takes a subset. Added after a
+  write region names onto a brain, anchored inside the region rather
+  than at its centroid. Added after a
   [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  layer it takes that layer’s atlas, layout, hemisphere and view, so
-  `ggplot() + geom_brain(atlas = dk()) + geom_brain_text()` names every
-  region it drew.
-
-- The label geoms gain `nudge_x`/`nudge_y`, in atlas units, for a region
-  too small for its name. A nudged label keeps a leader line back to its
-  region and turns to face away from it; a label left where it is draws
-  no line. The line’s gaps are `box.padding` and `point.padding`, and
-  `min.segment.length` is the length below which it is not drawn.
-
+  layer they inherit its atlas, layout, hemisphere and view; pass `data`
+  to name a subset.
+- The label geoms take `nudge_x`/`nudge_y` in atlas units, drawing a
+  leader line back to the region, tuned with `box.padding`,
+  `point.padding` and `min.segment.length`.
+- [`stat_brain()`](https://ggsegverse.github.io/ggseg/reference/stat_brain.md)
+  and `StatBrain`, the stat-first spelling of
+  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md).
 - [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
   and
   [`stat_brain()`](https://ggsegverse.github.io/ggseg/reference/stat_brain.md)
   gain `context_fill`, the colour of the context backdrop (default
   `"grey"`).
-
-- New
-  [`brain_layer_data()`](https://ggsegverse.github.io/ggseg/reference/brain_layer_data.md)
+- [`brain_layer_data()`](https://ggsegverse.github.io/ggseg/reference/brain_layer_data.md)
   returns a brain plot’s region data whatever the layer order, with
   `context = TRUE` for the backdrop.
-
-- The read-only atlas accessors from `ggseg.formats` are re-exported, so
-  [`atlas_palette()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_palette.html),
-  [`atlas_regions()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_regions.html)
-  and their siblings work after
-  [`library(ggseg)`](https://ggsegverse.github.io/ggseg/) without
-  attaching `ggseg.formats`. The atlas-editing verbs stay in
-  `ggseg.extra`. Requires `ggseg.formats (>= 0.0.4.9015)`
-  ([\#183](https://github.com/ggsegverse/ggseg/issues/183)).
-
-- [`stat_brain()`](https://ggsegverse.github.io/ggseg/reference/stat_brain.md)
-  and `StatBrain`: the stat-first spelling of
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md).
-
 - [`brain_test_plot()`](https://ggsegverse.github.io/ggseg/reference/brain_test_plot.md)
-  builds a minimal, deterministic atlas plot – the canonical
-  construction for `vdiffr` snapshots across the ggsegverse.
-
-- `GeomBrainSf` is exported.
+  builds a minimal, deterministic atlas plot, the canonical construction
+  for `vdiffr` snapshots across the ggsegverse.
+- The read-only `ggseg.formats` accessors are re-exported, so
+  [`atlas_core()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_core.html),
+  [`atlas_regions()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_regions.html),
+  [`atlas_labels()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_labels.html),
+  [`atlas_display()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_display.html),
+  [`atlas_palette()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_palette.html),
+  [`atlas_plot_palette()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_plot_palette.html),
+  [`atlas_geom()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_geom.html),
+  [`atlas_polygons()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_polygons.html),
+  [`atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html),
+  [`atlas_vertices()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_vertices.html),
+  [`atlas_meshes()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_meshes.html),
+  [`atlas_centerlines()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_centerlines.html),
+  [`atlas_context()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_context.html),
+  [`atlas_undrawn()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_undrawn.html),
+  [`atlas_data()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_data.html),
+  [`atlas_hemi()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_hemi.html),
+  [`atlas_name()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_name.html),
+  [`atlas_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.html),
+  [`atlas_geometry_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_geometry_type.html),
+  [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.html),
+  [`atlas_template()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html),
+  [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html),
+  [`atlas_views()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_views.html),
+  [`atlas_views_empty()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_views_empty.html),
+  [`atlas_provenance()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_provenance.html),
+  [`atlas_region_semantics()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_region_semantics.html),
+  [`atlas_schema()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_schema_version.html),
+  [`atlas_schema_version()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_schema_version.html),
+  [`atlas_schema_is_current()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_schema_version.html),
+  [`has_atlas_geom()`](https://ggsegverse.github.io/ggseg.formats/reference/has_atlas_geometry.html),
+  [`has_atlas_3d()`](https://ggsegverse.github.io/ggseg.formats/reference/has_atlas_geometry.html),
+  [`has_atlas_vertices()`](https://ggsegverse.github.io/ggseg.formats/reference/has_atlas_geometry.html),
+  [`has_atlas_meshes()`](https://ggsegverse.github.io/ggseg.formats/reference/has_atlas_geometry.html),
+  [`has_atlas_centerlines()`](https://ggsegverse.github.io/ggseg.formats/reference/has_atlas_geometry.html),
+  [`is_atlas_polygon()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_geometry_type.html),
+  [`is_atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_geometry_type.html)
+  and
+  [`legacy_region_map()`](https://ggsegverse.github.io/ggseg.formats/reference/legacy_region_map.html)
+  work after [`library(ggseg)`](https://ggsegverse.github.io/ggseg/)
+  alone ([\#183](https://github.com/ggsegverse/ggseg/issues/183)). The
+  atlas-editing verbs stay in `ggseg.extra`.
+- `views =` accepts a view name in any case, so
+  `reposition_brain(aseg(), views = "Sagittal_left")` works.
 
 ### Bug fixes
-
-- A `label` aesthetic no longer silently loses every value. `label` is
-  both a ggplot2 aesthetic and the atlas join key; the keys are now
-  resolved once and handed to the stat
-  ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
-
-- `facet_wrap(~hemi)` on a slice atlas (`aseg`, `suit`, `tracula`) keeps
-  the brain outline behind every panel instead of filing it into an
-  unlabelled `NA` panel
-  ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
 
 - The unmatched-data warning no longer fires on correct data: the
   context backdrop no longer inherits the plot’s data
   ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
 
-- A zero-row `data` draws the bare atlas instead of failing on the
-  mapped column
-  ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
-
-- Filtering on `hemi` no longer deletes an atlas’s backdrop. Context
-  geometry belongs to no hemisphere, so `aseg` and `tracula` lost their
-  whole-brain silhouette entirely, and a cortical atlas kept its medial
-  wall only by the `lh_`/`rh_` naming convention.
-
-- Requires R \>= 4.2, which is the floor of `S7`, and so of
-  `ggseg.formats`. The package advertised an older R than its own
-  dependency could install on.
-
-- `geom_brain(hemi = ...)` draws the medial wall again. The hemisphere
-  was inferred from the `lh_`/`rh_` label prefix only after the filter
-  had run, so contextual geometry – which carries no `core` row and so
-  no `hemi` – was dropped before it could be assigned one
-  ([\#210](https://github.com/ggsegverse/ggseg/issues/210)).
-
-- A mapped `fill` no longer colours the context backdrop.
-  `aes(fill = label)` used to paint the whole silhouette as one enormous
-  parcel, because context rows carry a `label` but no `region`
-  ([\#182](https://github.com/ggsegverse/ggseg/issues/182)).
-
-- [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  draws an atlas’s context behind its structures, whatever order the
-  atlas stores its geometry in. An atlas built with its context last hid
-  every structure under a grey silhouette
-  ([\#181](https://github.com/ggsegverse/ggseg/issues/181)).
-
-- Colour is resolved when the atlas is drawn, not read from what it
-  stores, via
-  [`ggseg.formats::atlas_plot_palette()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_plot_palette.html).
-  An atlas shipping no palette drew every region in the same ink.
-
-- A bare
-  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
-  colours the atlas by its palette, keyed on `label`. The default is
-  installed at build time, so a top-level `aes(fill = value)` wins
-  instead of erroring.
-
-- Faceting no longer needs
-  [`dplyr::group_by()`](https://dplyr.tidyverse.org/reference/group_by.html):
-  the geometry is drawn by `StatBrain`, which ggplot2 recomputes per
-  panel.
-
 - [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
   respects `data` and aesthetics set in the top-level
   [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html) call
-  ([\#158](https://github.com/ggsegverse/ggseg/issues/158)), maps
+  ([\#158](https://github.com/ggsegverse/ggseg/issues/158)), and maps
   `aes(colour = )` and `aes(linewidth = )` to region outlines
-  ([\#160](https://github.com/ggsegverse/ggseg/issues/160)), and warns
-  when rows of your `data` match no region
-  ([\#121](https://github.com/ggsegverse/ggseg/issues/121)).
+  ([\#160](https://github.com/ggsegverse/ggseg/issues/160)).
+
+- A `label` aesthetic no longer silently loses every value, including
+  when `label` is mapped to another column
+  ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
+
+- `facet_wrap(~hemi)` on a slice atlas keeps the brain outline behind
+  every panel instead of filing it into an unlabelled `NA` panel
+  ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
+
+- Faceting no longer needs
+  [`dplyr::group_by()`](https://dplyr.tidyverse.org/reference/group_by.html);
+  the geometry is recomputed per panel by `StatBrain`.
+
+- Filtering on `hemi` no longer deletes an atlas’s backdrop, and
+  `geom_brain(hemi = )` draws the medial wall again
+  ([\#210](https://github.com/ggsegverse/ggseg/issues/210)).
+
+- A mapped `fill` no longer paints the context backdrop as one parcel
+  ([\#182](https://github.com/ggsegverse/ggseg/issues/182)).
+
+- [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
+  draws context behind structures whatever order the atlas stores its
+  geometry in ([\#181](https://github.com/ggsegverse/ggseg/issues/181)).
+
+- Colour is resolved at draw time from
+  [`atlas_plot_palette()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_plot_palette.html),
+  keyed on `label`, so an atlas shipping no palette no longer draws
+  every region in the same ink, and a top-level `aes(fill = )` wins over
+  the default.
+
+- A zero-row `data` draws the bare atlas instead of erroring on the
+  mapped column
+  ([\#217](https://github.com/ggsegverse/ggseg/issues/217)).
+
+- [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
+  warns on rows of your `data` that match no region
+  ([\#121](https://github.com/ggsegverse/ggseg/issues/121)), naming the
+  unmatched keys and ignoring rows excluded by `hemi =` or `view =`.
+  [`brain_join()`](https://ggsegverse.github.io/ggseg/reference/brain_join.md)’s
+  warning carries the same `"ggseg_unmatched_data"` class.
 
 - [`scale_x_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md),
-  [`scale_y_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
-  and
+  [`scale_y_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md),
   [`scale_labs_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continuous_brain.md)
-  no longer require the optional `sf`; they read coordinates from the
-  polygon representation. Breaks and labels are unchanged.
+  and
+  [`annotate_brain()`](https://ggsegverse.github.io/ggseg/reference/annotate_brain.md)
+  no longer require the optional `sf`; breaks and labels are unchanged.
 
 - `geom_brain(position = )` applies a layout string or formula;
-  previously only a
+  previously anything but a
   [`position_brain()`](https://ggsegverse.github.io/ggseg/reference/position_brain.md)
-  spec took effect and anything else was silently dropped.
+  spec was silently dropped.
 
 - Axis scales work for cerebellar atlases such as
   [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.html);
-  unsupported types now error rather than producing empty scales.
+  unsupported types error rather than producing empty scales.
 
 - [`scale_continous_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_continous_brain.md)
   returns a scale with breaks at its default `aesthetics`.
 
 - `position_brain(views = )` and `reposition_brain(views = )` error with
-  the atlas’s available views when none of the requested views exist,
-  and warn on individual views the atlas lacks.
-  `position_brain(zoom = )` warns on regions the atlas lacks;
-  `zoom = TRUE` resolves its focus from `label` before `region`.
+  the atlas’s available views when none exist, and warn on individual
+  missing views. `position_brain(zoom = )` warns on missing regions and
+  resolves `zoom = TRUE` from `label` before `region`.
 
-- `position_brain(hemi ~ view, nrow = 2)` errors instead of silently
-  discarding the formula, and `nrow`/`ncol` must be positive whole
-  numbers. A `nrow`/`ncol` grid on a cortical atlas gives each
-  hemisphere/view pair its own cell.
+- `position_brain(hemi ~ view, nrow = 2)` errors instead of discarding
+  the formula; `nrow`/`ncol` must be positive whole numbers and give
+  each hemisphere/view pair its own cell.
 
 - A layout formula variable containing a dot (e.g. `my.col ~ view`) is
   no longer dropped.
-
-- [`annotate_brain()`](https://ggsegverse.github.io/ggseg/reference/annotate_brain.md)
-  accepts a layout string or formula without requiring `sf`.
 
 - [`scale_brain()`](https://ggsegverse.github.io/ggseg/reference/scale_brain.md)
   and friends error with the available atlas names when `name` is not an
@@ -440,30 +245,8 @@ upgrading.
 - The deprecated `scale_*_brain()` scales warn at build time when no
   mapped value is a palette key.
 
-- [`brain_test_plot()`](https://ggsegverse.github.io/ggseg/reference/brain_test_plot.md)
-  reports why an atlas it rejects is invalid.
-
 - Laying out a data frame that mixes atlas types errors with an
-  explanation.
-
-### Documentation and internals
-
-- Roxygen documentation uses markdown.
-
-- Tests, examples and vignettes resolve region names through
-  [`ggseg.formats::atlas_regions()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_regions.html)
-  and the schema-stable `label` rather than hard-coding them;
-  `positioning-views.Rmd` no longer uses names no atlas has.
-
-- `vdiffr` snapshots are keyed by atlas schema through testthat’s
-  `variant` mechanism.
-
-- The test helpers no longer attach Suggests packages unconditionally,
-  so the suite degrades to skips under `_R_CHECK_DEPENDS_ONLY_=true`.
-
-## ggseg 2.2.1
-
-CRAN release: 2026-07-03
+  explanation. \# ggseg 2.2.1
 
 - The test suite now builds its `sf` fixtures through the public atlas
   accessors instead of reaching into atlas internals, so tests no longer
