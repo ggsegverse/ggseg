@@ -1,3 +1,9 @@
+# ggseg 2.2.1.9044
+
+- 1 `# nolint` directives named a check but omitted the trailing period the
+  syntax requires, so each suppressed every check on its line instead of the
+  one it named.
+
 # ggseg 2.2.1.9042
 
 A major release. Atlas geometry now comes from the re-keyed `ggseg.formats`
