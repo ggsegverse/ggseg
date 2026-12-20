@@ -270,7 +270,6 @@ brain_grob <- function(
   linemitre = 10,
   na.rm = TRUE
 ) {
-  # nolint: object_name_linter
   defaults <- utils::modifyList(
     GeomPolygon$default_aes,
     list(colour = "grey35", size = 0.2)
