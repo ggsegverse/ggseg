@@ -27,3 +27,4 @@ Rplots\.pdf$
 ^revdep$
 ^.*\.Rcheck$
 ^.*\.tar\.gz$
+^inst/sticker\.png$
