@@ -1,5 +1,15 @@
 # Changelog
 
+## ggseg 2.2.1.9043
+
+- Re-exports
+  [`hippunfold()`](https://ggsegverse.github.io/ggseg.formats/reference/hippunfold.html),
+  the HippUnfold hippocampal subfield atlas bundled with ggseg.formats
+  0.0.4.9074;
+  [`geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.md)
+  draws it as it draws
+  [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.html).
+
 ## ggseg 2.2.1.9042
 
 A major release. Atlas geometry now comes from the re-keyed
