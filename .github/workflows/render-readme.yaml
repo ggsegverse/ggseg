@@ -1,9 +1,20 @@
+# Watching only the README source is what lets a README go stale:
+# its figures are drawn from the atlas and the plotting code, so a
+# rebuilt atlas changes the picture without touching the source.
 on:
   push:
     branches: [main, master]
-    paths: ["README.Rmd"]
+    paths:
+      - README.qmd
+      - data/**
+      - R/**
+      - DESCRIPTION
   pull_request:
-    paths: ["README.Rmd"]
+    paths:
+      - README.qmd
+      - data/**
+      - R/**
+      - DESCRIPTION
 
 name: render-readme
 
@@ -15,3 +26,4 @@ jobs:
     uses: ggsegverse/.github/.github/workflows/render-readme.yaml@main
     with:
       extra-repositories: https://ggsegverse.r-universe.dev
+      readme-file: README.qmd

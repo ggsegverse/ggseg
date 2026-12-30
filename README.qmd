@@ -1,7 +1,8 @@
 ---
-output: github_document
 format: gfm
 ---
+
+<!-- README.md is generated from README.qmd. Please edit that file -->
 
 ```{r}
 #| label: setup
