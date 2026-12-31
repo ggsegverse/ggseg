@@ -20,6 +20,7 @@ name: render-readme
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   render-readme:
@@ -27,3 +28,4 @@ jobs:
     with:
       extra-repositories: https://ggsegverse.r-universe.dev
       readme-file: README.qmd
+    secrets: inherit
