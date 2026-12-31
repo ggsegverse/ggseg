@@ -73,10 +73,10 @@ brain_join(someData, dk())
 #> 4                               <NA>      <NA>    dk cortical    <NA>    NA
 #> 5                               <NA>      <NA>    dk cortical    <NA>    NA
 #> 6                               <NA>      <NA>    dk cortical    <NA>    NA
-#> 7  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
-#> 8  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
-#> 9  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
-#> 10         caudal anterior cingulate cingulate    dk cortical #7D64A0 0.406
+#> 7  Banks of Superior Temporal Sulcus  temporal    dk cortical #196428 0.172
+#> 8  Banks of Superior Temporal Sulcus  temporal    dk cortical #196428 0.172
+#> 9  Banks of Superior Temporal Sulcus  temporal    dk cortical #196428 0.172
+#> 10         Caudal Anterior Cingulate cingulate    dk cortical #7D64A0 0.406
 #>                          geometry
 #> 1  MULTIPOLYGON (((60.04165 58...
 #> 2  MULTIPOLYGON (((306.684 22....
@@ -113,10 +113,10 @@ brain_join(someData, dk(), "region")
 #> 4                               <NA>      <NA>    dk cortical    <NA>    NA
 #> 5                               <NA>      <NA>    dk cortical    <NA>    NA
 #> 6                               <NA>      <NA>    dk cortical    <NA>    NA
-#> 7  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
-#> 8  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
-#> 9  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
-#> 10         caudal anterior cingulate cingulate    dk cortical #7D64A0 0.406
+#> 7  Banks of Superior Temporal Sulcus  temporal    dk cortical #196428 0.172
+#> 8  Banks of Superior Temporal Sulcus  temporal    dk cortical #196428 0.172
+#> 9  Banks of Superior Temporal Sulcus  temporal    dk cortical #196428 0.172
+#> 10         Caudal Anterior Cingulate cingulate    dk cortical #7D64A0 0.406
 #>                          geometry
 #> 1  MULTIPOLYGON (((60.04165 58...
 #> 2  MULTIPOLYGON (((306.684 22....

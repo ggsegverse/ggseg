@@ -71,10 +71,10 @@ ggseg.formats::atlas_sf(dk())
 #> 184    rh_unknown inferior <NA>       <NA>       <NA>    <NA>
 #> 185    rh_unknown  lateral <NA>       <NA>       <NA>    <NA>
 #> 186    rh_unknown   medial <NA>       <NA>       <NA>    <NA>
-#> 1   lh_precentral inferior left precentral precentral frontal
-#> 2   lh_precentral  lateral left precentral precentral frontal
-#> 3   lh_precentral   medial left precentral precentral frontal
-#> 4   lh_precentral superior left precentral precentral frontal
+#> 1   lh_precentral inferior left precentral Precentral frontal
+#> 2   lh_precentral  lateral left precentral Precentral frontal
+#> 3   lh_precentral   medial left precentral Precentral frontal
+#> 4   lh_precentral superior left precentral Precentral frontal
 #>                           geometry  colour
 #> 181 MULTIPOLYGON (((60.04165 58...    <NA>
 #> 182 MULTIPOLYGON (((306.684 22....    <NA>
@@ -139,10 +139,10 @@ some_data |>
 #> 4                               <NA>      <NA>    dk cortical    <NA>    NA
 #> 5                               <NA>      <NA>    dk cortical    <NA>    NA
 #> 6                               <NA>      <NA>    dk cortical    <NA>    NA
-#> 7  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
-#> 8  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
-#> 9  banks of superior temporal sulcus  temporal    dk cortical #196428 0.172
-#> 10         caudal anterior cingulate cingulate    dk cortical #7D64A0 0.406
+#> 7  Banks of Superior Temporal Sulcus  temporal    dk cortical #196428 0.172
+#> 8  Banks of Superior Temporal Sulcus  temporal    dk cortical #196428 0.172
+#> 9  Banks of Superior Temporal Sulcus  temporal    dk cortical #196428 0.172
+#> 10         Caudal Anterior Cingulate cingulate    dk cortical #7D64A0 0.406
 #>                          geometry
 #> 1  MULTIPOLYGON (((60.04165 58...
 #> 2  MULTIPOLYGON (((306.684 22....

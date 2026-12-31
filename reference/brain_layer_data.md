@@ -55,12 +55,12 @@ head(brain_layer_data(p))
 #> 5     1     7 lh_precentral inferior 87.09743 106.0757      1        1 left
 #> 6     1     7 lh_precentral inferior 87.89112 105.5887      1        1 left
 #>       region    display    lobe atlas     type .feature_id    fill colour
-#> 1 precentral precentral frontal    dk cortical           7 #3C14DC grey35
-#> 2 precentral precentral frontal    dk cortical           7 #3C14DC grey35
-#> 3 precentral precentral frontal    dk cortical           7 #3C14DC grey35
-#> 4 precentral precentral frontal    dk cortical           7 #3C14DC grey35
-#> 5 precentral precentral frontal    dk cortical           7 #3C14DC grey35
-#> 6 precentral precentral frontal    dk cortical           7 #3C14DC grey35
+#> 1 precentral Precentral frontal    dk cortical           7 #3C14DC grey35
+#> 2 precentral Precentral frontal    dk cortical           7 #3C14DC grey35
+#> 3 precentral Precentral frontal    dk cortical           7 #3C14DC grey35
+#> 4 precentral Precentral frontal    dk cortical           7 #3C14DC grey35
+#> 5 precentral Precentral frontal    dk cortical           7 #3C14DC grey35
+#> 6 precentral Precentral frontal    dk cortical           7 #3C14DC grey35
 #>   linewidth linetype alpha
 #> 1       0.2        1    NA
 #> 2       0.2        1    NA

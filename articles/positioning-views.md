@@ -182,7 +182,7 @@ order. Check what’s available with
 ``` r
 
 ggseg.formats::atlas_views(aseg())
-#> [1] "axial_2"       "coronal_2"     "sagittal_left"
+#> [1] "axial_1"       "axial_2"       "coronal_2"     "sagittal_left"
 ```
 
 ``` r

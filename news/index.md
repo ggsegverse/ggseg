@@ -1,5 +1,11 @@
 # Changelog
 
+## ggseg 2.2.1.9044
+
+- The text geoms and the labelled snapshots follow ggseg.formats’
+  title-cased `display` names, and `aseg`’s plots gain back `axial_1`,
+  the view its rebuild restored. Requires ggseg.formats \>= 0.0.4.9078
+
 ## ggseg 2.2.1.9043
 
 - Re-exports

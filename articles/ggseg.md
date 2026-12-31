@@ -42,16 +42,16 @@ dk()
 #> 9  left        inferiortemporal        lh_inferiortemporal
 #> 10 left        isthmuscingulate        lh_isthmuscingulate
 #>                              display         lobe
-#> 1  banks of superior temporal sulcus     temporal
-#> 2          caudal anterior cingulate    cingulate
-#> 3              caudal middle frontal      frontal
-#> 4                    corpus callosum white matter
-#> 5                             cuneus    occipital
-#> 6                         entorhinal     temporal
-#> 7                           fusiform     temporal
-#> 8                  inferior parietal     parietal
-#> 9                  inferior temporal     temporal
-#> 10                 isthmus cingulate    cingulate
+#> 1  Banks of Superior Temporal Sulcus     temporal
+#> 2          Caudal Anterior Cingulate    cingulate
+#> 3              Caudal Middle Frontal      frontal
+#> 4                    Corpus Callosum white matter
+#> 5                             Cuneus    occipital
+#> 6                         Entorhinal     temporal
+#> 7                           Fusiform     temporal
+#> 8                  Inferior Parietal     parietal
+#> 9                  Inferior Temporal     temporal
+#> 10                 Isthmus Cingulate    cingulate
 #> ... with 60 more rows
 ```
 
@@ -228,7 +228,7 @@ available with
 ``` r
 
 atlas_views(aseg())
-#> [1] "axial_2"       "coronal_2"     "sagittal_left"
+#> [1] "axial_1"       "axial_2"       "coronal_2"     "sagittal_left"
 ```
 
 ## Plotting your own data
