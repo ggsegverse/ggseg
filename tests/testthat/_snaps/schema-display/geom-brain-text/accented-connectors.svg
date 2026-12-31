@@ -54,8 +54,8 @@
 <path d='M 235.34 136.39 L 226.65 142.34 L 219.37 150.47 L 212.39 155.63 L 205.59 158.97 L 195.61 160.68 L 185.88 163.40 L 166.99 170.44 L 159.16 175.67 L 150.44 179.93 L 138.33 188.75 L 136.12 191.09 L 128.72 194.62 L 110.22 206.76 L 103.54 209.51 L 98.80 212.97 L 91.19 220.48 L 78.25 234.30 L 71.37 245.52 L 64.45 258.60 L 68.12 248.61 L 76.59 233.20 L 82.63 224.05 L 92.19 211.91 L 112.79 191.73 L 129.34 178.40 L 141.97 169.93 L 159.46 159.94 L 174.49 152.87 L 194.94 144.23 L 209.58 139.57 L 237.05 132.64 L 235.34 136.39 Z' style='fill-rule: evenodd; fill: #14DCA0; stroke-width: 0.43; stroke: #595959; stroke-linecap: butt;' />
 <line x1='200.06' y1='299.51' x2='120.70' y2='378.87' style='stroke-width: 3.20; stroke: #B22222;' />
 <line x1='203.84' y1='387.21' x2='134.41' y2='439.29' style='stroke-width: 0.85; stroke: #999999;' />
-<text x='117.65' y='387.80' text-anchor='end' style='font-size: 8.54px; font-family: sans;' textLength='22.30px' lengthAdjust='spacingAndGlyphs'>insula</text>
-<text x='130.95' y='447.76' text-anchor='end' style='font-size: 8.54px; font-family: sans;' textLength='51.72px' lengthAdjust='spacingAndGlyphs'>temporal pole</text>
+<text x='117.65' y='387.80' text-anchor='end' style='font-size: 8.54px; font-family: sans;' textLength='22.78px' lengthAdjust='spacingAndGlyphs'>Insula</text>
+<text x='130.95' y='447.76' text-anchor='end' style='font-size: 8.54px; font-family: sans;' textLength='55.51px' lengthAdjust='spacingAndGlyphs'>Temporal Pole</text>
 <rect x='37.69' y='110.22' width='439.74' height='347.45' style='stroke-width: 1.07; stroke: #333333;' />
 <text x='32.76' y='399.41' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='32.76' y='306.14' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='9.79px' lengthAdjust='spacingAndGlyphs'>50</text>

@@ -106,7 +106,7 @@ describe("geom_brain_text()", {
         data = data.frame(label = c("lh_insula", "lh_precuneus"))
       )
 
-    expect_true(all(drawn(plot)$label %in% c("insula", "precuneus")))
+    expect_true(all(drawn(plot)$label %in% c("Insula", "Precuneus")))
     expect_lt(nrow(drawn(plot)), 10)
   })
 
@@ -116,7 +116,7 @@ describe("geom_brain_text()", {
       geom_brain_text(data = data.frame(region = "insula"))
 
     expect_gt(nrow(drawn(plot)), 0)
-    expect_true(all(drawn(plot)$label == "insula"))
+    expect_true(all(drawn(plot)$label == "Insula"))
   })
 
   it("writes what the mapping says, from the user's own column", {
@@ -135,7 +135,7 @@ describe("geom_brain_text()", {
       geom_brain(atlas = ggseg.formats::dk(), hemi = "left") +
       geom_brain_text(data = data.frame(label = "lh_superiorfrontal"))
 
-    expect_identical(unique(drawn(plot)$label), "superior frontal")
+    expect_identical(unique(drawn(plot)$label), "Superior Frontal")
   })
 
   it("says so when there is no atlas to label", {
@@ -412,8 +412,8 @@ describe("geom_brain_text(nudge_x=, nudge_y=)", {
     )
     moved <- stats::setNames(drawn$y - drawn$y_orig, drawn$label)
 
-    expect_identical(moved[["superior frontal"]], 60)
-    expect_identical(moved[["insula"]], -60)
+    expect_identical(moved[["Superior Frontal"]], 60)
+    expect_identical(moved[["Insula"]], -60)
   })
 
   it("moves a region the same way in every view it is drawn in", {
